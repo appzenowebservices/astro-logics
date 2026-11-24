@@ -3,7 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import Navbar from "./components/Navbar";
-import HeroSkyScene from "./components/landing/HeroSkyScene";
+import HeroScene from "./components/landing/scene/HeroScene";
+import { useScrollPhase } from "./components/landing/useScrollPhase";
 import LandingSoundtrack from "./components/landing/LandingSoundtrack";
 
 /**
@@ -14,17 +15,19 @@ import LandingSoundtrack from "./components/landing/LandingSoundtrack";
  * survive here so the scene has a clean canvas.
  */
 export default function HomePage() {
+  const phase = useScrollPhase();
+
   return (
     <div className="relative isolate min-h-screen overflow-x-clip bg-[var(--color-primary-dark)] text-[var(--color-primary-light)] antialiased">
-      <HeroSkyScene />
-      <LandingSoundtrack />
+      <HeroScene />
+      <LandingSoundtrack phase={phase} />
       <Navbar />
 
       <main className="relative z-10">
         <section
           aria-label="Kaalvanta experience stage"
           data-scene="home"
-          className="relative h-[200vh] min-h-[900px]"
+          className="relative h-[300vh] min-h-[1200px]"
         >
           {/* 3D / 2.5D scene mounts here. */}
         </section>

@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Music2, Volume2, VolumeX } from "lucide-react";
+import { SCORE_SECTIONS, type BandId } from "./scene/config";
 
-const SOURCE = "/audio/music/as-above-so-below_v01.mp3";
+const SOURCE = "/audio/music/as-above-so-below_sf2_v01.mp3";
 const STORAGE_KEY = "kaalvanta.landingSound";
 const TARGET_VOLUME = 0.38;
 
@@ -14,7 +15,7 @@ const TARGET_VOLUME = 0.38;
  * gesture, fades in gently, and loops. The toggle persists the listener's
  * choice across visits.
  */
-export default function LandingSoundtrack() {
+export default function LandingSoundtrack({ phase }: { phase: BandId }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeRef = useRef<number | null>(null);
   const wantedRef = useRef(true);
@@ -35,7 +36,8 @@ export default function LandingSoundtrack() {
 
     const step = (now: number) => {
       const progress = Math.min(1, (now - started) / duration);
-      audio.volume = from + (target - from) * progress;
+      const next = from + (target - from) * progress;
+      audio.volume = Math.min(1, Math.max(0, next));
       if (progress < 1) {
         fadeRef.current = window.requestAnimationFrame(step);
       } else {
@@ -75,10 +77,13 @@ export default function LandingSoundtrack() {
   }, [fadeTo]);
 
   useEffect(() => {
-    const audio = new Audio(SOURCE);
+    const audio = document.createElement("audio");
+    audio.src = SOURCE;
     audio.loop = true;
     audio.preload = "auto";
     audio.volume = 0;
+    audio.style.display = "none";
+    document.body.appendChild(audio);
     audioRef.current = audio;
 
     const stored =
@@ -112,9 +117,29 @@ export default function LandingSoundtrack() {
       if (fadeRef.current) window.cancelAnimationFrame(fadeRef.current);
       audio.pause();
       audio.src = "";
+      audio.remove();
       audioRef.current = null;
     };
   }, [start]);
+
+  // Each band maps to a section of the score (Above / Threshold / Below).
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio || !playingRef.current || !wantedRef.current) return;
+
+    const target = SCORE_SECTIONS[phase];
+    if (Math.abs(audio.currentTime - target) < 2.5) return;
+
+    fadeTo(0, 260);
+    const timeout = window.setTimeout(() => {
+      const current = audioRef.current;
+      if (!current) return;
+      current.currentTime = target;
+      if (playingRef.current) fadeTo(TARGET_VOLUME, 650);
+    }, 280);
+
+    return () => window.clearTimeout(timeout);
+  }, [fadeTo, phase]);
 
   const toggle = () => {
     const next = !wantedRef.current;
@@ -144,6 +169,7 @@ export default function LandingSoundtrack() {
       type="button"
       onClick={toggle}
       aria-pressed={playing}
+      data-phase={phase}
       aria-label={
         playing ? "Pause landing soundtrack" : "Play landing soundtrack"
       }
