@@ -4,7 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Music2, Volume2, VolumeX } from "lucide-react";
 import { SCORE_SECTIONS, type BandId } from "./scene/config";
 
-const SOURCE = "/audio/music/as-above-so-below_sf2_v01.mp3";
+import { SCORE_URL } from "./scene/assets";
+
+const SOURCE = SCORE_URL;
 const STORAGE_KEY = "kaalvanta.landingSound";
 const TARGET_VOLUME = 0.38;
 

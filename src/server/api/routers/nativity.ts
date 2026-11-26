@@ -1186,16 +1186,17 @@ export const nativityRouter = createTRPCRouter({
 
       const personalityService = new PlanetaryPersonalityService();
 
-      const planetPersonalities = chart.planetaryProfiles.map((profile) => {
-        return personalityService.buildPlanetPersonality(
+      const planetPersonalities = chart.planetaryProfiles.map((profile) => ({
+        ...personalityService.buildPlanetPersonality(
           profile,
           chart.aspects,
           profile.houseCusp || 1,
           profile.houseSign || "ARIES",
           profile.direction === "RETROGRADE",
           profile.speed || 0,
-        );
-      });
+        ),
+        longitude: profile.longitude,
+      }));
 
       return {
         chartId: chart.id,

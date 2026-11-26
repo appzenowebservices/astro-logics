@@ -67,3 +67,7 @@ client_secret_*.json
 
 # prisma engine temp downloads
 prisma-client/binaries/*.tmp*
+
+# generated asset report
+reports/
+

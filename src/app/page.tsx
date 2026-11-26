@@ -3,31 +3,30 @@
 import React from "react";
 import Link from "next/link";
 import Navbar from "./components/Navbar";
-import HeroScene from "./components/landing/scene/HeroScene";
+import HeroCosmicScene from "./components/landing/scene/HeroCosmicScene";
 import { useScrollPhase } from "./components/landing/useScrollPhase";
 import LandingSoundtrack from "./components/landing/LandingSoundtrack";
 
 /**
  * Landing shell.
  *
- * Intentionally empty stage: the 3D / 2.5D home page mounts inside the
- * <section> below. Only the ScrollSky backdrop, the header and the footer
- * survive here so the scene has a clean canvas.
+ * The cosmic board is the hero; the page scroll gives the camera a slow push
+ * and the soundtrack follows the three band phases.
  */
 export default function HomePage() {
   const phase = useScrollPhase();
 
   return (
-    <div className="relative isolate min-h-screen overflow-x-clip bg-[var(--color-primary-dark)] text-[var(--color-primary-light)] antialiased">
-      <HeroScene />
+    <div className="relative isolate min-h-screen overflow-x-clip bg-[var(--color-primary-light)] text-[var(--color-primary-dark)] antialiased">
+      <HeroCosmicScene />
       <LandingSoundtrack phase={phase} />
       <Navbar />
 
-      <main className="relative z-10">
+      <main className="pointer-events-none relative z-10">
         <section
           aria-label="Kaalvanta experience stage"
           data-scene="home"
-          className="relative h-[300vh] min-h-[1200px]"
+          className="pointer-events-none relative h-[360vh] min-h-[1900px]"
         >
           {/* 3D / 2.5D scene mounts here. */}
         </section>

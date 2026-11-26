@@ -18,6 +18,9 @@
     "preview": "next build && next start",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "assets:build": "node scripts/build-assets.mjs",
+    "assets:validate": "node scripts/validate-assets.mjs",
+    "assets:report": "node scripts/report-assets.mjs",
     "dev:web": "next dev --turbo -p 8888",
     "dev:bridge": "cd trading && npm run bridge",
     "dev": "concurrently \"npm run dev:web\" \"npm run dev:bridge\""
@@ -91,6 +94,7 @@
     "prettier": "^3.5.3",
     "prettier-plugin-tailwindcss": "^0.6.11",
     "prisma": "^6.17.0",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4.3.0",
     "typescript": "^5.8.2",
     "typescript-eslint": "^8.27.0"

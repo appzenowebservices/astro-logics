@@ -11,12 +11,17 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import Layout from "../components/Layout";
+import DashboardSkyHero from "../components/dashboard/DashboardSkyHero";
 import CurrentStoryHero from "../components/dashboard/CurrentStoryHero";
 import { useActiveProfile } from "../components/profile/ActiveProfileProvider";
 
 export default function KaalvantaHomeScreen() {
   const router = useRouter();
-  const { activeChartId, isLoading: profileLoading } = useActiveProfile();
+  const {
+    activeChartId,
+    isLoading: profileLoading,
+    isAuthenticated,
+  } = useActiveProfile();
 
   // --- tRPC API Queries ---
   // The signed-in member's newest story for the active nativity profile, with
@@ -24,7 +29,7 @@ export default function KaalvantaHomeScreen() {
   const { data: story, isLoading: storyLoading } =
     api.nativity.getLatestStory.useQuery(
       { nativityChartId: activeChartId || undefined },
-      { enabled: !profileLoading },
+      { enabled: !profileLoading && isAuthenticated },
     );
 
   const scenes = story?.scenes ?? [];
@@ -53,6 +58,7 @@ export default function KaalvantaHomeScreen() {
   if (!story) {
     return (
       <Layout>
+        <DashboardSkyHero />
         <div className="mx-auto flex min-h-[60vh] max-w-lg flex-col items-center justify-center px-6 text-center">
           <Compass className="h-10 w-10 text-[var(--color-accent-orange)]" />
           <h1 className="font-poster mt-5 text-4xl leading-tight">
@@ -80,6 +86,7 @@ export default function KaalvantaHomeScreen() {
   return (
     <Layout>
       <div className="mx-auto space-y-2 bg-[var(--color-primary-light)]">
+        <DashboardSkyHero />
         <CurrentStoryHero storyId={story.id} />
 
         {/* ================= 1. TOP NAV SECTION: LABELS SELECTOR ================= */}

@@ -1,0 +1,439 @@
+{
+  "canvas": 4096,
+  "layers": {
+    "sky": {
+      "name": "sky",
+      "width": 1600
+    },
+    "zodiac": {
+      "name": "zodiac",
+      "width": 1600
+    },
+    "clouds": {
+      "name": "clouds",
+      "width": 1600
+    },
+    "figure": {
+      "name": "figure",
+      "width": 1600
+    },
+    "orbit": {
+      "name": "orbit",
+      "width": 1600
+    },
+    "horizon": {
+      "name": "horizon",
+      "width": 1600
+    },
+    "ground": {
+      "name": "ground",
+      "width": 1600
+    },
+    "trees": {
+      "name": "trees",
+      "width": 1600
+    },
+    "rocks": {
+      "name": "rocks",
+      "width": 1600
+    },
+    "frame": {
+      "name": "frame",
+      "width": 1600
+    },
+    "overlay": {
+      "name": "overlay",
+      "width": 1600
+    }
+  },
+  "houses": {
+    "house-1": {
+      "name": "house-1",
+      "box": {
+        "left": 0.069580078125,
+        "top": 0.68115234375,
+        "width": 0.15380859375,
+        "height": 0.084228515625
+      },
+      "texture": {
+        "format": "webp",
+        "width": 440,
+        "height": 241,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 7324
+      },
+      "sign": "aries"
+    },
+    "house-2": {
+      "name": "house-2",
+      "box": {
+        "left": 0.303955078125,
+        "top": 0.68115234375,
+        "width": 0.15380859375,
+        "height": 0.084228515625
+      },
+      "texture": {
+        "format": "webp",
+        "width": 440,
+        "height": 241,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 7376
+      },
+      "sign": "taurus"
+    },
+    "house-3": {
+      "name": "house-3",
+      "box": {
+        "left": 0.538330078125,
+        "top": 0.68115234375,
+        "width": 0.15380859375,
+        "height": 0.084228515625
+      },
+      "texture": {
+        "format": "webp",
+        "width": 440,
+        "height": 241,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 7178
+      },
+      "sign": "gemini"
+    },
+    "house-4": {
+      "name": "house-4",
+      "box": {
+        "left": 0.772705078125,
+        "top": 0.68115234375,
+        "width": 0.15380859375,
+        "height": 0.084228515625
+      },
+      "texture": {
+        "format": "webp",
+        "width": 440,
+        "height": 241,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 7858
+      },
+      "sign": "cancer"
+    },
+    "house-5": {
+      "name": "house-5",
+      "box": {
+        "left": 0.069580078125,
+        "top": 0.76904296875,
+        "width": 0.15380859375,
+        "height": 0.084228515625
+      },
+      "texture": {
+        "format": "webp",
+        "width": 440,
+        "height": 241,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 6560
+      },
+      "sign": "leo"
+    },
+    "house-6": {
+      "name": "house-6",
+      "box": {
+        "left": 0.303955078125,
+        "top": 0.76904296875,
+        "width": 0.15380859375,
+        "height": 0.084228515625
+      },
+      "texture": {
+        "format": "webp",
+        "width": 440,
+        "height": 241,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 7254
+      },
+      "sign": "virgo"
+    },
+    "house-7": {
+      "name": "house-7",
+      "box": {
+        "left": 0.538330078125,
+        "top": 0.76904296875,
+        "width": 0.15380859375,
+        "height": 0.084228515625
+      },
+      "texture": {
+        "format": "webp",
+        "width": 440,
+        "height": 241,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 7016
+      },
+      "sign": "libra"
+    },
+    "house-8": {
+      "name": "house-8",
+      "box": {
+        "left": 0.772705078125,
+        "top": 0.76904296875,
+        "width": 0.15380859375,
+        "height": 0.084228515625
+      },
+      "texture": {
+        "format": "webp",
+        "width": 440,
+        "height": 241,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 7690
+      },
+      "sign": "scorpio"
+    },
+    "house-9": {
+      "name": "house-9",
+      "box": {
+        "left": 0.069580078125,
+        "top": 0.85693359375,
+        "width": 0.15380859375,
+        "height": 0.084228515625
+      },
+      "texture": {
+        "format": "webp",
+        "width": 440,
+        "height": 241,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 8544
+      },
+      "sign": "sagittarius"
+    },
+    "house-10": {
+      "name": "house-10",
+      "box": {
+        "left": 0.303955078125,
+        "top": 0.85693359375,
+        "width": 0.15380859375,
+        "height": 0.084228515625
+      },
+      "texture": {
+        "format": "webp",
+        "width": 440,
+        "height": 241,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 8706
+      },
+      "sign": "capricorn"
+    },
+    "house-11": {
+      "name": "house-11",
+      "box": {
+        "left": 0.538330078125,
+        "top": 0.85693359375,
+        "width": 0.15380859375,
+        "height": 0.084228515625
+      },
+      "texture": {
+        "format": "webp",
+        "width": 440,
+        "height": 241,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 7924
+      },
+      "sign": "aquarius"
+    },
+    "house-12": {
+      "name": "house-12",
+      "box": {
+        "left": 0.772705078125,
+        "top": 0.85693359375,
+        "width": 0.15380859375,
+        "height": 0.084228515625
+      },
+      "texture": {
+        "format": "webp",
+        "width": 440,
+        "height": 241,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 7268
+      },
+      "sign": "pisces"
+    }
+  },
+  "planets": {
+    "sun": {
+      "name": "planet-sun",
+      "box": {
+        "left": 0.394287109375,
+        "top": 0.353271484375,
+        "width": 0.21142578125,
+        "height": 0.21142578125
+      },
+      "texture": {
+        "format": "webp",
+        "width": 320,
+        "height": 320,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 32928
+      }
+    },
+    "moon": {
+      "name": "planet-moon",
+      "box": {
+        "left": 0.19970703125,
+        "top": 0.41455078125,
+        "width": 0.0400390625,
+        "height": 0.0400390625
+      },
+      "texture": {
+        "format": "webp",
+        "width": 320,
+        "height": 320,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 7638
+      }
+    },
+    "mercury": {
+      "name": "planet-mercury",
+      "box": {
+        "left": 0.3232421875,
+        "top": 0.38427734375,
+        "width": 0.0224609375,
+        "height": 0.0224609375
+      },
+      "texture": {
+        "format": "webp",
+        "width": 320,
+        "height": 320,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 8886
+      }
+    },
+    "venus": {
+      "name": "planet-venus",
+      "box": {
+        "left": 0.2421875,
+        "top": 0.48876953125,
+        "width": 0.0283203125,
+        "height": 0.0283203125
+      },
+      "texture": {
+        "format": "webp",
+        "width": 320,
+        "height": 320,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 8980
+      }
+    },
+    "mars": {
+      "name": "planet-mars",
+      "box": {
+        "left": 0.5439453125,
+        "top": 0.5341796875,
+        "width": 0.025390625,
+        "height": 0.025390625
+      },
+      "texture": {
+        "format": "webp",
+        "width": 320,
+        "height": 320,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 9022
+      }
+    },
+    "jupiter": {
+      "name": "planet-jupiter",
+      "box": {
+        "left": 0.69140625,
+        "top": 0.36669921875,
+        "width": 0.0576171875,
+        "height": 0.0576171875
+      },
+      "texture": {
+        "format": "webp",
+        "width": 320,
+        "height": 320,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 6992
+      }
+    },
+    "saturn": {
+      "name": "planet-saturn",
+      "box": {
+        "left": 0.59716796875,
+        "top": 0.48193359375,
+        "width": 0.0849609375,
+        "height": 0.046875
+      },
+      "texture": {
+        "format": "webp",
+        "width": 320,
+        "height": 177,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 10130
+      }
+    },
+    "uranus": {
+      "name": "planet-uranus",
+      "box": {
+        "left": 0.77734375,
+        "top": 0.44287109375,
+        "width": 0.0322265625,
+        "height": 0.0322265625
+      },
+      "texture": {
+        "format": "webp",
+        "width": 320,
+        "height": 320,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 8496
+      }
+    },
+    "neptune": {
+      "name": "planet-neptune",
+      "box": {
+        "left": 0.81103515625,
+        "top": 0.5205078125,
+        "width": 0.0283203125,
+        "height": 0.0283203125
+      },
+      "texture": {
+        "format": "webp",
+        "width": 320,
+        "height": 320,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 8444
+      }
+    },
+    "earth": {
+      "name": "planet-earth",
+      "box": {
+        "left": 0.39990234375,
+        "top": 0.51220703125,
+        "width": 0.0302734375,
+        "height": 0.0302734375
+      },
+      "texture": {
+        "format": "webp",
+        "width": 320,
+        "height": 320,
+        "channels": 4,
+        "premultiplied": true,
+        "size": 8396
+      }
+    }
+  }
+}

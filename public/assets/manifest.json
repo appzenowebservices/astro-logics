@@ -1,0 +1,299 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-25T11:31:51.050Z",
+  "assets": {
+    "audio.as-above-so-below_sf2_v01": {
+      "type": "audio",
+      "path": "/audio/music/as-above-so-below_sf2_v01.mp3",
+      "bytes": 1639341
+    },
+    "cosmic.house.1": {
+      "type": "image",
+      "path": "/layers/cosmic/house-1.webp",
+      "width": 440,
+      "height": 241,
+      "alpha": true,
+      "meta": {
+        "sign": "aries",
+        "house": 1
+      }
+    },
+    "cosmic.house.10": {
+      "type": "image",
+      "path": "/layers/cosmic/house-10.webp",
+      "width": 440,
+      "height": 241,
+      "alpha": true,
+      "meta": {
+        "sign": "capricorn",
+        "house": 10
+      }
+    },
+    "cosmic.house.11": {
+      "type": "image",
+      "path": "/layers/cosmic/house-11.webp",
+      "width": 440,
+      "height": 241,
+      "alpha": true,
+      "meta": {
+        "sign": "aquarius",
+        "house": 11
+      }
+    },
+    "cosmic.house.12": {
+      "type": "image",
+      "path": "/layers/cosmic/house-12.webp",
+      "width": 440,
+      "height": 241,
+      "alpha": true,
+      "meta": {
+        "sign": "pisces",
+        "house": 12
+      }
+    },
+    "cosmic.house.2": {
+      "type": "image",
+      "path": "/layers/cosmic/house-2.webp",
+      "width": 440,
+      "height": 241,
+      "alpha": true,
+      "meta": {
+        "sign": "taurus",
+        "house": 2
+      }
+    },
+    "cosmic.house.3": {
+      "type": "image",
+      "path": "/layers/cosmic/house-3.webp",
+      "width": 440,
+      "height": 241,
+      "alpha": true,
+      "meta": {
+        "sign": "gemini",
+        "house": 3
+      }
+    },
+    "cosmic.house.4": {
+      "type": "image",
+      "path": "/layers/cosmic/house-4.webp",
+      "width": 440,
+      "height": 241,
+      "alpha": true,
+      "meta": {
+        "sign": "cancer",
+        "house": 4
+      }
+    },
+    "cosmic.house.5": {
+      "type": "image",
+      "path": "/layers/cosmic/house-5.webp",
+      "width": 440,
+      "height": 241,
+      "alpha": true,
+      "meta": {
+        "sign": "leo",
+        "house": 5
+      }
+    },
+    "cosmic.house.6": {
+      "type": "image",
+      "path": "/layers/cosmic/house-6.webp",
+      "width": 440,
+      "height": 241,
+      "alpha": true,
+      "meta": {
+        "sign": "virgo",
+        "house": 6
+      }
+    },
+    "cosmic.house.7": {
+      "type": "image",
+      "path": "/layers/cosmic/house-7.webp",
+      "width": 440,
+      "height": 241,
+      "alpha": true,
+      "meta": {
+        "sign": "libra",
+        "house": 7
+      }
+    },
+    "cosmic.house.8": {
+      "type": "image",
+      "path": "/layers/cosmic/house-8.webp",
+      "width": 440,
+      "height": 241,
+      "alpha": true,
+      "meta": {
+        "sign": "scorpio",
+        "house": 8
+      }
+    },
+    "cosmic.house.9": {
+      "type": "image",
+      "path": "/layers/cosmic/house-9.webp",
+      "width": 440,
+      "height": 241,
+      "alpha": true,
+      "meta": {
+        "sign": "sagittarius",
+        "house": 9
+      }
+    },
+    "cosmic.layer.clouds": {
+      "type": "image",
+      "path": "/layers/cosmic/clouds.webp",
+      "width": 1600,
+      "height": 1600,
+      "alpha": true
+    },
+    "cosmic.layer.figure": {
+      "type": "image",
+      "path": "/layers/cosmic/figure.webp",
+      "width": 1600,
+      "height": 1600,
+      "alpha": true
+    },
+    "cosmic.layer.frame": {
+      "type": "image",
+      "path": "/layers/cosmic/frame.webp",
+      "width": 1600,
+      "height": 1600,
+      "alpha": true
+    },
+    "cosmic.layer.ground": {
+      "type": "image",
+      "path": "/layers/cosmic/ground.webp",
+      "width": 1600,
+      "height": 1600,
+      "alpha": true
+    },
+    "cosmic.layer.horizon": {
+      "type": "image",
+      "path": "/layers/cosmic/horizon.webp",
+      "width": 1600,
+      "height": 1600,
+      "alpha": true
+    },
+    "cosmic.layer.orbit": {
+      "type": "image",
+      "path": "/layers/cosmic/orbit.webp",
+      "width": 1600,
+      "height": 1600,
+      "alpha": true
+    },
+    "cosmic.layer.rocks": {
+      "type": "image",
+      "path": "/layers/cosmic/rocks.webp",
+      "width": 1600,
+      "height": 1600,
+      "alpha": true
+    },
+    "cosmic.layer.sky": {
+      "type": "image",
+      "path": "/layers/cosmic/sky.webp",
+      "width": 1600,
+      "height": 1600,
+      "alpha": false
+    },
+    "cosmic.layer.trees": {
+      "type": "image",
+      "path": "/layers/cosmic/trees.webp",
+      "width": 1600,
+      "height": 1600,
+      "alpha": true
+    },
+    "cosmic.layer.zodiac": {
+      "type": "image",
+      "path": "/layers/cosmic/zodiac.webp",
+      "width": 1600,
+      "height": 1600,
+      "alpha": true
+    },
+    "cosmic.overlay": {
+      "type": "image",
+      "path": "/layers/cosmic/overlay.webp",
+      "width": 1600,
+      "height": 1600,
+      "alpha": true
+    },
+    "cosmic.planet.earth": {
+      "type": "image",
+      "path": "/layers/cosmic/planet-earth.webp",
+      "width": 320,
+      "height": 320,
+      "alpha": true
+    },
+    "cosmic.planet.jupiter": {
+      "type": "image",
+      "path": "/layers/cosmic/planet-jupiter.webp",
+      "width": 320,
+      "height": 320,
+      "alpha": true
+    },
+    "cosmic.planet.mars": {
+      "type": "image",
+      "path": "/layers/cosmic/planet-mars.webp",
+      "width": 320,
+      "height": 320,
+      "alpha": true
+    },
+    "cosmic.planet.mercury": {
+      "type": "image",
+      "path": "/layers/cosmic/planet-mercury.webp",
+      "width": 320,
+      "height": 320,
+      "alpha": true
+    },
+    "cosmic.planet.moon": {
+      "type": "image",
+      "path": "/layers/cosmic/planet-moon.webp",
+      "width": 320,
+      "height": 320,
+      "alpha": true
+    },
+    "cosmic.planet.neptune": {
+      "type": "image",
+      "path": "/layers/cosmic/planet-neptune.webp",
+      "width": 320,
+      "height": 320,
+      "alpha": true
+    },
+    "cosmic.planet.saturn": {
+      "type": "image",
+      "path": "/layers/cosmic/planet-saturn.webp",
+      "width": 320,
+      "height": 177,
+      "alpha": true
+    },
+    "cosmic.planet.sun": {
+      "type": "image",
+      "path": "/layers/cosmic/planet-sun.webp",
+      "width": 320,
+      "height": 320,
+      "alpha": true
+    },
+    "cosmic.planet.uranus": {
+      "type": "image",
+      "path": "/layers/cosmic/planet-uranus.webp",
+      "width": 320,
+      "height": 320,
+      "alpha": true
+    },
+    "cosmic.planet.venus": {
+      "type": "image",
+      "path": "/layers/cosmic/planet-venus.webp",
+      "width": 320,
+      "height": 320,
+      "alpha": true
+    },
+    "model.kaalpurusha-player": {
+      "type": "model",
+      "path": "/models/kaalpurusha-player.glb",
+      "bytes": 257672
+    },
+    "scene.cosmic.manifest": {
+      "type": "manifest",
+      "path": "/layers/cosmic/manifest.json"
+    }
+  }
+}

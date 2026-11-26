@@ -125,7 +125,8 @@ export function ActiveProfileProvider({ children }: { children: ReactNode }) {
       activeChartId,
       activeChart,
       setActiveChartId,
-      isLoading: chartsQuery.isLoading || status === "loading",
+      isLoading:
+        status === "loading" || (isAuthenticated && chartsQuery.isLoading),
       isFetching: chartsQuery.isFetching,
       isAuthenticated,
       refetchCharts,

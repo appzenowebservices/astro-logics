@@ -2,23 +2,39 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { BAND_HEIGHT, CAMERA, type BandId } from "./config";
+import { CAMERA, type BandId } from "./config";
 import { bandLocal, bandOffsetY, clamp01, skyLocal } from "./timeline";
 import { createAbstractBand } from "./bands/AbstractBand";
-import { createPlanetaryBand } from "./bands/PlanetaryBand";
+import { createPlanetaryBand, type PlanetaryBand } from "./bands/PlanetaryBand";
 import { createMundaneBand } from "./bands/MundaneBand";
+import { fallbackSceneData } from "./data/fallback";
+import type { SceneData } from "./data/types";
 
 const BAND_IDS: BandId[] = ["abstract", "planetary", "mundane"];
+
+interface HeroSceneProps {
+  /** Live sky data. Falls back to a sample cast until provided. */
+  data?: SceneData;
+  /** Render inside a positioned parent instead of behind the whole page. */
+  embedded?: boolean;
+  /** Hold the scene at a fixed progress instead of following page scroll. */
+  progressOverride?: number;
+}
 
 /**
  * Hero scene host.
  *
  * Owns the single WebGL renderer, the three band components and the scroll
- * rig. Bands own their own content and expose resize/update/dispose only, so
- * each one can be iterated on independently.
+ * rig. Bands only expose resize/update/dispose so each can be iterated on
+ * independently.
  */
-export default function HeroScene() {
+export default function HeroScene({
+  data,
+  embedded = false,
+  progressOverride,
+}: HeroSceneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const planetaryRef = useRef<PlanetaryBand | null>(null);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -46,9 +62,12 @@ export default function HeroScene() {
     camera.position.set(0, 0, 0);
 
     const loader = new THREE.TextureLoader();
+    const planetary = createPlanetaryBand(loader, fallbackSceneData());
+    planetaryRef.current = planetary;
+
     const bands = [
       createAbstractBand(loader),
-      createPlanetaryBand(loader),
+      planetary,
       createMundaneBand(loader),
     ];
 
@@ -92,8 +111,14 @@ export default function HeroScene() {
         1,
         document.documentElement.scrollHeight - window.innerHeight,
       );
-      const target = clamp01(window.scrollY / scrollable);
-      progress += (target - progress) * Math.min(1, delta * 6);
+      const target =
+        typeof progressOverride === "number"
+          ? clamp01(progressOverride)
+          : clamp01(window.scrollY / scrollable);
+      progress +=
+        typeof progressOverride === "number"
+          ? (target - progress) * Math.min(1, delta * 4)
+          : (target - progress) * Math.min(1, delta * 6);
 
       bands.forEach((band, index) => {
         band.group.position.y = bandOffsetY(progress, index);
@@ -144,6 +169,8 @@ export default function HeroScene() {
         band.dispose();
       }
 
+      planetaryRef.current = null;
+
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
@@ -151,10 +178,19 @@ export default function HeroScene() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!data) return;
+    planetaryRef.current?.setData(data);
+  }, [data]);
+
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[var(--color-primary-dark)]"
+      className={
+        embedded
+          ? "pointer-events-none absolute inset-0 overflow-hidden bg-[var(--color-primary-dark)]"
+          : "pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[var(--color-primary-dark)]"
+      }
     >
       <div ref={containerRef} className="absolute inset-0" />
     </div>
