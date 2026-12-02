@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { api } from "~/trpc/react";
 import Layout from "../../components/Layout";
+import MarketBridgePanel from "./MarketBridgePanel";
 import MembersPanel from "./MembersPanel";
 
 type ControlTab =
@@ -792,6 +793,8 @@ export default function AdminControlRoom() {
         {/* Market */}
         {tab === "market" && (
           <div className="space-y-4">
+            <MarketBridgePanel />
+
             <section className={PANEL}>
               <SectionHeader
                 title="Market asset profiles"

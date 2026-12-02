@@ -448,6 +448,15 @@ exports.Prisma.MarketCollectorScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.ServiceSwitchScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  enabled: 'enabled',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.MarketStateSnapshotScalarFieldEnum = {
   id: 'id',
   symbol: 'symbol',
@@ -693,6 +702,7 @@ exports.Prisma.ModelName = {
   MarketAssetProfile: 'MarketAssetProfile',
   MarketCandle: 'MarketCandle',
   MarketCollector: 'MarketCollector',
+  ServiceSwitch: 'ServiceSwitch',
   MarketStateSnapshot: 'MarketStateSnapshot',
   OperatorEventLog: 'OperatorEventLog',
   TradeSignal: 'TradeSignal',

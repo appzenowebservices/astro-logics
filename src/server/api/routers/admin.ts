@@ -1,4 +1,5 @@
 import { z } from "zod";
+import axios from "axios";
 import { TRPCError } from "@trpc/server";
 import { createTRPCRouter, adminProcedure } from "~/server/api/trpc";
 import { db } from "~/server/db";
@@ -373,6 +374,80 @@ export const adminRouter = createTRPCRouter({
     }),
 
   // ── System ───────────────────────────────────────────────────────────────
+  /**
+   * Operator switch for the host-side MT5 bridge. The Windows supervisor polls
+   * /api/bridge/desired-state and starts or stops the bridge + tunnel to match.
+   */
+  getMarketBridgeStatus: adminProcedure.query(async () => {
+    const base = (
+      process.env.MT5_BRIDGE_URL ?? "http://127.0.0.1:8000"
+    ).replace(/\/+$/, "");
+
+    const [control, collector, health] = await Promise.all([
+      db.serviceSwitch.findUnique({ where: { key: "mt5-bridge" } }),
+      db.marketCollector.findUnique({ where: { key: "default" } }),
+      axios
+        .get<{ ok?: boolean; connected?: boolean; server?: string }>(
+          `${base}/health`,
+          { timeout: 2500 },
+        )
+        .then((response) => ({
+          reachable: true,
+          connected: Boolean(response.data?.connected),
+          server: String(response.data?.server ?? ""),
+        }))
+        .catch(() => ({
+          reachable: false,
+          connected: false,
+          server: "",
+        })),
+    ]);
+
+    return {
+      enabled: control?.enabled ?? false,
+      updatedAt: control?.updatedAt ?? null,
+      updatedBy: control?.updatedBy ?? null,
+      health,
+      collector: collector
+        ? {
+            enabled: collector.enabled,
+            lastRunAt: collector.lastRunAt,
+            lastStatus: collector.lastStatus,
+            lastStored: collector.lastStored,
+            lastError: collector.lastError,
+            symbols: collector.symbols,
+            timeframes: collector.timeframes,
+            intervalSeconds: collector.intervalSeconds,
+          }
+        : null,
+    };
+  }),
+
+  setMarketBridgeEnabled: adminProcedure
+    .input(z.object({ enabled: z.boolean() }))
+    .mutation(async ({ ctx, input }) => {
+      const actor = ctx.session.user.email ?? ctx.session.user.id;
+
+      const control = await db.serviceSwitch.upsert({
+        where: { key: "mt5-bridge" },
+        create: {
+          key: "mt5-bridge",
+          enabled: input.enabled,
+          updatedBy: actor,
+        },
+        update: { enabled: input.enabled, updatedBy: actor },
+      });
+
+      // Ingestion is pointless without the bridge and fills the collector log
+      // with connection errors, so the switch drives both.
+      await db.marketCollector.updateMany({
+        where: { key: "default" },
+        data: { enabled: input.enabled },
+      });
+
+      return control;
+    }),
+
   systemStatus: adminProcedure.query(async () => {
     const [users, charts, snapshots, posts] = await Promise.all([
       db.user.count(),

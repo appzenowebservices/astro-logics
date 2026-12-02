@@ -13,11 +13,32 @@ Windows host                                VPS (Linux)                         
 └─────────────────────────────┘            └──────────────────────────────┘   └────────────────────┘
 ```
 
-- `remote-access.ps1` keeps the bridge and tunnel alive on the Windows host.
+- `remote-access.ps1` keeps the bridge and tunnel alive on the Windows host, but
+  only while the super admin's switch is ON. It polls
+  `/api/bridge/desired-state` every 20 seconds.
 - `vps_proxy.py` republishes the loopback tunnel on the Docker bridge gateway
   because containers cannot see the host's `127.0.0.1`.
 - The app falls back to stored candles (`MarketCandle`) whenever the bridge is
   unreachable, so the terminal stays usable while the tunnel is down.
+
+## Super admin switch
+
+`/admin/control → Market Engine` has a **Market bridge** panel:
+
+- Shows desired state, tunnel `/health`, MT5 session/server, collector status,
+  last sync and last error.
+- The switch stores `ServiceSwitch(key="mt5-bridge")` and also enables or
+  disables `MarketCollector`, so ingestion never runs blind.
+- The Windows supervisor polls the public read-only route
+  `/api/bridge/desired-state` and stops or starts the bridge + tunnel to match.
+  The supervisor itself keeps running, so the switch can turn the bridge back
+  on remotely.
+- Set `BRIDGE_CONTROL_TOKEN` in the VPS `.env` (and the same variable in the
+  Windows repo `.env`) to require the `x-bridge-token` header on that route.
+
+If the control route is unreachable, the supervisor keeps its last instruction;
+on a cold start with no instruction it adopts whatever is already running.
+
 
 ## Windows host
 
@@ -87,14 +108,16 @@ set `MT5_PROXY_HOST` before starting the proxy.
 
 ## Re-enable the collector
 
-The collector writes candles from the bridge to MongoDB. Enable it only when
-the tunnel is healthy, otherwise every run records a connection error:
+The collector writes candles from the bridge to MongoDB. In normal operation
+the super admin switch in `/admin/control → Market Engine` owns both the bridge
+and the collector, so use the UI. For a manual override:
 
 ```js
 db.MarketCollector.updateOne({ key: "default" }, { $set: { enabled: true } })
 ```
 
-Disable it with `enabled: false` when the Windows host will be off for a while.
+Disable it with `enabled: false` when the Windows host will be off for a while,
+or simply flip the switch OFF (which also stops the bridge and tunnel).
 
 ## Failure modes
 
@@ -104,3 +127,5 @@ Disable it with `enabled: false` when the Windows host will be off for a while.
 | `/health` returns `connected:false` | MT5 terminal closed or logged out | Open MT5, log in; bridge reconnects lazily |
 | Proxy exits with `address already in use` | Duplicate proxy | `pkill -f vps_proxy.py`, let cron restart one |
 | Market shows stale data | Tunnel down | Page falls back to `local` source; restart tunnel |
+| Switch ON but bridge stays offline | Supervisor not running, or MT5 install missing | Start `remote-access.ps1`; check `mt5-remote-access.log` |
+| Switch OFF but bridge keeps running | Supervisor cannot reach the control route | Check the URL/log; it keeps the last instruction |

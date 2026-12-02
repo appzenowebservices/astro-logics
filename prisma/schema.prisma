@@ -852,6 +852,20 @@ model MarketCollector {
   updatedAt DateTime @updatedAt
 }
 
+/// Operator-controlled switches for host-side services (e.g. the MT5 bridge
+/// supervisor on the Windows host). Kept separate from MarketCollector because
+/// the switch governs a process, not ingestion settings.
+model ServiceSwitch {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  key       String   @unique
+  enabled   Boolean  @default(false)
+  updatedBy String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 model MarketStateSnapshot {
   id        String @id @default(auto()) @map("_id") @db.ObjectId
   symbol    String
