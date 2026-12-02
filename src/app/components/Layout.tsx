@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { LogOut } from "lucide-react";
 import Sidebar from "./Sidebar";
 import ProfileSwitcher from "./profile/ProfileSwitcher";
+import NotificationBell from "./NotificationBell";
 import { SignOutOverlay, useSignOut } from "./SignOutOverlay";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -66,6 +67,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
             {/* Right Side: Active Profile Switcher + Telemetry Master Clock */}
             <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+              <NotificationBell />
               <ProfileSwitcher />
 
               <button

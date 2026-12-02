@@ -49,11 +49,22 @@ export default function NativityChartViewer({
   const profiles = chart.planetaryProfiles ?? [];
 
   return (
-    <div className="flex h-full w-full flex-col overflow-hidden bg-white">
-      {/* Chart Display */}
+    <div className="flex h-full w-full flex-col overflow-hidden bg-[#eee4cd]">
       <div className="flex-1 overflow-hidden">
         <NativityChartDisplay
+          chart={{
+            id: chart.id,
+            name: chart.name,
+            birthDateTime: chart.birthDateTime,
+            timezone: chart.timezone,
+            locationName: chart.locationName,
+            latitude: chart.latitude,
+            longitude: chart.longitude,
+            coordinateSystem: chart.coordinateSystem,
+            createdAt: chart.createdAt,
+          }}
           chartId={chartId}
+          onDelete={onDelete}
           planets={profiles.map((p) => ({
             id: p.id,
             planet: p.planet,
@@ -65,18 +76,23 @@ export default function NativityChartViewer({
             houseCusp: p.houseCusp || 1,
             houseDegree: p.houseDegree || 0,
             houseSign: p.houseSign || "ARIES",
+            dignity: p.dignity,
+            strength: p.strength,
           }))}
           aspects={chart.aspects || []}
           angularDistances={chart.geometryIndex?.angularDistances || []}
           planetaryProfiles={profiles.map((p) => ({
             id: p.id,
             planet: p.planet,
+            longitude: p.longitude,
+            houseCusp: p.houseCusp || 1,
+            houseSign: p.houseSign || "ARIES",
+            direction: p.direction,
             dignityType: p.dignity || "Neutral",
+            dignity: p.dignity || "Neutral",
             strength: p.strength ?? 0,
             primaryDomain: p.primaryDomain || "Unknown",
             secondaryDomain: p.secondaryDomain,
-            visibility: 0,
-            saturationLevel: 0,
           }))}
         />
       </div>

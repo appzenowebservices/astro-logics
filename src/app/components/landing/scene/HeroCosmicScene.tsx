@@ -10,6 +10,7 @@ import {
   COSMIC_OVERLAY_URL,
   KAALPURUSHA_MODEL_URL,
 } from "./assets";
+import type { SceneSignal } from "../prashanSignal";
 
 const BOARD_Z = -50;
 
@@ -54,10 +55,23 @@ interface LayerRecord {
   sprite?: { box: Box };
 }
 
-export default function HeroCosmicScene() {
+export default function HeroCosmicScene({
+  signal,
+}: {
+  /**
+   * Scalar read-out of the operator layer for the current cast. The scene
+   * maps manifestation to the figure's halo and tension to its breathing.
+   */
+  signal?: SceneSignal;
+}) {
   const containerRef = useRef<HTMLDivElement>(null);
   const resetRef = useRef<(() => void) | null>(null);
+  const signalRef = useRef<SceneSignal>({ manifestation: 0.5, tension: 0.5 });
   const [focusedSign, setFocusedSign] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (signal) signalRef.current = signal;
+  }, [signal]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -420,10 +434,16 @@ export default function HeroCosmicScene() {
       }
 
       if (figureModel) {
+        const { manifestation, tension } = signalRef.current;
         const spin = Math.min(1, progress / 0.42);
         figureModel.rotation.y = Math.PI + spin * Math.PI * 2;
-        figureModel.position.y = figureFeetY + Math.sin(time * 0.55) * 0.12;
-        if (halo) halo.rotation.z = Math.sin(time * 0.3) * 0.05;
+        figureModel.position.y =
+          figureFeetY + Math.sin(time * 0.55) * (0.08 + tension * 0.12);
+        if (halo) {
+          halo.rotation.z = Math.sin(time * (0.2 + tension * 0.5)) * 0.05;
+          const material = halo.material as THREE.MeshBasicMaterial;
+          material.opacity = 0.28 + manifestation * 0.42;
+        }
       }
 
       renderer.render(scene, camera);

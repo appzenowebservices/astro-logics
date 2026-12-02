@@ -1,384 +1,443 @@
 "use client";
 
-import { Sparkles, ChevronRight, HelpCircle } from "lucide-react";
+import React, { useMemo } from "react";
 import Link from "next/link";
+import { ChevronRight, HelpCircle, Sparkles } from "lucide-react";
 import Layout from "../components/Layout";
+import ChartPicker, {
+  useNativitySelection,
+} from "../components/nativity/ChartPicker";
+import { api } from "~/trpc/react";
 
-// Mock static data mirroring the exact snapshot from your target dashboard schema
-const VITALS_DATA = [
-  {
-    id: "coherence",
-    label: "Coherence",
-    value: 78,
-    change: "+6",
-    trend: "up",
-    points: [70, 72, 71, 75, 74, 76, 78],
-  },
-  {
-    id: "agency",
-    label: "Agency",
-    value: 64,
-    change: "+4",
-    trend: "up",
-    points: [60, 61, 59, 62, 63, 62, 64],
-  },
-  {
-    id: "volatility",
-    label: "Volatility",
-    value: 31,
-    change: "-8",
-    trend: "down",
-    points: [45, 42, 39, 38, 35, 33, 31],
-  },
-  {
-    id: "adaptability",
-    label: "Adaptability",
-    value: 42,
-    change: "-3",
-    trend: "down",
-    points: [48, 46, 47, 44, 45, 43, 42],
-  },
-];
+const PLANET_SYMBOLS: Record<string, string> = {
+  SUN: "☉",
+  MOON: "☽",
+  MERCURY: "☿",
+  VENUS: "♀",
+  MARS: "♂",
+  JUPITER: "♃",
+  SATURN: "♄",
+  URANUS: "♅",
+  NEPTUNE: "♆",
+  PLUTO: "♇",
+  MEAN_NODE: "☊",
+};
 
-const WEATHER_DRIVERS = [
-  {
-    name: "Saturn",
-    status: "Rising",
-    value: "+0.72",
-    isPositive: true,
-    symbol: "♄",
-  },
-  {
-    name: "Mars",
-    status: "Rising",
-    value: "+0.51",
-    isPositive: true,
-    symbol: "♂",
-  },
-  {
-    name: "Moon",
-    status: "Falling",
-    value: "-0.44",
-    isPositive: false,
-    symbol: "☽",
-  },
-  {
-    name: "Neptune",
-    status: "Falling",
-    value: "-0.38",
-    isPositive: false,
-    symbol: "♆",
-  },
-];
+interface StoryStateShape {
+  summary?: string;
+  dominantPressure?: string;
+  emotionalClimate?: string;
+  activeLifeArena?: string;
+  stabilityIndex?: number;
+  behavioralMomentum?: string;
+  narrativePhase?: string;
+  breakthroughPotential?: string;
+  pressureClusters?: string[];
+}
 
-const PARLIAMENT_PREVIEW = [
-  {
-    name: "Saturn",
-    role: "Constraint & Consolidation",
-    value: "0.72",
-    color: "bg-zinc-900",
-    img: "🪐",
-  },
-  {
-    name: "Mars",
-    role: "Structural Execution",
-    value: "0.51",
-    color: "bg-amber-950",
-    img: "🔴",
-  },
-  {
-    name: "Moon",
-    role: "Relational Synchronization",
-    value: "-0.44",
-    color: "bg-slate-900",
-    img: "🌑",
-  },
-  {
-    name: "Venus",
-    role: "Value Harmonization",
-    value: "0.28",
-    color: "bg-orange-950",
-    img: "🟡",
-  },
-  {
-    name: "Neptune",
-    role: "Vision & Transcendence",
-    value: "-0.38",
-    color: "bg-cyan-950",
-    img: "🔵",
-  },
-];
+function parseStoryState(value: unknown): StoryStateShape {
+  if (!value) return {};
+  if (typeof value === "string") {
+    try {
+      return JSON.parse(value) as StoryStateShape;
+    } catch {
+      return { summary: value };
+    }
+  }
+  if (typeof value === "object") return value as StoryStateShape;
+  return {};
+}
 
-export default function CosmicClimatePage() {
+function clampPercent(value: number) {
+  return Math.max(0, Math.min(100, value));
+}
+
+export default function PlanetaryParliamentPage() {
+  const {
+    chartId,
+    setChartId,
+    charts,
+    isLoading: chartsLoading,
+  } = useNativitySelection();
+
+  const storyQuery = api.nativity.getLatestStory.useQuery(
+    { nativityChartId: chartId || undefined },
+    { enabled: Boolean(chartId), refetchOnWindowFocus: false },
+  );
+
+  const story = storyQuery.data;
+  const scenes = useMemo(
+    () => [...(story?.scenes ?? [])].sort((a, b) => b.intensity - a.intensity),
+    [story],
+  );
+  const state = useMemo(() => parseStoryState(story?.storyState), [story]);
+
+  const drivers = scenes.slice(0, 4);
+  const verdict = scenes.slice(0, 5);
+
+  const narrative = (story?.mainNarrative ?? "").replace(/\*\*[^*]+\*\*/g, "");
+
+  const vitals = [
+    {
+      id: "stability",
+      label: "Stability",
+      value: state.stabilityIndex,
+      suffix: "%",
+      detail: state.narrativePhase ?? "story state",
+    },
+    {
+      id: "intensity",
+      label: "Intensity",
+      value: story?.overallIntensity,
+      suffix: "",
+      detail: "overall story",
+    },
+    {
+      id: "clusters",
+      label: "Pressure clusters",
+      value: state.pressureClusters?.length,
+      suffix: "",
+      detail: state.dominantPressure ?? "dominant pressure",
+    },
+    {
+      id: "bodies",
+      label: "Active bodies",
+      value: scenes.length,
+      suffix: "",
+      detail: state.behavioralMomentum ?? "behavioral momentum",
+    },
+  ];
+
+  const isLoading = chartsLoading || storyQuery.isLoading;
+
   return (
     <Layout>
       <div className="space-y-6 text-[var(--color-primary-dark)]">
-        {/* 1. Header Metadata Bar */}
-        <div className="flex flex-col items-start justify-between gap-2 border-b border-black/[0.05] pb-4 md:flex-row md:items-center">
+        {/* Header */}
+        <div className="flex flex-col items-start justify-between gap-3 border-b border-black/[0.05] pb-4 md:flex-row md:items-center">
           <div>
             <h2 className="font-roboto text-2xl font-bold tracking-tight text-slate-900 uppercase">
-              Cosmic Climate
+              Planetary Parliament
             </h2>
             <p className="font-mono text-xs font-medium tracking-wider text-slate-500 uppercase">
-              Collective State Overview
+              Collective state overview
             </p>
           </div>
-          <div className="flex items-center gap-4 rounded-lg border border-black/[0.03] bg-white/40 px-3 py-1.5 font-mono text-xs text-slate-500">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-500" />
-            <span>REGIME ENGINE: ACTIVE</span>
+          <div className="flex flex-wrap items-center gap-4">
+            {charts.length > 0 && (
+              <ChartPicker
+                chartId={chartId}
+                onChange={setChartId}
+                disabled={storyQuery.isLoading}
+              />
+            )}
+            <span className="flex items-center gap-2 rounded-lg border border-black/[0.03] bg-white/40 px-3 py-1.5 font-mono text-xs text-slate-500">
+              <span
+                className={`flex h-2 w-2 rounded-full ${
+                  story ? "bg-emerald-500" : "bg-slate-400"
+                }`}
+              />
+              {story
+                ? `STORY · ${new Date(story.transitDate).toLocaleDateString()}`
+                : "REGIME ENGINE: WAITING"}
+            </span>
           </div>
         </div>
 
-        {/* 2. Top Engine Split: Hero Regime vs Weather Drivers */}
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-          {/* Left/Center: Huge Hero Metric Card */}
-          <div className="group relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-b from-[#1e325c] to-[#12203f] p-6 text-[var(--color-primary-light)] shadow-xl lg:col-span-2">
-            {/* Subtle cosmic vector backdrop grid */}
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-900/20 via-transparent to-transparent" />
-
-            <div className="relative z-10 mx-auto space-y-1 text-center">
-              <span className="font-mono text-[12px] font-bold tracking-[0.3em] text-[var(--color-ring-bronze)] uppercase">
-                Current Regime
-              </span>
-              <h3 className="font-roboto-mono py-2 text-3xl font-black tracking-[0.12em] text-white uppercase drop-shadow-sm filter md:text-4xl">
-                Structured Expansion
-              </h3>
-            </div>
-
-            {/* Dial Graphic Overlay */}
-            <div className="relative z-10 flex flex-col items-center justify-center py-2">
-              <div className="absolute -bottom-1 h-22 w-44 rounded-t-full border-t-2 border-dashed border-[var(--color-ring-bronze)]/30" />
-              <span className="font-mono text-[12px] font-bold tracking-widest text-slate-400 uppercase">
-                Confidence
-              </span>
-              <span className="mt-1 text-4xl font-extrabold tracking-tight text-white">
-                71%
-              </span>
-            </div>
-
-            <div className="z-10 border-t border-white/[0.06] pt-3 text-center">
-              <p className="font-mono text-[12px] tracking-widest text-slate-400 uppercase">
-                System Mechanics Validated Matrix
-              </p>
-            </div>
+        {isLoading ? (
+          <div className="flex min-h-[320px] items-center justify-center rounded-2xl border border-white/60 bg-white/60">
+            <div className="h-8 w-8 animate-spin rounded-full border-4 border-[var(--color-accent-orange)] border-t-transparent" />
           </div>
+        ) : !chartId || charts.length === 0 ? (
+          <EmptyState
+            title="No nativity chart"
+            body="The parliament reads the persisted story state of a nativity chart. Cast the birth moment once and every module follows it."
+          />
+        ) : !story ? (
+          <EmptyState
+            title="No active story"
+            body="This chart has no transit story yet. Generate the first reading from the dashboard, then return here."
+          />
+        ) : (
+          <>
+            {/* Hero regime vs weather drivers */}
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+              <div className="group relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-b from-[#1e325c] to-[#12203f] p-6 text-[var(--color-primary-light)] shadow-xl lg:col-span-2">
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-900/20 via-transparent to-transparent" />
 
-          {/* Right Area: Weather Drivers Attribution */}
-          <div className="flex flex-col justify-between rounded-2xl border border-white/60 bg-white/70 p-5 shadow-sm backdrop-blur-md">
-            <div>
-              <div className="mb-4 flex items-center justify-between">
-                <h3 className="font-mono text-xs font-bold tracking-wider text-slate-500 uppercase">
-                  Weather Drivers
-                </h3>
-                <HelpCircle size={14} className="text-slate-400" />
+                <div className="relative z-10 mx-auto space-y-1 text-center">
+                  <span className="font-mono text-[12px] font-bold tracking-[0.3em] text-[var(--color-ring-bronze)] uppercase">
+                    Current regime
+                  </span>
+                  <h3 className="font-roboto-mono py-2 text-3xl font-black tracking-[0.12em] text-white uppercase drop-shadow-sm filter md:text-4xl">
+                    {state.narrativePhase ??
+                      story.themes[0] ??
+                      state.dominantPressure ??
+                      "Unclassified"}
+                  </h3>
+                </div>
+
+                <div className="relative z-10 flex flex-col items-center justify-center py-2">
+                  <div className="absolute -bottom-1 h-22 w-44 rounded-t-full border-t-2 border-dashed border-[var(--color-ring-bronze)]/30" />
+                  <span className="font-mono text-[12px] font-bold tracking-widest text-slate-400 uppercase">
+                    Confidence
+                  </span>
+                  <span className="mt-1 text-4xl font-extrabold tracking-tight text-white">
+                    {Math.round(clampPercent(story.overallIntensity))}%
+                  </span>
+                </div>
+
+                <div className="z-10 border-t border-white/[0.06] pt-3 text-center">
+                  <p className="font-mono text-[12px] tracking-widest text-slate-400 uppercase">
+                    {story.nativityChart?.name ?? "Nativity chart"} ·{" "}
+                    {state.emotionalClimate ?? "emotional climate unset"}
+                  </p>
+                </div>
               </div>
 
-              <div className="space-y-2.5">
-                {WEATHER_DRIVERS.map((driver) => (
-                  <div
-                    key={driver.name}
-                    className="flex items-center justify-between rounded-xl border border-black/[0.02] bg-black/[0.02] p-2.5"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--color-primary-dark)] font-mono text-sm font-bold text-white shadow-inner">
-                        {driver.symbol}
-                      </div>
-                      <div>
-                        <h4 className="text-xs font-bold text-slate-800">
-                          {driver.name}
-                        </h4>
-                        <p
-                          className={`flex items-center gap-0.5 font-mono text-[12px] font-bold ${driver.isPositive ? "text-emerald-600" : "text-[var(--color-accent-orange)]"}`}
+              <div className="flex flex-col justify-between rounded-2xl border border-white/60 bg-white/70 p-5 shadow-sm backdrop-blur-md">
+                <div>
+                  <div className="mb-4 flex items-center justify-between">
+                    <h3 className="font-mono text-xs font-bold tracking-wider text-slate-500 uppercase">
+                      Weather drivers
+                    </h3>
+                    <HelpCircle size={14} className="text-slate-400" />
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {drivers.map((driver) => {
+                      const positive = (driver.collapseRisk ?? 0) < 0.5;
+                      return (
+                        <div
+                          key={driver.id}
+                          className="flex items-center justify-between rounded-xl border border-black/[0.02] bg-black/[0.02] p-2.5"
                         >
-                          {driver.isPositive ? "↑" : "↓"} {driver.status}
-                        </p>
+                          <div className="flex items-center gap-3">
+                            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--color-primary-dark)] font-mono text-sm font-bold text-white shadow-inner">
+                              {PLANET_SYMBOLS[driver.planet] ??
+                                driver.planet[0]}
+                            </div>
+                            <div>
+                              <h4 className="text-xs font-bold text-slate-800">
+                                {driver.planet}
+                              </h4>
+                              <p
+                                className={`flex items-center gap-0.5 font-mono text-[12px] font-bold ${
+                                  positive
+                                    ? "text-emerald-600"
+                                    : "text-[var(--color-accent-orange)]"
+                                }`}
+                              >
+                                {positive ? "↑" : "↓"}{" "}
+                                {driver.momentumDirection ??
+                                  driver.pressureDirection ??
+                                  "steady"}
+                              </p>
+                            </div>
+                          </div>
+                          <span
+                            className={`font-mono text-sm font-bold ${
+                              positive
+                                ? "text-emerald-600"
+                                : "text-[var(--color-accent-orange)]"
+                            }`}
+                          >
+                            {driver.intensity.toFixed(0)}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <Link
+                  href="/terminal/narrative"
+                  className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl border border-black/[0.05] bg-black/[0.03] py-2 text-[12px] font-bold tracking-wider uppercase transition-all hover:bg-black/[0.05]"
+                >
+                  View all forces <ChevronRight size={12} />
+                </Link>
+              </div>
+            </div>
+
+            {/* State vitals vs regime narrative */}
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-2">
+                {vitals.map((vital) => {
+                  const numeric = typeof vital.value === "number";
+                  return (
+                    <div
+                      key={vital.id}
+                      className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/60 bg-white/80 p-4 shadow-sm backdrop-blur-sm"
+                    >
+                      <div>
+                        <span className="mb-1 block font-mono text-[12px] font-bold tracking-wider text-slate-400 uppercase">
+                          {vital.label}
+                        </span>
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-3xl font-extrabold tracking-tight text-slate-900">
+                            {numeric ? Math.round(vital.value as number) : "—"}
+                          </span>
+                          {numeric && (
+                            <span className="font-mono text-xs font-bold text-slate-400">
+                              {vital.suffix}
+                            </span>
+                          )}
+                        </div>
+                        <span className="line-clamp-1 font-mono text-[11px] text-slate-400">
+                          {vital.detail}
+                        </span>
+                      </div>
+
+                      <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-black/[0.05]">
+                        <div
+                          className="h-full rounded-full bg-emerald-500/60"
+                          style={{
+                            width: `${
+                              numeric ? clampPercent(vital.value as number) : 0
+                            }%`,
+                          }}
+                        />
                       </div>
                     </div>
-                    <span
-                      className={`font-mono text-sm font-bold ${driver.isPositive ? "text-emerald-600" : "text-[var(--color-accent-orange)]"}`}
-                    >
-                      {driver.value}
+                  );
+                })}
+              </div>
+
+              <div className="relative rounded-2xl border border-white/70 bg-white/50 p-5 shadow-sm">
+                <div className="absolute top-4 right-4 text-[var(--color-ring-bronze)]">
+                  <Sparkles size={14} className="animate-pulse" />
+                </div>
+                <h3 className="mb-2 font-mono text-xs font-bold tracking-wider text-slate-400 uppercase">
+                  Regime narrative
+                </h3>
+                <p className="space-y-2 font-sans text-xs leading-relaxed font-medium text-slate-700">
+                  {narrative ||
+                    state.summary ||
+                    "No narrative has been compiled for this story yet."}
+                </p>
+                <div className="mt-4 flex items-center justify-between border-t border-black/[0.04] pt-3 font-mono text-[11px] text-slate-400">
+                  <span>SOURCE: CURRENT STORY</span>
+                  <span>
+                    {state.narrativePhase ?? state.activeLifeArena ?? "—"}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Per-planet intensity strip */}
+            <div className="rounded-xl border border-white/60 bg-white/60 p-4 shadow-sm">
+              <div className="mb-3 flex items-center justify-between">
+                <h3 className="font-mono text-xs font-bold tracking-wider text-slate-500 uppercase">
+                  Scene intensity{" "}
+                  <span className="ml-1 font-normal text-slate-400">
+                    • current story
+                  </span>
+                </h3>
+                <span className="font-mono text-[12px] text-slate-400">
+                  {scenes.length} planetary scenes
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-4 py-2 md:grid-cols-4">
+                {scenes.slice(0, 8).map((scene) => (
+                  <div
+                    key={scene.id}
+                    className="flex items-center justify-between border-r border-black/[0.04] pr-4 last:border-0"
+                  >
+                    <span className="font-mono text-xs font-medium text-slate-600">
+                      {scene.planet}
                     </span>
+                    <div className="flex items-center gap-2">
+                      <div className="flex h-5 w-16 items-end gap-0.5">
+                        <div
+                          className="w-full rounded-sm bg-[var(--color-primary-dark)]/50"
+                          style={{
+                            height: `${Math.max(
+                              8,
+                              clampPercent(scene.intensity),
+                            )}%`,
+                          }}
+                        />
+                      </div>
+                      <span className="text-xs font-bold text-slate-500">
+                        {scene.intensity.toFixed(0)}
+                      </span>
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <button className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl border border-black/[0.05] bg-black/[0.03] py-2 text-[12px] font-bold tracking-wider uppercase transition-all hover:bg-black/[0.05]">
-              View All Forces <ChevronRight size={12} />
-            </button>
-          </div>
-        </div>
-
-        {/* 3. Mid Grid Module: State Vitals vs Regime Narrative */}
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-          {/* State Vitals Group Matrix (4 Horizontal Grid Loops) */}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-2">
-            {VITALS_DATA.map((vital) => {
-              const isUp = vital.trend === "up";
-              return (
-                <div
-                  key={vital.id}
-                  className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/60 bg-white/80 p-4 shadow-sm backdrop-blur-sm"
-                >
-                  <div>
-                    <span className="mb-1 block font-mono text-[12px] font-bold tracking-wider text-slate-400 uppercase">
-                      {vital.label}
-                    </span>
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-3xl font-extrabold tracking-tight text-slate-900">
-                        {vital.value}
-                      </span>
-                      <span
-                        className={`flex items-center font-mono text-xs font-bold ${isUp ? "text-emerald-600" : "text-[var(--color-accent-orange)]"}`}
-                      >
-                        {isUp ? "↑" : "↓"} {vital.change}
-                      </span>
-                    </div>
-                    <span className="font-mono text-[11px] text-slate-400">
-                      vs yesterday
-                    </span>
-                  </div>
-
-                  {/* Simple Sparkline Area Mock Generator */}
-                  <div className="mt-3 flex h-8 w-full items-end gap-[3px]">
-                    {vital.points.map((pt, i) => {
-                      const heightPercent = ((pt - 20) / 60) * 100;
-                      return (
-                        <div
-                          key={i}
-                          className={`flex-1 rounded-t-sm transition-all duration-500 ${isUp ? "bg-emerald-500/20 group-hover:bg-emerald-500/40" : "bg-[var(--color-accent-orange)]/20"}`}
-                          style={{
-                            height: `${Math.max(15, Math.min(100, heightPercent))}%`,
-                          }}
-                        />
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Narrative Box Overlay */}
-          <div className="relative rounded-2xl border border-white/70 bg-white/50 p-5 shadow-sm">
-            <div className="absolute top-4 right-4 text-[var(--color-ring-bronze)]">
-              <Sparkles size={14} className="animate-pulse" />
-            </div>
-            <h3 className="mb-2 font-mono text-xs font-bold tracking-wider text-slate-400 uppercase">
-              Regime Narrative
-            </h3>
-            <p className="space-y-2 font-sans text-xs leading-relaxed font-medium text-slate-700">
-              The system currently favors{" "}
-              <span className="font-bold text-slate-900">
-                structured growth
-              </span>{" "}
-              over exploration. Coordination remains high while volatility
-              remains contained. Decision quality improves when operating
-              through existing structures.
-            </p>
-            <div className="mt-4 flex items-center justify-between border-t border-black/[0.04] pt-3 font-mono text-[11px] text-slate-400">
-              <span>ENGINE: LLM PARSE VECTOR</span>
-              <span>3-4 LINES MAX</span>
-            </div>
-          </div>
-        </div>
-
-        {/* 4. State Evolution Mini Graph Strip Container */}
-        <div className="rounded-xl border border-white/60 bg-white/60 p-4 shadow-sm">
-          <div className="mb-3 flex items-center justify-between">
-            <h3 className="font-mono text-xs font-bold tracking-wider text-slate-500 uppercase">
-              State Evolution{" "}
-              <span className="ml-1 font-normal text-slate-400">
-                • Last 7 Days
-              </span>
-            </h3>
-            <span className="font-mono text-[12px] text-slate-400">
-              Trajectory Timeline
-            </span>
-          </div>
-          <div className="grid grid-cols-2 gap-4 py-2 md:grid-cols-4">
-            {VITALS_DATA.map((v) => (
-              <div
-                key={v.id}
-                className="flex items-center justify-between border-r border-black/[0.04] pr-4 last:border-0"
-              >
-                <span className="font-mono text-xs font-medium text-slate-600">
-                  {v.label}
+            {/* Planet deck */}
+            <div className="rounded-2xl border border-white/60 bg-white/80 p-5 shadow-sm">
+              <div className="mb-4 flex items-center justify-between">
+                <h3 className="font-mono text-xs font-bold tracking-wider text-slate-500 uppercase">
+                  Planetary parliament
+                </h3>
+                <span className="font-mono text-[12px] text-slate-400">
+                  Operator metrics matrix
                 </span>
-                <div className="flex items-center gap-2">
-                  <div className="flex h-5 w-16 items-center justify-center gap-0.5">
-                    {[1, 2, 3, 4, 5].map((idx) => (
-                      <div
-                        key={idx}
-                        className={`w-2 rounded-full ${v.trend === "up" ? "bg-emerald-500" : "bg-[var(--color-accent-orange)]"}`}
-                        style={{
-                          height: `${20 + idx * 12}%`,
-                          opacity: 0.3 + idx * 0.15,
-                        }}
-                      />
-                    ))}
-                  </div>
-                  <span
-                    className={`text-xs font-bold ${v.trend === "up" ? "text-emerald-600" : "text-[var(--color-accent-orange)]"}`}
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                {verdict.map((scene) => (
+                  <div
+                    key={scene.id}
+                    className="group relative flex h-28 flex-col justify-between rounded-xl border border-white/[0.04] bg-[var(--color-primary-dark)] p-3 text-white shadow-md transition-all duration-300 hover:border-[var(--color-ring-bronze)]/40"
                   >
-                    {v.trend === "up" ? "↑" : "↓"}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* 5. Bottom Segment: Planetary Parliament Preview Anchor Deck */}
-        <div className="rounded-2xl border border-white/60 bg-white/80 p-5 shadow-sm">
-          <div className="mb-4 flex items-center justify-between">
-            <h3 className="font-mono text-xs font-bold tracking-wider text-slate-500 uppercase">
-              Planetary Parliament Preview
-            </h3>
-            <span className="font-mono text-[12px] text-slate-400">
-              Operator Metrics Matrix
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {PARLIAMENT_PREVIEW.map((p) => (
-              <div
-                key={p.name}
-                className="group relative flex h-28 flex-col justify-between rounded-xl border border-white/[0.04] bg-[var(--color-primary-dark)] p-3 text-white shadow-md transition-all duration-300 hover:border-[var(--color-ring-bronze)]/40"
-              >
-                <div>
-                  <div className="flex items-start justify-between">
-                    <span className="text-xl">{p.img}</span>
-                    <span className="rounded bg-black/30 px-1.5 py-0.5 font-mono text-[12px] font-bold text-[var(--color-ring-bronze)]">
-                      {p.value}
-                    </span>
+                    <div>
+                      <div className="flex items-start justify-between">
+                        <span className="text-xl">
+                          {PLANET_SYMBOLS[scene.planet] ?? "•"}
+                        </span>
+                        <span className="rounded bg-black/30 px-1.5 py-0.5 font-mono text-[12px] font-bold text-[var(--color-ring-bronze)]">
+                          {scene.intensity.toFixed(0)}
+                        </span>
+                      </div>
+                      <h4 className="mt-2 text-xs font-bold tracking-wide text-[var(--color-primary-light)]">
+                        {scene.planet}
+                      </h4>
+                      <p className="mt-0.5 truncate text-[11px] leading-tight font-medium text-slate-400">
+                        {scene.storyFunction ??
+                          scene.dominantPressure ??
+                          "unclassified"}
+                      </p>
+                    </div>
+                    <div className="mt-2 font-mono text-[10px] font-bold tracking-widest text-[var(--color-accent-glow)]/40 uppercase transition-colors group-hover:text-[var(--color-accent-orange)]">
+                      {scene.house} · {scene.sign}
+                    </div>
                   </div>
-                  <h4 className="mt-2 text-xs font-bold tracking-wide text-[var(--color-primary-light)]">
-                    {p.name}
-                  </h4>
-                  <p className="mt-0.5 truncate text-[11px] leading-tight font-medium text-slate-400">
-                    {p.role}
-                  </p>
-                </div>
-                <div className="mt-2 font-mono text-[10px] font-bold tracking-widest text-[var(--color-accent-glow)]/40 uppercase transition-colors group-hover:text-[var(--color-accent-orange)]">
-                  INFLUENCE STATE
-                </div>
+                ))}
               </div>
-            ))}
-          </div>
 
-          {/* Link Routing out to Screen 2 Deck */}
-          <div className="mt-4 border-t border-black/[0.04] pt-3 text-center">
-            <Link
-              href="/parliament"
-              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-[var(--color-primary-dark)] uppercase transition-colors hover:text-[var(--color-accent-orange)]"
-            >
-              Go to Planetary Parliament <ChevronRight size={14} />
-            </Link>
-          </div>
-        </div>
+              <div className="mt-4 border-t border-black/[0.04] pt-3 text-center">
+                <Link
+                  href="/dashboard"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-[var(--color-primary-dark)] uppercase transition-colors hover:text-[var(--color-accent-orange)]"
+                >
+                  Open the current story <ChevronRight size={14} />
+                </Link>
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </Layout>
+  );
+}
+
+function EmptyState({ title, body }: { title: string; body: string }) {
+  return (
+    <div className="flex min-h-[420px] flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--color-ring-bronze)]/60 bg-white/60 px-6 text-center">
+      <h3 className="font-poster text-3xl uppercase">{title}</h3>
+      <p className="mt-3 max-w-sm text-sm font-semibold text-[var(--color-primary-dark)]/60">
+        {body}
+      </p>
+      <Link
+        href="/nativity/create"
+        className="mt-6 rounded-full bg-[var(--color-primary-dark)] px-5 py-2.5 font-mono text-[10px] font-black tracking-[0.18em] text-[var(--color-primary-light)] uppercase"
+      >
+        Create a natal chart
+      </Link>
+    </div>
   );
 }

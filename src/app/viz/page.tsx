@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useRef, useEffect, useCallback } from "react";
+import Layout from "../components/Layout";
 
 type Tab = "generate" | "vision" | "live";
 
@@ -9,40 +10,42 @@ export default function VizPage() {
   const [activeTab, setActiveTab] = useState<Tab>("generate");
 
   return (
-    <div className="min-h-screen bg-slate-950 font-sans text-slate-100">
-      <div className="mx-auto max-w-6xl p-4 pb-8 sm:p-6">
-        {/* Header */}
-        <header className="mb-4 border-b border-slate-800 pb-4 sm:mb-6">
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            Astro VIZ
-          </h1>
-          <p className="mt-0.5 text-sm text-slate-500">
-            Generate / Analyze / Live Vision
-          </p>
-        </header>
+    <Layout>
+      <div className="min-h-full bg-slate-950 font-sans text-slate-100">
+        <div className="mx-auto max-w-6xl p-4 pb-8 sm:p-6">
+          {/* Header */}
+          <header className="mb-4 border-b border-slate-800 pb-4 sm:mb-6">
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              Astro VIZ
+            </h1>
+            <p className="mt-0.5 text-sm text-slate-500">
+              Generate / Analyze / Live Vision
+            </p>
+          </header>
 
-        {/* Tabs - scrollable on mobile */}
-        <div className="mb-6 flex w-fit gap-1 overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/80 p-1">
-          {(["generate", "vision", "live"] as Tab[]).map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`rounded-lg px-4 py-2 text-sm font-medium whitespace-nowrap capitalize transition sm:px-5 ${
-                activeTab === tab
-                  ? "bg-indigo-600 text-white shadow-md"
-                  : "text-slate-400 hover:text-slate-200"
-              }`}
-            >
-              {tab === "live" ? "🔴 Live" : tab}
-            </button>
-          ))}
+          {/* Tabs - scrollable on mobile */}
+          <div className="mb-6 flex w-fit gap-1 overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/80 p-1">
+            {(["generate", "vision", "live"] as Tab[]).map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`rounded-lg px-4 py-2 text-sm font-medium whitespace-nowrap capitalize transition sm:px-5 ${
+                  activeTab === tab
+                    ? "bg-indigo-600 text-white shadow-md"
+                    : "text-slate-400 hover:text-slate-200"
+                }`}
+              >
+                {tab === "live" ? "🔴 Live" : tab}
+              </button>
+            ))}
+          </div>
+
+          {activeTab === "generate" && <GeneratePanel />}
+          {activeTab === "vision" && <VisionPanel />}
+          {activeTab === "live" && <LivePanel />}
         </div>
-
-        {activeTab === "generate" && <GeneratePanel />}
-        {activeTab === "vision" && <VisionPanel />}
-        {activeTab === "live" && <LivePanel />}
       </div>
-    </div>
+    </Layout>
   );
 }
 

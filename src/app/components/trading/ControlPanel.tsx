@@ -217,7 +217,7 @@ export default function ControlPanel({
     setSections((prev) => ({ ...prev, [id]: !prev[id] }));
 
   const statusTone =
-    status === "LIVE"
+    status === "LIVE" || status === "DB"
       ? "border-emerald-400/40 bg-emerald-400/10 text-emerald-300"
       : status === "SYNC"
         ? "border-amber-400/40 bg-amber-400/10 text-amber-300"

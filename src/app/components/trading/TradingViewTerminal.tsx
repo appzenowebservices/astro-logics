@@ -4,8 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { api } from "~/trpc/react";
 import type { UTCTimestamp } from "lightweight-charts";
 import TradingChart from "./TradingChart";
+import MarketCollectorPanel from "./MarketCollectorPanel";
 import "./tv.css";
-
 
 export interface CandlestickData {
   time: UTCTimestamp;
@@ -21,6 +21,8 @@ type Timeframe = {
   tfParam: string;
   sourceTfParam: string;
 };
+
+export type ChartSource = "live" | "local";
 
 const TIMEFRAMES = [
   { label: "1m", value: 60, tfParam: "M1", sourceTfParam: "M1" },
@@ -142,6 +144,8 @@ export default function TradingViewTerminal() {
     (typeof AVAILABLE_ASSETS)[number]
   >(AVAILABLE_ASSETS[0]);
   const [timeframe, setTimeframe] = useState<Timeframe>(TIMEFRAMES[6]);
+  const [source, setSource] = useState<ChartSource>("live");
+  const [collectorOpen, setCollectorOpen] = useState(false);
   const [history, setHistory] = useState<CandlestickData[]>([]);
 
   const lastProcessedTimeRef = useRef<number | null>(null);
@@ -152,17 +156,41 @@ export default function TradingViewTerminal() {
       timeframe: timeframe?.tfParam,
       count: HISTORY_COUNT,
     },
-    { refetchOnWindowFocus: false },
+    { refetchOnWindowFocus: false, enabled: source === "live" },
+  );
+
+  const storedHistoryQuery = api.trading.getStoredHistory.useQuery(
+    {
+      symbol: selectedAsset?.symbol,
+      timeframe: timeframe?.tfParam,
+      count: HISTORY_COUNT,
+    },
+    { refetchOnWindowFocus: false, enabled: source === "local" },
   );
 
   const liveTickQuery = api.trading.getPrice.useQuery(
     { symbol: selectedAsset?.symbol },
-    { refetchInterval: 1000, enabled: !historyQuery.isFetching },
+    {
+      refetchInterval: 1000,
+      enabled: source === "live" && !historyQuery.isFetching,
+    },
   );
 
+  const [astroMoment, setAstroMoment] = useState(() => new Date());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setAstroMoment(new Date()), 300_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
   const astroChartQuery = api.mundane.calculateChart.useQuery(
-    { dateTime: new Date(), latitude: 51.5, longitude: -0.12, timezone: "UTC" },
-    { refetchInterval: 300000 },
+    {
+      dateTime: astroMoment,
+      latitude: 51.5,
+      longitude: -0.12,
+      timezone: "UTC",
+    },
+    { refetchOnWindowFocus: false },
   );
 
   const assetAstroQuery = api.trading.getAssetAstroState.useQuery(
@@ -170,10 +198,16 @@ export default function TradingViewTerminal() {
     { refetchInterval: 300000, enabled: !!selectedAsset?.symbol },
   );
 
-  useEffect(() => {
-    if (historyQuery.data?.data === undefined) return;
+  const activeHistoryData =
+    source === "live" ? historyQuery.data?.data : storedHistoryQuery.data?.data;
 
-    const rawHistory = normalizeHistory(historyQuery.data.data);
+  useEffect(() => {
+    if (activeHistoryData === undefined) {
+      if (source === "local" && storedHistoryQuery.isSuccess) setHistory([]);
+      return;
+    }
+
+    const rawHistory = normalizeHistory(activeHistoryData);
     const nextHistory = isSubMinuteTimeframe(timeframe)
       ? expandM1Bars(rawHistory, timeframe.value as 5 | 15)
       : rawHistory;
@@ -181,13 +215,17 @@ export default function TradingViewTerminal() {
     setHistory(nextHistory);
     lastProcessedTimeRef.current = null;
   }, [
-    historyQuery.data?.data,
+    activeHistoryData,
+    source,
+    storedHistoryQuery.isSuccess,
     selectedAsset?.symbol,
     timeframe.tfParam,
     timeframe.value,
   ]);
 
   useEffect(() => {
+    if (source !== "live") return;
+
     const liveData = liveTickQuery.data?.data;
     const currentPrice =
       typeof liveData?.bid === "number" ? liveData.bid : liveData?.ask;
@@ -239,18 +277,34 @@ export default function TradingViewTerminal() {
 
   const latestCandle = history[history.length - 1];
   const livePrice =
-    typeof liveTickQuery.data?.data?.bid === "number"
-      ? liveTickQuery.data.data.bid
-      : liveTickQuery.data?.data?.ask;
+    source === "live"
+      ? typeof liveTickQuery.data?.data?.bid === "number"
+        ? liveTickQuery.data.data.bid
+        : liveTickQuery.data?.data?.ask
+      : undefined;
   const displayedPrice = livePrice ?? latestCandle?.close;
-  const brokerTime = formatBrokerTime(liveTickQuery.data?.data?.brokerTime);
-  const liveStatus = historyQuery.isFetching
-    ? "SYNC"
-    : liveTickQuery.isError
-      ? "ERR"
-      : liveTickQuery.isLoading
-        ? "WAIT"
-        : "LIVE";
+  const brokerTime =
+    source === "live"
+      ? formatBrokerTime(liveTickQuery.data?.data?.brokerTime)
+      : "";
+  const chartStatus =
+    source === "local"
+      ? storedHistoryQuery.isFetching
+        ? "SYNC"
+        : storedHistoryQuery.isError
+          ? "ERR"
+          : history.length > 0
+            ? "DB"
+            : "EMPTY"
+      : historyQuery.isFetching
+        ? "SYNC"
+        : liveTickQuery.isError
+          ? "ERR"
+          : liveTickQuery.isLoading
+            ? "WAIT"
+            : "LIVE";
+  const chartLoading =
+    source === "live" ? historyQuery.isFetching : storedHistoryQuery.isFetching;
 
   return (
     <div className="tv-terminal relative h-[calc(100vh-140px)] w-full">
@@ -265,18 +319,27 @@ export default function TradingViewTerminal() {
           if (nextTf) setTimeframe(nextTf);
         }}
         price={displayedPrice}
-        status={liveStatus}
+        status={chartStatus}
         brokerTime={brokerTime}
         assets={AVAILABLE_ASSETS}
         timeframes={TIMEFRAMES}
+        source={source}
+        onSourceChange={setSource}
+        onOpenCollector={() => setCollectorOpen(true)}
         onSymbolChange={(symbol) => {
           const nextAsset = AVAILABLE_ASSETS.find(
             (asset) => asset.symbol === symbol,
           );
           if (nextAsset) setSelectedAsset(nextAsset);
         }}
-        loading={historyQuery.isFetching}
+        loading={chartLoading}
       />
+
+      {collectorOpen && (
+        <div className="absolute inset-0 z-[150] flex items-center justify-center bg-black/70 p-4">
+          <MarketCollectorPanel onClose={() => setCollectorOpen(false)} />
+        </div>
+      )}
     </div>
   );
 }

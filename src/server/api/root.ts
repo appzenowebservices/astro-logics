@@ -10,6 +10,7 @@ import { inviteRouter } from "./routers/invite";
 import { postRouter } from "./routers/post";
 import { billingRouter } from "./routers/billing";
 import { tradingAccountRouter } from "./routers/tradingAccount";
+import { notificationRouter } from "./routers/notification";
 
 /**
  * This is the primary router for your server.
@@ -27,6 +28,7 @@ export const appRouter = createTRPCRouter({
 
   admin: adminRouter,
   trading: tradeRouter,
+  notification: notificationRouter,
 
   // SaaS
   invite: inviteRouter,

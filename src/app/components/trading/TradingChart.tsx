@@ -58,6 +58,9 @@ export default function TradingChart({
   assets = [],
   timeframes = [],
   onSymbolChange,
+  source = "live",
+  onSourceChange,
+  onOpenCollector,
   drawingsCount = 0,
   loading = false,
   executionPanel,
@@ -74,6 +77,9 @@ export default function TradingChart({
   assets?: ReadonlyArray<{ symbol: string; label: string }>;
   timeframes?: ReadonlyArray<{ label: string; tfParam: string }>;
   onSymbolChange?: (symbol: string) => void;
+  source?: "live" | "local";
+  onSourceChange?: (source: "live" | "local") => void;
+  onOpenCollector?: () => void;
   drawingsCount?: number;
   loading?: boolean;
   executionPanel?: React.ReactNode;
@@ -108,7 +114,7 @@ export default function TradingChart({
   const [panelOpen, setPanelOpen] = useState(true);
   const [forecast, setForecast] = useState<ForecastView | null>(null);
   const forecastSeriesRef = useRef<ISeriesApi<"Line">[]>([]);
-const [layers, setLayers] = useState<LayerState>({
+  const [layers, setLayers] = useState<LayerState>({
     swingHighs: false,
     swingLows: false,
     labels: false,
@@ -120,19 +126,19 @@ const [layers, setLayers] = useState<LayerState>({
     events: true,
   });
 
-  const { data: savedDrawings, refetch: refetchDrawings } = api.trading.getChartDrawings.useQuery(
-    { symbol, timeframe },
-    { enabled: !!symbol && isChartInitialized },
-  );
+  const { data: savedDrawings, refetch: refetchDrawings } =
+    api.trading.getChartDrawings.useQuery(
+      { symbol, timeframe },
+      { enabled: !!symbol && isChartInitialized },
+    );
 
   const handleSaveDrawing = async (drawing: any, customId?: string) => {
     if (!drawing || !drawing.type || !drawing.anchors) return;
 
     const drawingId = customId || `${drawing.type}-${Date.now()}`;
     const fibOpts = drawing.fibOptions || drawing.options || {};
-    const options = drawing.type === "custom-fib-retracement"
-      ? fibOpts
-      : drawing.options;
+    const options =
+      drawing.type === "custom-fib-retracement" ? fibOpts : drawing.options;
 
     await saveChartDrawingMutation.mutateAsync({
       symbol,
@@ -150,8 +156,14 @@ const [layers, setLayers] = useState<LayerState>({
 
     const drawingId = `date-range-${Date.now()}`;
     const anchors = [
-      { time: timeRangeSelection.start, price: normalizedHistory[0]?.open ?? 0 },
-      { time: timeRangeSelection.end, price: normalizedHistory[normalizedHistory.length - 1]?.open ?? 0 },
+      {
+        time: timeRangeSelection.start,
+        price: normalizedHistory[0]?.open ?? 0,
+      },
+      {
+        time: timeRangeSelection.end,
+        price: normalizedHistory[normalizedHistory.length - 1]?.open ?? 0,
+      },
     ];
 
     await saveChartDrawingMutation.mutateAsync({
@@ -173,7 +185,8 @@ const [layers, setLayers] = useState<LayerState>({
     setIsAnalyzing(true);
 
     const candles = normalizedHistory.filter(
-      (c) => c.time >= timeRangeSelection.start && c.time <= timeRangeSelection.end,
+      (c) =>
+        c.time >= timeRangeSelection.start && c.time <= timeRangeSelection.end,
     );
 
     if (candles.length === 0) {
@@ -213,15 +226,33 @@ const [layers, setLayers] = useState<LayerState>({
     const registry = getToolRegistry();
 
     const inRange = (time: number | undefined) =>
-      time !== undefined && time >= timeRangeSelection!.start && time <= timeRangeSelection!.end;
+      time !== undefined &&
+      time >= timeRangeSelection!.start &&
+      time <= timeRangeSelection!.end;
 
     const events = analysis.events || [];
-    const volatilitySweeps = events.filter((e) => (e.type === "BSL_SWEEP" || e.type === "SSL_SWEEP") && inRange(e.time));
-    const structureBreaks = events.filter((e) => (e.type === "BULLISH_STRUCTURE_BREAK" || e.type === "BEARISH_STRUCTURE_BREAK" || e.type === "REGIME_SHIFT") && inRange(e.time));
-    const compressionEvents = events.filter((e) => (e.type === "VOLATILITY_COLLAPSE" || e.type === "COMPRESSION_RELEASE") && inRange(e.time));
+    const volatilitySweeps = events.filter(
+      (e) =>
+        (e.type === "BSL_SWEEP" || e.type === "SSL_SWEEP") && inRange(e.time),
+    );
+    const structureBreaks = events.filter(
+      (e) =>
+        (e.type === "BULLISH_STRUCTURE_BREAK" ||
+          e.type === "BEARISH_STRUCTURE_BREAK" ||
+          e.type === "REGIME_SHIFT") &&
+        inRange(e.time),
+    );
+    const compressionEvents = events.filter(
+      (e) =>
+        (e.type === "VOLATILITY_COLLAPSE" ||
+          e.type === "COMPRESSION_RELEASE") &&
+        inRange(e.time),
+    );
 
     const candlesInRange = normalizedHistory.filter(
-      (c) => c.time >= timeRangeSelection!.start && c.time <= timeRangeSelection!.end
+      (c) =>
+        c.time >= timeRangeSelection!.start &&
+        c.time <= timeRangeSelection!.end,
     );
 
     if (candlesInRange.length > 0) {
@@ -236,7 +267,10 @@ const [layers, setLayers] = useState<LayerState>({
         `hh-${highestHigh}-${Date.now()}`,
         [
           { time: firstCandle.time as UTCTimestamp, price: highestHigh },
-          { time: Math.floor(Date.now() / 1000) + 86400 * 30, price: highestHigh },
+          {
+            time: Math.floor(Date.now() / 1000) + 86400 * 30,
+            price: highestHigh,
+          },
         ],
         { lineWidth: 2, lineColor: "#10b981" },
       );
@@ -250,7 +284,10 @@ const [layers, setLayers] = useState<LayerState>({
         `ll-${lowestLow}-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
         [
           { time: firstCandle.time as UTCTimestamp, price: lowestLow },
-          { time: Math.floor(Date.now() / 1000) + 86400 * 30, price: lowestLow },
+          {
+            time: Math.floor(Date.now() / 1000) + 86400 * 30,
+            price: lowestLow,
+          },
         ],
         { lineWidth: 2, lineColor: "#ef4444" },
       );
@@ -264,10 +301,14 @@ const [layers, setLayers] = useState<LayerState>({
         `auto-fib-${Date.now()}`,
         [
           { time: candlesInRange[0].time as UTCTimestamp, price: highestHigh },
-          { time: candlesInRange[candlesInRange.length - 1].time as UTCTimestamp, price: lowestLow },
+          {
+            time: candlesInRange[candlesInRange.length - 1]
+              .time as UTCTimestamp,
+            price: lowestLow,
+          },
         ],
         { lineWidth: 1 },
-        { levels: [0, 0.214, 0.295, 0.705, 0.786, 1], showPrices: true }
+        { levels: [0, 0.214, 0.295, 0.705, 0.786, 1], showPrices: true },
       );
       console.log("Fib drawing created:", fibDrawing);
       if (fibDrawing) {
@@ -301,8 +342,16 @@ const [layers, setLayers] = useState<LayerState>({
 
     const allDrawings = drawingManagerRef.current.getAllDrawings();
     for (const drawing of allDrawings) {
-      if (drawing.type === "custom-fib-retracement" && drawing.setFibOptions && style.levels) {
-        drawing.setFibOptions({ levels: style.levels, showPrices: style.showPrices, showPercentages: style.showPercentages });
+      if (
+        drawing.type === "custom-fib-retracement" &&
+        drawing.setFibOptions &&
+        style.levels
+      ) {
+        drawing.setFibOptions({
+          levels: style.levels,
+          showPrices: style.showPrices,
+          showPercentages: style.showPercentages,
+        });
       } else {
         drawing.updateStyle(style);
       }
@@ -315,7 +364,10 @@ const [layers, setLayers] = useState<LayerState>({
           drawingId: drawing.id,
           anchors: drawing.anchors,
           style: drawing.style,
-          options: drawing.type === "custom-fib-retracement" ? fibOpts : drawing.options,
+          options:
+            drawing.type === "custom-fib-retracement"
+              ? fibOpts
+              : drawing.options,
         });
       } catch (error) {
         console.error("Failed to update drawing:", error);
@@ -458,7 +510,10 @@ const [layers, setLayers] = useState<LayerState>({
           saved.drawingId,
           saved.anchors,
           saved.style || {},
-          saved.options || { levels: [0, 0.214, 0.295, 0.705, 0.786, 1], showPrices: true },
+          saved.options || {
+            levels: [0, 0.214, 0.295, 0.705, 0.786, 1],
+            showPrices: true,
+          },
         );
       } else {
         drawing = registry.createDrawing(
@@ -471,7 +526,11 @@ const [layers, setLayers] = useState<LayerState>({
       if (drawing) {
         manager.addDrawing(drawing);
       } else {
-        console.log("Failed to create drawing:", saved.drawingType, saved.drawingId);
+        console.log(
+          "Failed to create drawing:",
+          saved.drawingType,
+          saved.drawingId,
+        );
       }
     });
   }, [savedDrawings]);
@@ -547,7 +606,7 @@ const [layers, setLayers] = useState<LayerState>({
     };
 
     const handleMouseUp = () => {
-if (isMouseDown && previewId && startPoint && activeTool) {
+      if (isMouseDown && previewId && startPoint && activeTool) {
         const drawing = manager.getDrawing(previewId);
         if (drawing && drawing.isValid()) {
           // Save the completed drawing to DB
@@ -585,7 +644,7 @@ if (isMouseDown && previewId && startPoint && activeTool) {
         isMouseDown = false;
         startPoint = null;
         previewId = null;
-      };
+      }
 
       isMouseDown = false;
       startPoint = null;
@@ -596,14 +655,14 @@ if (isMouseDown && previewId && startPoint && activeTool) {
     container.addEventListener("mousemove", handleMouseMove);
     container.addEventListener("mouseup", handleMouseUp);
 
-if (activeTool) {
+    if (activeTool) {
       chart.applyOptions({
         handleScroll: false,
         handleScale: false,
       });
     }
 
-const unsubscribe = manager.on("drawing:added", (event) => {
+    const unsubscribe = manager.on("drawing:added", (event) => {
       const drawing = event.drawing;
       if (drawing && "type" in drawing) {
         if (drawing.type === "date-range") {
@@ -618,24 +677,25 @@ const unsubscribe = manager.on("drawing:added", (event) => {
           }
         }
         if (drawing.type === "rectangle") {
-           const anchors = drawing.anchors;
-           if (anchors && anchors.length >= 2) {
-             const times = anchors.map((a: any) => a.time as UTCTimestamp);
-             const prices = anchors.map((a: any) => a.price as number);
-             setBoxSelection({
-               start: Math.min(...times),
-               end: Math.max(...times),
-               priceLow: Math.min(...prices),
-               priceHigh: Math.max(...prices),
-             });
-             setActiveTool(null);
-           }
-         }
+          const anchors = drawing.anchors;
+          if (anchors && anchors.length >= 2) {
+            const times = anchors.map((a: any) => a.time as UTCTimestamp);
+            const prices = anchors.map((a: any) => a.price as number);
+            setBoxSelection({
+              start: Math.min(...times),
+              end: Math.max(...times),
+              priceLow: Math.min(...prices),
+              priceHigh: Math.max(...prices),
+            });
+            setActiveTool(null);
+          }
+        }
       }
     });
 
     const handleDrawingSelected = (event: any) => {
-      const drawing = event.drawing || drawingManagerRef.current?.getDrawing(event.drawingId);
+      const drawing =
+        event.drawing || drawingManagerRef.current?.getDrawing(event.drawingId);
       if (drawing) {
         setSelectedDrawingId(event.drawingId);
         const baseStyle = {
@@ -655,14 +715,20 @@ const unsubscribe = manager.on("drawing:added", (event) => {
         }
       }
     };
-    
+
     const handleDrawingDeselected = () => {
       setSelectedDrawingId(null);
       setSelectedDrawingStyle(null);
     };
 
-    const unsubscribeSelected = manager.on("drawing:selected", handleDrawingSelected);
-    const unsubscribeDeselected = manager.on("drawing:deselected", handleDrawingDeselected);
+    const unsubscribeSelected = manager.on(
+      "drawing:selected",
+      handleDrawingSelected,
+    );
+    const unsubscribeDeselected = manager.on(
+      "drawing:deselected",
+      handleDrawingDeselected,
+    );
 
     return () => {
       unsubscribe();
@@ -690,6 +756,9 @@ const unsubscribe = manager.on("drawing:added", (event) => {
         timeframes={timeframes}
         timeframe={timeframe}
         onTimeframeChange={(tf) => onTimeframeChange?.(tf)}
+        source={source}
+        onSourceChange={onSourceChange}
+        onOpenCollector={onOpenCollector}
         layers={layers}
         onToggleLayer={(key) =>
           setLayers((prev) => ({ ...prev, [key]: !prev[key] }))
@@ -698,110 +767,110 @@ const unsubscribe = manager.on("drawing:added", (event) => {
 
       <div className="flex min-h-0 flex-1">
         <div className="relative min-w-0 flex-1">
-        <MarketChartRenderer
-        chartRef={chartRef}
-        seriesRef={seriesRef}
-        markersRef={markersRef}
-        data={data}
-        layers={layers}
-      />
-
-        {windowAnalysis && (
-          <WindowAnalysisPanel
-            analysis={windowAnalysis}
-            symbol={symbol}
-            timeframe={timeframe}
-            onStitch={() => {
-              console.log("Stitch triggered for:", windowAnalysis);
-            }}
-            isAnalyzing={isAnalyzing}
+          <MarketChartRenderer
+            chartRef={chartRef}
+            seriesRef={seriesRef}
+            markersRef={markersRef}
+            data={data}
+            layers={layers}
           />
-        )}
 
-        {selectedDrawingId && (
-          <DrawingStyleEditor
-            selectedDrawingId={selectedDrawingId}
-            currentStyle={selectedDrawingStyle}
-            onUpdateAllStyles={handleUpdateAllStyles}
-            onDelete={handleDeleteDrawing}
-            onClose={() => {
-              setSelectedDrawingId(null);
-              setSelectedDrawingStyle(null);
-            }}
-          />
-        )}
+          {windowAnalysis && (
+            <WindowAnalysisPanel
+              analysis={windowAnalysis}
+              symbol={symbol}
+              timeframe={timeframe}
+              onStitch={() => {
+                console.log("Stitch triggered for:", windowAnalysis);
+              }}
+              isAnalyzing={isAnalyzing}
+            />
+          )}
 
-        <div ref={chartContainerRef} className="h-full w-full" />
+          {selectedDrawingId && (
+            <DrawingStyleEditor
+              selectedDrawingId={selectedDrawingId}
+              currentStyle={selectedDrawingStyle}
+              onUpdateAllStyles={handleUpdateAllStyles}
+              onDelete={handleDeleteDrawing}
+              onClose={() => {
+                setSelectedDrawingId(null);
+                setSelectedDrawingStyle(null);
+              }}
+            />
+          )}
 
-        {loading && (
-          <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#060607]/90 font-mono text-[12px] tracking-[0.2em] text-white/40 uppercase backdrop-blur-sm">
-            <div className="mb-3 h-6 w-6 animate-spin rounded-full border-2 border-[var(--color-accent-orange)] border-t-transparent" />
-            Synchronising engine…
-          </div>
-        )}
+          <div ref={chartContainerRef} className="h-full w-full" />
 
-        {forecast && (
-          <div className="absolute top-3 left-3 z-[80] flex items-center gap-2 rounded-full border border-[var(--color-accent-orange)]/40 bg-black/70 px-3 py-1.5 font-mono text-[11px] font-black tracking-[0.14em] text-[var(--color-accent-orange)] uppercase backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent-orange)]" />
-            Forecast {forecast.horizon}
-            <span className="text-white/30">5–95% · 25–75%</span>
+          {loading && (
+            <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#060607]/90 font-mono text-[12px] tracking-[0.2em] text-white/40 uppercase backdrop-blur-sm">
+              <div className="mb-3 h-6 w-6 animate-spin rounded-full border-2 border-[var(--color-accent-orange)] border-t-transparent" />
+              Synchronising engine…
+            </div>
+          )}
+
+          {forecast && (
+            <div className="absolute top-3 left-3 z-[80] flex items-center gap-2 rounded-full border border-[var(--color-accent-orange)]/40 bg-black/70 px-3 py-1.5 font-mono text-[11px] font-black tracking-[0.14em] text-[var(--color-accent-orange)] uppercase backdrop-blur">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent-orange)]" />
+              Forecast {forecast.horizon}
+              <span className="text-white/30">5–95% · 25–75%</span>
+              <button
+                type="button"
+                onClick={() => setForecast(null)}
+                aria-label="Clear forecast overlay"
+                className="ml-1 text-white/40 transition-colors hover:text-white"
+              >
+                ✕
+              </button>
+            </div>
+          )}
+
+          {!panelOpen && (
             <button
               type="button"
-              onClick={() => setForecast(null)}
-              aria-label="Clear forecast overlay"
-              className="ml-1 text-white/40 transition-colors hover:text-white"
+              onClick={() => setPanelOpen(true)}
+              className="absolute top-3 right-3 z-[90] flex items-center gap-2 rounded-lg border border-white/15 bg-black/70 px-3 py-2 font-mono text-[11px] font-black tracking-[0.18em] text-white/70 uppercase backdrop-blur transition-colors hover:border-[var(--color-accent-orange)]/50 hover:text-white"
             >
-              ✕
+              <PanelRightOpen className="h-3.5 w-3.5" />
+              Controls
             </button>
-          </div>
-        )}
+          )}
 
-        {!panelOpen && (
-          <button
-            type="button"
-            onClick={() => setPanelOpen(true)}
-            className="absolute top-3 right-3 z-[90] flex items-center gap-2 rounded-lg border border-white/15 bg-black/70 px-3 py-2 font-mono text-[11px] font-black tracking-[0.18em] text-white/70 uppercase backdrop-blur transition-colors hover:border-[var(--color-accent-orange)]/50 hover:text-white"
-          >
-            <PanelRightOpen className="h-3.5 w-3.5" />
-            Controls
-          </button>
-        )}
+          <DrawingToolbar
+            variant="rail"
+            activeTool={activeTool}
+            onToolSelect={setActiveTool}
+            hasTimeRangeSelection={!!timeRangeSelection}
+            onProcessRange={handleAnalyzeWindow}
+            isProcessing={isAnalyzing}
+          />
+        </div>
 
-        <DrawingToolbar
-          variant="rail"
+        <ControlPanel
+          open={panelOpen}
+          onClose={() => setPanelOpen(false)}
+          symbol={symbol}
+          price={price}
+          status={status}
+          brokerTime={brokerTime}
+          drawingsCount={panelDrawings}
+          assets={assets}
+          onSymbolChange={onSymbolChange ?? (() => undefined)}
+          timeframes={timeframes}
+          timeframe={timeframe}
+          onTimeframeChange={(tf) => onTimeframeChange?.(tf)}
+          layers={layers}
+          onToggleLayer={(key) =>
+            setLayers((prev) => ({ ...prev, [key]: !prev[key] }))
+          }
           activeTool={activeTool}
           onToolSelect={setActiveTool}
           hasTimeRangeSelection={!!timeRangeSelection}
           onProcessRange={handleAnalyzeWindow}
           isProcessing={isAnalyzing}
+          analysis={windowAnalysis}
+          onForecast={setForecast}
         />
-        </div>
-
-      <ControlPanel
-        open={panelOpen}
-        onClose={() => setPanelOpen(false)}
-        symbol={symbol}
-        price={price}
-        status={status}
-        brokerTime={brokerTime}
-        drawingsCount={panelDrawings}
-        assets={assets}
-        onSymbolChange={onSymbolChange ?? (() => undefined)}
-        timeframes={timeframes}
-        timeframe={timeframe}
-        onTimeframeChange={(tf) => onTimeframeChange?.(tf)}
-        layers={layers}
-        onToggleLayer={(key) =>
-          setLayers((prev) => ({ ...prev, [key]: !prev[key] }))
-        }
-        activeTool={activeTool}
-        onToolSelect={setActiveTool}
-        hasTimeRangeSelection={!!timeRangeSelection}
-        onProcessRange={handleAnalyzeWindow}
-        isProcessing={isAnalyzing}
-        analysis={windowAnalysis}
-        onForecast={setForecast}
-      />
       </div>
     </div>
   );

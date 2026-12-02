@@ -19,6 +19,10 @@
 const nextConfig = {
   reactStrictMode: true,
 
+  // swisseph-wasm is ESM with a WASM payload; keeping it external avoids
+  // webpack wrapping its `createRequire` host call in the server bundle.
+  serverExternalPackages: ["swisseph-wasm"],
+
   // The VPS has 2 vCPUs / 4 GB. Serialising build workers keeps Next's peak
   // memory inside the box's headroom (parallel builds have rebooted it before).
   experimental: {

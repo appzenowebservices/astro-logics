@@ -11,6 +11,13 @@ import {
 import { PlanetaryPersonalityService } from "~/server/services/planetaryPersonality";
 import { TransitCalculator } from "~/server/services/transitCalculator";
 import { SarvatobhadraCalculator } from "~/server/services/sarvatobhadraCalculator";
+import { computePanchang } from "~/server/services/panchang";
+import { computeDivisionalChart } from "~/server/services/divisional";
+import {
+  buildTemporalRange,
+  getTemporalRange,
+} from "~/server/services/temporalState";
+import { startTemporalLoop } from "~/server/services/temporalScheduler";
 import {
   getPlanetOntology,
   getHouseSceneOntology,
@@ -493,6 +500,94 @@ export const nativityRouter = createTRPCRouter({
       return chart;
     }),
 
+  /**
+   * Panchang (five limbs) for the birth moment and for today, at the chart's
+   * stored place. Computed on demand from Swiss Ephemeris; nothing persisted.
+   */
+  getPanchang: protectedProcedure
+    .input(z.object({ nativityChartId: z.string() }))
+    .query(async ({ ctx, input }) => {
+      const chart = await db.nativityChart.findUnique({
+        where: { id: input.nativityChartId },
+        select: {
+          id: true,
+          userId: true,
+          birthDateTime: true,
+          timezone: true,
+          latitude: true,
+          longitude: true,
+          locationName: true,
+        },
+      });
+
+      if (!chart || chart.userId !== ctx.session.user.id) {
+        throw new TRPCError({ code: "UNAUTHORIZED" });
+      }
+
+      let timezone = chart.timezone || "UTC";
+      try {
+        new Intl.DateTimeFormat("en-GB", { timeZone: timezone });
+      } catch {
+        timezone = "UTC";
+      }
+
+      const [birth, today] = await Promise.all([
+        computePanchang(
+          chart.birthDateTime,
+          timezone,
+          chart.latitude,
+          chart.longitude,
+        ),
+        computePanchang(new Date(), timezone, chart.latitude, chart.longitude),
+      ]);
+
+      return {
+        chartId: chart.id,
+        place: chart.locationName || "",
+        timezone,
+        latitude: chart.latitude,
+        longitude: chart.longitude,
+        birth,
+        today,
+      };
+    }),
+
+  /**
+   * Divisional (varga) positions computed from the stored birth instant and
+   * place. D9 Navamsa and D10 Dashamsa are derived from the same sidereal
+   * longitudes the natal chart uses; nothing new is stored.
+   */
+  getDivisionalChart: protectedProcedure
+    .input(
+      z.object({
+        nativityChartId: z.string(),
+        division: z.enum(["D9", "D10"]),
+      }),
+    )
+    .query(async ({ ctx, input }) => {
+      const chart = await db.nativityChart.findUnique({
+        where: { id: input.nativityChartId },
+        select: {
+          id: true,
+          userId: true,
+          birthDateTime: true,
+          latitude: true,
+          longitude: true,
+        },
+      });
+
+      if (!chart || chart.userId !== ctx.session.user.id) {
+        throw new TRPCError({ code: "UNAUTHORIZED" });
+      }
+
+      return computeDivisionalChart({
+        birthDateTime: chart.birthDateTime,
+        latitude: chart.latitude,
+        longitude: chart.longitude,
+        division: input.division,
+      });
+    }),
+
   // =========================================================
   // CREATE CHART PROCEDURE
   // =========================================================
@@ -829,48 +924,36 @@ export const nativityRouter = createTRPCRouter({
               strength: dignity.strength,
 
               // ===========================================
-              // CORE SCALAR AXES
+              // CORE SCALAR AXES (from the operator layer)
               // ===========================================
 
-              // agency:
-              //   computedState.vectorState.agency,
+              agency: computedState.cognitionState.agency,
 
-              // stability:
-              //   computedState.vectorState.stability,
+              stability: computedState.cognitionState.stability,
 
-              // abstraction:
-              //   computedState.vectorState.abstraction,
+              abstraction: computedState.cognitionState.abstraction,
 
-              // emotionality:
-              //   computedState.vectorState.emotionality,
+              novelty: computedState.cognitionState.novelty,
 
-              // novelty:
-              //   computedState.vectorState.novelty,
+              coherence: computedState.cognitionState.coherence,
 
-              // coherence:
-              //   computedState.vectorState.coherence,
+              sociality: computedState.cognitionState.sociality,
 
-              // sociality:
-              //   computedState.vectorState.sociality,
-
-              // futureOrientation:
-              //   computedState.vectorState.future_orientation,
+              futureOrientation: computedState.cognitionState.futureOrientation,
 
               // ===========================================
               // SYMBOLIC METRICS
               // ===========================================
 
-              // symbolicPressure:
-              //   computedState.vectorState.symbolicPressure,
+              symbolicPressure: computedState.vectorState.symbolicPressure,
 
-              // tensionLevel:
-              //   computedState.vectorState.tensionLevel,
+              tensionLevel: computedState.vectorState.tensionLevel,
 
-              // integrationDifficulty:
-              //   computedState.vectorState.integrationDifficulty,
+              integrationDifficulty:
+                computedState.vectorState.integrationDifficulty,
 
-              // manifestationStrength:
-              //   computedState.vectorState.manifestationStrength,
+              manifestationStrength:
+                computedState.vectorState.manifestationStrength,
 
               // ===========================================
               // LATENT REPRESENTATION
@@ -884,11 +967,7 @@ export const nativityRouter = createTRPCRouter({
               // STATES
               // ===========================================
 
-              // astroState:
-              //   computedState.astroState,
-
-              // narrativeState:
-              //   computedState.narrativeState,
+              astroState: computedState.astroState,
 
               // ===========================================
               // RAW ONTOLOGY SNAPSHOTS
@@ -1224,6 +1303,20 @@ export const nativityRouter = createTRPCRouter({
               speed: true,
               finalState: true,
               latentVector: true,
+              agency: true,
+              stability: true,
+              abstraction: true,
+              emotionality: true,
+              novelty: true,
+              coherence: true,
+              sociality: true,
+              futureOrientation: true,
+              symbolicPressure: true,
+              tensionLevel: true,
+              integrationDifficulty: true,
+              manifestationStrength: true,
+              astroState: true,
+              narrativeState: true,
             },
           },
         },
@@ -1413,6 +1506,74 @@ export const nativityRouter = createTRPCRouter({
         chartName: chart.name,
         dailyStates,
       };
+    }),
+
+  /**
+   * Build and persist the three temporal layers (StateVector, PurposeState,
+   * ConsciousnessState) for a chart across a date window.
+   */
+  buildTemporalTimeline: protectedProcedure
+    .input(
+      z.object({
+        nativityChartId: z.string(),
+        startDate: z.string(),
+        endDate: z.string(),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      const chart = await db.nativityChart.findUnique({
+        where: { id: input.nativityChartId },
+        include: {
+          planetaryProfiles: {
+            select: {
+              planet: true,
+              longitude: true,
+              houseCusp: true,
+              houseSign: true,
+            },
+          },
+        },
+      });
+
+      if (!chart) throw new Error("Chart not found");
+      if (chart.userId !== ctx.session.user.id) throw new Error("Unauthorized");
+
+      const start = new Date(input.startDate);
+      const end = new Date(input.endDate);
+      if (isNaN(start.getTime()) || isNaN(end.getTime()))
+        throw new Error("Invalid dates");
+
+      const built = await buildTemporalRange(chart, start, end);
+      return { success: true, built: built.length, days: built };
+    }),
+
+  /**
+   * Read the persisted temporal layers for the timeline matrix.
+   */
+  getTemporalTimeline: protectedProcedure
+    .input(
+      z.object({
+        nativityChartId: z.string(),
+        startDate: z.string(),
+        endDate: z.string(),
+      }),
+    )
+    .query(async ({ ctx, input }) => {
+      const chart = await db.nativityChart.findUnique({
+        where: { id: input.nativityChartId },
+        select: { id: true, userId: true },
+      });
+
+      if (!chart) throw new Error("Chart not found");
+      if (chart.userId !== ctx.session.user.id) throw new Error("Unauthorized");
+
+      const start = new Date(input.startDate);
+      const end = new Date(input.endDate);
+      if (isNaN(start.getTime()) || isNaN(end.getTime()))
+        throw new Error("Invalid dates");
+
+      const timeline = await getTemporalRange(chart.id, start, end);
+      return { timeline };
     }),
 
   /**
@@ -3021,3 +3182,8 @@ Theme:`;
       }));
     }),
 });
+
+// Start the opt-in daily temporal capture loop once per Node process.
+if (process.env.NEXT_RUNTIME === "nodejs") {
+  startTemporalLoop();
+}

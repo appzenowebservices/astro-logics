@@ -21,7 +21,7 @@
     "assets:build": "node scripts/build-assets.mjs",
     "assets:validate": "node scripts/validate-assets.mjs",
     "assets:report": "node scripts/report-assets.mjs",
-    "dev:web": "next dev --turbo -p 8888",
+    "dev:web": "next dev -p 8888",
     "dev:bridge": "cd trading && npm run bridge",
     "dev": "concurrently \"npm run dev:web\" \"npm run dev:bridge\""
   },

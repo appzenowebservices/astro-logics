@@ -14,6 +14,7 @@ import {
 import { PCA } from "ml-pca";
 import { UMAP } from "umap-js";
 import { api } from "~/trpc/react";
+import Layout from "../components/Layout";
 
 export default function AstroLatentSpaceVisualizer() {
   const PLANETS = [
@@ -506,7 +507,8 @@ export default function AstroLatentSpaceVisualizer() {
   }, [projectedData, selectedPlanet]);
 
   return (
-    <div className="min-h-screen space-y-6 bg-black p-6 text-white">
+    <Layout>
+      <div className="min-h-full space-y-6 bg-black p-6 text-white">
       {/* Header */}
       <div className="space-y-2">
         <h1 className="bg-gradient-to-r from-zinc-100 via-zinc-400 to-zinc-600 bg-clip-text text-4xl font-bold tracking-tight text-transparent">
@@ -1007,5 +1009,6 @@ export default function AstroLatentSpaceVisualizer() {
         </div>
       </div>
     </div>
+    </Layout>
   );
 }

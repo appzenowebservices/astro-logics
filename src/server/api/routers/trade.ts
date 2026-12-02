@@ -21,6 +21,17 @@ import {
   getAssetSessionAstroBrief,
 } from "~/server/services/marketAstroService";
 import type { MarketInferenceInput } from "~/server/services/marketInference";
+import {
+  getStoredCandles,
+  ingestCandles,
+  normalizeCandles,
+} from "~/server/services/marketCandles";
+import {
+  getCollectorOverview,
+  runCollectorOnce,
+  startCollectorLoop,
+  updateCollectorConfig,
+} from "~/server/services/marketCollector";
 
 const EventSchema = z.object({
   type: z.string(),
@@ -28,8 +39,6 @@ const EventSchema = z.object({
   confidence: z.number(),
   narrative: z.string().optional(),
 });
-
-
 
 const MarketInferenceInputSchema: z.ZodType<MarketInferenceInput> = z.object({
   symbol: z.string(),
@@ -189,7 +198,7 @@ export const tradeRouter = createTRPCRouter({
       try {
         // Hits the new historical endpoint on your Python FastAPI backend
         const response = await axios.get(
-          `http://127.0.0.1:8000/history/${input.symbol}`,
+          `${BRIDGE_BASE}/history/${input.symbol}`,
           {
             params: {
               timeframe: input.timeframe,
@@ -198,19 +207,120 @@ export const tradeRouter = createTRPCRouter({
           },
         );
 
+        const candles = normalizeCandles(response.data?.data);
+
+        // Persist the pulled bars. A storage failure must not break the chart,
+        // so it is logged and the bridge payload is still returned.
+        try {
+          await ingestCandles(input.symbol, input.timeframe, candles);
+        } catch (persistError) {
+          console.error(
+            `Market candle persistence failed for ${input.symbol} ${input.timeframe}:`,
+            persistError,
+          );
+        }
+
         // Standardize returning the explicit nested data array matching python payload structure
         return {
           success: true,
+          source: "bridge" as const,
           data: response.data.data,
         };
       } catch (error) {
         console.error(`MT5 Bridge History Error for ${input.symbol}:`, error);
+
+        // Bridge is the live source, but the local store survives restarts and
+        // API outages. Serve it instead of failing the terminal.
+        try {
+          const stored = await getStoredCandles(
+            input.symbol,
+            input.timeframe,
+            input.count,
+          );
+
+          if (stored.length > 0) {
+            return {
+              success: true,
+              source: "local" as const,
+              data: stored,
+            };
+          }
+        } catch (storeError) {
+          console.error(
+            `Local candle read failed for ${input.symbol} ${input.timeframe}:`,
+            storeError,
+          );
+        }
+
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
           message: "Failed to fetch MT5 history pipeline data",
         });
       }
     }),
+
+  // ==========================================
+  // LOCAL CANDLE STORE
+  // ==========================================
+  getStoredHistory: protectedProcedure
+    .input(
+      z.object({
+        symbol: z.string(),
+        timeframe: z.string().default("M15"),
+        count: z.number().default(12000),
+      }),
+    )
+    .query(async ({ input }) => {
+      const data = await getStoredCandles(
+        input.symbol,
+        input.timeframe,
+        input.count,
+      );
+
+      return {
+        success: true,
+        source: "local" as const,
+        data,
+      };
+    }),
+
+  // ==========================================
+  // MARKET DATA COLLECTOR
+  // ==========================================
+  getMarketCollector: protectedProcedure.query(async () => {
+    return getCollectorOverview();
+  }),
+
+  updateMarketCollector: protectedProcedure
+    .input(
+      z.object({
+        symbols: z
+          .array(z.string().regex(/^[A-Z0-9._#-]{2,20}$/))
+          .min(1)
+          .max(12),
+        timeframes: z
+          .array(z.enum(["M1", "M5", "M15", "M30", "H1", "H4", "D1"]))
+          .min(1)
+          .max(10),
+        intervalSeconds: z.number().int().min(30).max(86_400),
+        enabled: z.boolean(),
+      }),
+    )
+    .mutation(async ({ input }) => {
+      const config = await updateCollectorConfig({
+        symbols: [...new Set(input.symbols)],
+        timeframes: [...new Set(input.timeframes)],
+        intervalSeconds: input.intervalSeconds,
+        enabled: input.enabled,
+      });
+
+      return { success: true, config };
+    }),
+
+  runMarketCollectorNow: protectedProcedure.mutation(async () => {
+    const result = await runCollectorOnce();
+    return { success: true, ...result };
+  }),
 
   // ==========================================
   // TIMESTRAL FORECAST SERVICE (visual surface)
@@ -253,7 +363,9 @@ export const tradeRouter = createTRPCRouter({
         { params: { timeframe: input.timeframe, count: input.count } },
       );
 
-      const candles = Array.isArray(history.data?.data) ? history.data.data : [];
+      const candles = Array.isArray(history.data?.data)
+        ? history.data.data
+        : [];
       const closes = candles
         .map((candle: { close?: unknown }) => Number(candle?.close))
         .filter((value: number) => Number.isFinite(value));
@@ -283,8 +395,8 @@ export const tradeRouter = createTRPCRouter({
         };
       } catch (error) {
         const detail = axios.isAxiosError(error)
-          ? ((error.response?.data as { detail?: string } | undefined)?.detail ??
-            error.message)
+          ? ((error.response?.data as { detail?: string } | undefined)
+              ?.detail ?? error.message)
           : String(error);
 
         throw new TRPCError({
@@ -317,7 +429,7 @@ export const tradeRouter = createTRPCRouter({
 
       try {
         const response = await axios.get(
-          `http://127.0.0.1:8000/price/${input.symbol}`,
+          `${BRIDGE_BASE}/price/${input.symbol}`,
         );
 
         // Standardize returning the data block cleanly matching python updates payload
@@ -338,7 +450,10 @@ export const tradeRouter = createTRPCRouter({
   // MT5 EXECUTION DESK
   // ==========================================
   mt5Account: protectedProcedure.query(async () => {
-    const account = await bridgeCall<Record<string, unknown>>("GET", "/account");
+    const account = await bridgeCall<Record<string, unknown>>(
+      "GET",
+      "/account",
+    );
     return {
       ...account,
       tradingEnabled: tradingEnabled(),
@@ -777,7 +892,10 @@ export const tradeRouter = createTRPCRouter({
           astroEvolution = astroBrief.evolution;
         }
       } catch (error) {
-        console.error(chalk.red("[ASTRO] Failed to load market profile:"), error);
+        console.error(
+          chalk.red("[ASTRO] Failed to load market profile:"),
+          error,
+        );
       }
 
       console.log(
@@ -813,7 +931,8 @@ export const tradeRouter = createTRPCRouter({
             planetaryPressure: matchingAstro.astroState?.planetaryPressure,
             aspectTension: matchingAstro.astroState?.aspectTension,
             confidence: matchingAstro.astroState?.confidence,
-            dominantTransitPlanets: matchingAstro.astroState?.dominantTransitPlanets,
+            dominantTransitPlanets:
+              matchingAstro.astroState?.dominantTransitPlanets,
           };
         }
 
@@ -917,9 +1036,8 @@ export const tradeRouter = createTRPCRouter({
       }),
     )
     .mutation(async ({ input }) => {
-      const { generateMarketNarrative } = await import(
-        "~/server/services/digitalTwinNarrator"
-      );
+      const { generateMarketNarrative } =
+        await import("~/server/services/digitalTwinNarrator");
 
       const narrative = await generateMarketNarrative({
         symbol: input.symbol,
@@ -985,3 +1103,8 @@ export const tradeRouter = createTRPCRouter({
       return { success: true };
     }),
 });
+
+// Start the server-side collector once per Node process (no-op until enabled).
+if (process.env.NEXT_RUNTIME === "nodejs") {
+  startCollectorLoop();
+}

@@ -226,6 +226,11 @@ export default function MembersPanel() {
       closeEditor();
     },
   });
+  const setTemporalOptIn = api.admin.setTemporalOptIn.useMutation({
+    onSuccess: () => {
+      void utils.admin.listUsers.invalidate();
+    },
+  });
 
   const filteredUsers = useMemo(() => {
     const list = users.data ?? [];
@@ -345,6 +350,31 @@ export default function MembersPanel() {
                   >
                     {user.status}
                   </Pill>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setTemporalOptIn.mutate({
+                        id: user.id,
+                        enabled: !user.temporalOptIn,
+                      })
+                    }
+                    disabled={setTemporalOptIn.isPending}
+                    aria-pressed={user.temporalOptIn}
+                    title="Daily temporal capture + astro notifications"
+                    className={`rounded-full border px-2.5 py-1 font-sans text-[9px] font-black tracking-[0.08em] uppercase transition-colors ${
+                      user.temporalOptIn
+                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700"
+                        : "border-[var(--color-primary-dark)]/10 bg-white text-[var(--color-primary-dark)]/40 hover:text-[var(--color-primary-dark)]/70"
+                    }`}
+                  >
+                    <span
+                      className={`mr-1 inline-block h-1.5 w-1.5 rounded-full ${
+                        user.temporalOptIn ? "bg-emerald-500" : "bg-black/20"
+                      }`}
+                    />
+                    Daily capture
+                  </button>
 
                   <button
                     type="button"

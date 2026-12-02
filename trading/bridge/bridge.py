@@ -92,7 +92,9 @@ def ensure_initialized() -> None:
 @app.get("/health")
 def health():
     ok = mt5.terminal_info() is not None
-    return {"ok": ok, "connected": ok, "server": str(mt5.terminal_info().server if ok else "")}
+    account = mt5.account_info() if ok else None
+    server = getattr(account, "server", "") if account else ""
+    return {"ok": ok, "connected": ok, "server": str(server)}
 
 
 # ==========================================

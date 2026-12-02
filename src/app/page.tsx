@@ -1,26 +1,148 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 import Navbar from "./components/Navbar";
 import HeroCosmicScene from "./components/landing/scene/HeroCosmicScene";
+import PrashanPanel from "./components/landing/PrashanPanel";
+import { deriveSceneSignal } from "./components/landing/prashanSignal";
 import { useScrollPhase } from "./components/landing/useScrollPhase";
 import LandingSoundtrack from "./components/landing/LandingSoundtrack";
+import { computeAspects } from "./components/landing/scene/data/aspects";
+import { api } from "~/trpc/react";
+
+const UJJAIN = {
+  latitude: 23.1765,
+  longitude: 75.7885,
+  label: "Ujjain · fallback",
+};
+
+function offsetTimezone() {
+  const minutes = -new Date().getTimezoneOffset();
+  const sign = minutes >= 0 ? "+" : "-";
+  const abs = Math.abs(minutes);
+  return `${sign}${String(Math.floor(abs / 60)).padStart(2, "0")}:${String(
+    abs % 60,
+  ).padStart(2, "0")}`;
+}
 
 /**
  * Landing shell.
  *
- * The cosmic board is the hero; the page scroll gives the camera a slow push
- * and the soundtrack follows the three band phases.
+ * Guests get a Prashan cast: the current moment at their current location,
+ * computed by the public engine and enriched by the operator layer (vectors,
+ * symbolic + narrative states). Nothing is persisted.
  */
 export default function HomePage() {
   const phase = useScrollPhase();
+  const { status } = useSession();
+  const isGuest = status === "unauthenticated";
+
+  const [moment, setMoment] = useState(() => new Date());
+  const [coords, setCoords] = useState({
+    latitude: UJJAIN.latitude,
+    longitude: UJJAIN.longitude,
+    label: UJJAIN.label,
+  });
+
+  useEffect(() => {
+    if (!isGuest || !navigator.geolocation) return;
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setCoords({
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+          label: "Current location",
+        });
+      },
+      () => {
+        setCoords({
+          latitude: UJJAIN.latitude,
+          longitude: UJJAIN.longitude,
+          label: UJJAIN.label,
+        });
+      },
+      { timeout: 8000, maximumAge: 300_000 },
+    );
+  }, [isGuest]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setMoment(new Date()), 10 * 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const chart = api.mundane.calculateChart.useQuery(
+    {
+      dateTime: moment,
+      latitude: coords.latitude,
+      longitude: coords.longitude,
+      timezone: offsetTimezone(),
+    },
+    {
+      enabled: isGuest,
+      staleTime: 5 * 60_000,
+      refetchOnWindowFocus: false,
+    },
+  );
+
+  const prashanAspects = useMemo(() => {
+    if (!chart.data) return [];
+
+    return computeAspects(
+      chart.data.planets.map((planet) => ({
+        name: planet.planet,
+        longitude: planet.longitude,
+        color: "#efe6d2",
+        strength: 0.5,
+      })),
+    ).map((aspect) => ({
+      planet1: aspect.from,
+      planet2: aspect.to,
+      aspectType: aspect.type,
+    }));
+  }, [chart.data]);
+
+  const states = api.mundane.derivePlanetaryStates.useQuery(
+    {
+      planets:
+        chart.data?.planets.map((planet) => ({
+          planet: planet.planet,
+          sign: planet.sign,
+          house: planet.house,
+          longitude: planet.longitude,
+          speed: planet.speed,
+        })) ?? [],
+      aspects: prashanAspects,
+    },
+    {
+      enabled: Boolean(chart.data),
+      staleTime: 5 * 60_000,
+      refetchOnWindowFocus: false,
+    },
+  );
+
+  const sceneSignal = useMemo(
+    () => deriveSceneSignal(states.data),
+    [states.data],
+  );
 
   return (
     <div className="relative isolate min-h-screen overflow-x-clip bg-[var(--color-primary-light)] text-[var(--color-primary-dark)] antialiased">
-      <HeroCosmicScene />
+      <HeroCosmicScene signal={sceneSignal} />
       <LandingSoundtrack phase={phase} />
       <Navbar />
+
+      {isGuest && (
+        <PrashanPanel
+          chart={chart.data}
+          states={states.data}
+          place={coords.label}
+          isLoading={chart.isLoading || states.isLoading}
+          onRecast={() => setMoment(new Date())}
+        />
+      )}
 
       <main className="pointer-events-none relative z-10">
         <section

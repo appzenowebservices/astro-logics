@@ -7,6 +7,7 @@ import ChartPicker, {
   useNativitySelection,
 } from "../../components/nativity/ChartPicker";
 import NativityTimelineTab from "../../components/nativity/display/NativityTimelineTab";
+import TemporalLayerPanel from "../../components/nativity/TemporalLayerPanel";
 
 export default function TimelineMatrixPage() {
   const { chartId, setChartId, charts } = useNativitySelection();
@@ -34,6 +35,9 @@ export default function TimelineMatrixPage() {
           <EmptyState />
         ) : chartId ? (
           <div className="custom-scrollbar h-[calc(100vh-11rem)] min-h-[720px] overflow-y-auto rounded-2xl border border-black/10 bg-white/70">
+            <div className="border-b border-black/10 bg-[var(--color-primary-light)] p-2 sm:p-4">
+              <TemporalLayerPanel chartId={chartId} />
+            </div>
             <NativityTimelineTab nativityChartId={chartId} />
           </div>
         ) : null}

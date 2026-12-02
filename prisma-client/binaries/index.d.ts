@@ -19,6 +19,11 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
 /**
+ * Model Notification
+ * 
+ */
+export type Notification = $Result.DefaultSelection<Prisma.$NotificationPayload>
+/**
  * Model Account
  * 
  */
@@ -93,6 +98,16 @@ export type ConsciousnessState = $Result.DefaultSelection<Prisma.$ConsciousnessS
  * 
  */
 export type MarketAssetProfile = $Result.DefaultSelection<Prisma.$MarketAssetProfilePayload>
+/**
+ * Model MarketCandle
+ * 
+ */
+export type MarketCandle = $Result.DefaultSelection<Prisma.$MarketCandlePayload>
+/**
+ * Model MarketCollector
+ * 
+ */
+export type MarketCollector = $Result.DefaultSelection<Prisma.$MarketCollectorPayload>
 /**
  * Model MarketStateSnapshot
  * 
@@ -681,6 +696,16 @@ export class PrismaClient<
   get user(): Prisma.UserDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.notification`: Exposes CRUD operations for the **Notification** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Notifications
+    * const notifications = await prisma.notification.findMany()
+    * ```
+    */
+  get notification(): Prisma.NotificationDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.account`: Exposes CRUD operations for the **Account** model.
     * Example usage:
     * ```ts
@@ -829,6 +854,26 @@ export class PrismaClient<
     * ```
     */
   get marketAssetProfile(): Prisma.MarketAssetProfileDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.marketCandle`: Exposes CRUD operations for the **MarketCandle** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MarketCandles
+    * const marketCandles = await prisma.marketCandle.findMany()
+    * ```
+    */
+  get marketCandle(): Prisma.MarketCandleDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.marketCollector`: Exposes CRUD operations for the **MarketCollector** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MarketCollectors
+    * const marketCollectors = await prisma.marketCollector.findMany()
+    * ```
+    */
+  get marketCollector(): Prisma.MarketCollectorDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.marketStateSnapshot`: Exposes CRUD operations for the **MarketStateSnapshot** model.
@@ -1361,6 +1406,7 @@ export namespace Prisma {
 
   export const ModelName: {
     User: 'User',
+    Notification: 'Notification',
     Account: 'Account',
     Session: 'Session',
     NativityChart: 'NativityChart',
@@ -1376,6 +1422,8 @@ export namespace Prisma {
     PlanetaryScene: 'PlanetaryScene',
     ConsciousnessState: 'ConsciousnessState',
     MarketAssetProfile: 'MarketAssetProfile',
+    MarketCandle: 'MarketCandle',
+    MarketCollector: 'MarketCollector',
     MarketStateSnapshot: 'MarketStateSnapshot',
     OperatorEventLog: 'OperatorEventLog',
     TradeSignal: 'TradeSignal',
@@ -1403,7 +1451,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "account" | "session" | "nativityChart" | "ephemerisSnapshot" | "geometryIndex" | "angularDistance" | "nativityAspect" | "planetaryProfile" | "stateVector" | "purposeState" | "similarityRecord" | "currentStory" | "planetaryScene" | "consciousnessState" | "marketAssetProfile" | "marketStateSnapshot" | "operatorEventLog" | "tradeSignal" | "chartDrawing" | "invite" | "waitlist" | "subscription" | "post" | "tradingAccount"
+      modelProps: "user" | "notification" | "account" | "session" | "nativityChart" | "ephemerisSnapshot" | "geometryIndex" | "angularDistance" | "nativityAspect" | "planetaryProfile" | "stateVector" | "purposeState" | "similarityRecord" | "currentStory" | "planetaryScene" | "consciousnessState" | "marketAssetProfile" | "marketCandle" | "marketCollector" | "marketStateSnapshot" | "operatorEventLog" | "tradeSignal" | "chartDrawing" | "invite" | "waitlist" | "subscription" | "post" | "tradingAccount"
       txIsolationLevel: never
     }
     model: {
@@ -1478,6 +1526,80 @@ export namespace Prisma {
           count: {
             args: Prisma.UserCountArgs<ExtArgs>
             result: $Utils.Optional<UserCountAggregateOutputType> | number
+          }
+        }
+      }
+      Notification: {
+        payload: Prisma.$NotificationPayload<ExtArgs>
+        fields: Prisma.NotificationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.NotificationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.NotificationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          findFirst: {
+            args: Prisma.NotificationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.NotificationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          findMany: {
+            args: Prisma.NotificationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+          }
+          create: {
+            args: Prisma.NotificationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          createMany: {
+            args: Prisma.NotificationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.NotificationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          update: {
+            args: Prisma.NotificationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          deleteMany: {
+            args: Prisma.NotificationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.NotificationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.NotificationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          aggregate: {
+            args: Prisma.NotificationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateNotification>
+          }
+          groupBy: {
+            args: Prisma.NotificationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<NotificationGroupByOutputType>[]
+          }
+          findRaw: {
+            args: Prisma.NotificationFindRawArgs<ExtArgs>
+            result: JsonObject
+          }
+          aggregateRaw: {
+            args: Prisma.NotificationAggregateRawArgs<ExtArgs>
+            result: JsonObject
+          }
+          count: {
+            args: Prisma.NotificationCountArgs<ExtArgs>
+            result: $Utils.Optional<NotificationCountAggregateOutputType> | number
           }
         }
       }
@@ -2591,6 +2713,154 @@ export namespace Prisma {
           }
         }
       }
+      MarketCandle: {
+        payload: Prisma.$MarketCandlePayload<ExtArgs>
+        fields: Prisma.MarketCandleFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MarketCandleFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketCandlePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MarketCandleFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketCandlePayload>
+          }
+          findFirst: {
+            args: Prisma.MarketCandleFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketCandlePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MarketCandleFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketCandlePayload>
+          }
+          findMany: {
+            args: Prisma.MarketCandleFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketCandlePayload>[]
+          }
+          create: {
+            args: Prisma.MarketCandleCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketCandlePayload>
+          }
+          createMany: {
+            args: Prisma.MarketCandleCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.MarketCandleDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketCandlePayload>
+          }
+          update: {
+            args: Prisma.MarketCandleUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketCandlePayload>
+          }
+          deleteMany: {
+            args: Prisma.MarketCandleDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MarketCandleUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.MarketCandleUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketCandlePayload>
+          }
+          aggregate: {
+            args: Prisma.MarketCandleAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMarketCandle>
+          }
+          groupBy: {
+            args: Prisma.MarketCandleGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MarketCandleGroupByOutputType>[]
+          }
+          findRaw: {
+            args: Prisma.MarketCandleFindRawArgs<ExtArgs>
+            result: JsonObject
+          }
+          aggregateRaw: {
+            args: Prisma.MarketCandleAggregateRawArgs<ExtArgs>
+            result: JsonObject
+          }
+          count: {
+            args: Prisma.MarketCandleCountArgs<ExtArgs>
+            result: $Utils.Optional<MarketCandleCountAggregateOutputType> | number
+          }
+        }
+      }
+      MarketCollector: {
+        payload: Prisma.$MarketCollectorPayload<ExtArgs>
+        fields: Prisma.MarketCollectorFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MarketCollectorFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketCollectorPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MarketCollectorFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketCollectorPayload>
+          }
+          findFirst: {
+            args: Prisma.MarketCollectorFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketCollectorPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MarketCollectorFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketCollectorPayload>
+          }
+          findMany: {
+            args: Prisma.MarketCollectorFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketCollectorPayload>[]
+          }
+          create: {
+            args: Prisma.MarketCollectorCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketCollectorPayload>
+          }
+          createMany: {
+            args: Prisma.MarketCollectorCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.MarketCollectorDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketCollectorPayload>
+          }
+          update: {
+            args: Prisma.MarketCollectorUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketCollectorPayload>
+          }
+          deleteMany: {
+            args: Prisma.MarketCollectorDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MarketCollectorUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.MarketCollectorUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketCollectorPayload>
+          }
+          aggregate: {
+            args: Prisma.MarketCollectorAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMarketCollector>
+          }
+          groupBy: {
+            args: Prisma.MarketCollectorGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MarketCollectorGroupByOutputType>[]
+          }
+          findRaw: {
+            args: Prisma.MarketCollectorFindRawArgs<ExtArgs>
+            result: JsonObject
+          }
+          aggregateRaw: {
+            args: Prisma.MarketCollectorAggregateRawArgs<ExtArgs>
+            result: JsonObject
+          }
+          count: {
+            args: Prisma.MarketCollectorCountArgs<ExtArgs>
+            result: $Utils.Optional<MarketCollectorCountAggregateOutputType> | number
+          }
+        }
+      }
       MarketStateSnapshot: {
         payload: Prisma.$MarketStateSnapshotPayload<ExtArgs>
         fields: Prisma.MarketStateSnapshotFieldRefs
@@ -3337,6 +3607,7 @@ export namespace Prisma {
   }
   export type GlobalOmitConfig = {
     user?: UserOmit
+    notification?: NotificationOmit
     account?: AccountOmit
     session?: SessionOmit
     nativityChart?: NativityChartOmit
@@ -3352,6 +3623,8 @@ export namespace Prisma {
     planetaryScene?: PlanetarySceneOmit
     consciousnessState?: ConsciousnessStateOmit
     marketAssetProfile?: MarketAssetProfileOmit
+    marketCandle?: MarketCandleOmit
+    marketCollector?: MarketCollectorOmit
     marketStateSnapshot?: MarketStateSnapshotOmit
     operatorEventLog?: OperatorEventLogOmit
     tradeSignal?: TradeSignalOmit
@@ -3449,6 +3722,7 @@ export namespace Prisma {
     posts: number
     tradingAccounts: number
     nativityCharts: number
+    notifications: number
     marketStateSnapshots: number
     tradeSignals: number
     chartDrawings: number
@@ -3463,6 +3737,7 @@ export namespace Prisma {
     posts?: boolean | UserCountOutputTypeCountPostsArgs
     tradingAccounts?: boolean | UserCountOutputTypeCountTradingAccountsArgs
     nativityCharts?: boolean | UserCountOutputTypeCountNativityChartsArgs
+    notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
     marketStateSnapshots?: boolean | UserCountOutputTypeCountMarketStateSnapshotsArgs
     tradeSignals?: boolean | UserCountOutputTypeCountTradeSignalsArgs
     chartDrawings?: boolean | UserCountOutputTypeCountChartDrawingsArgs
@@ -3533,6 +3808,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountNativityChartsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: NativityChartWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NotificationWhereInput
   }
 
   /**
@@ -3869,6 +4151,7 @@ export namespace Prisma {
     plan: $Enums.PlanType | null
     status: $Enums.UserStatus | null
     planExpiresAt: Date | null
+    temporalOptIn: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3892,6 +4175,7 @@ export namespace Prisma {
     plan: $Enums.PlanType | null
     status: $Enums.UserStatus | null
     planExpiresAt: Date | null
+    temporalOptIn: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3915,6 +4199,7 @@ export namespace Prisma {
     plan: number
     status: number
     planExpiresAt: number
+    temporalOptIn: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -3950,6 +4235,7 @@ export namespace Prisma {
     plan?: true
     status?: true
     planExpiresAt?: true
+    temporalOptIn?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3973,6 +4259,7 @@ export namespace Prisma {
     plan?: true
     status?: true
     planExpiresAt?: true
+    temporalOptIn?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3996,6 +4283,7 @@ export namespace Prisma {
     plan?: true
     status?: true
     planExpiresAt?: true
+    temporalOptIn?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -4106,6 +4394,7 @@ export namespace Prisma {
     plan: $Enums.PlanType
     status: $Enums.UserStatus
     planExpiresAt: Date | null
+    temporalOptIn: boolean
     createdAt: Date
     updatedAt: Date
     _count: UserCountAggregateOutputType | null
@@ -4148,6 +4437,7 @@ export namespace Prisma {
     plan?: boolean
     status?: boolean
     planExpiresAt?: boolean
+    temporalOptIn?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     accounts?: boolean | User$accountsArgs<ExtArgs>
@@ -4158,6 +4448,7 @@ export namespace Prisma {
     posts?: boolean | User$postsArgs<ExtArgs>
     tradingAccounts?: boolean | User$tradingAccountsArgs<ExtArgs>
     nativityCharts?: boolean | User$nativityChartsArgs<ExtArgs>
+    notifications?: boolean | User$notificationsArgs<ExtArgs>
     marketStateSnapshots?: boolean | User$marketStateSnapshotsArgs<ExtArgs>
     tradeSignals?: boolean | User$tradeSignalsArgs<ExtArgs>
     chartDrawings?: boolean | User$chartDrawingsArgs<ExtArgs>
@@ -4185,11 +4476,12 @@ export namespace Prisma {
     plan?: boolean
     status?: boolean
     planExpiresAt?: boolean
+    temporalOptIn?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "mobile" | "email" | "passwordHash" | "image" | "avatar" | "isActive" | "isDeleted" | "emailVerified" | "mobileVerified" | "lastLoginAt" | "totalGenerations" | "totalStorageUsed" | "role" | "plan" | "status" | "planExpiresAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "mobile" | "email" | "passwordHash" | "image" | "avatar" | "isActive" | "isDeleted" | "emailVerified" | "mobileVerified" | "lastLoginAt" | "totalGenerations" | "totalStorageUsed" | "role" | "plan" | "status" | "planExpiresAt" | "temporalOptIn" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     accounts?: boolean | User$accountsArgs<ExtArgs>
     sessions?: boolean | User$sessionsArgs<ExtArgs>
@@ -4199,6 +4491,7 @@ export namespace Prisma {
     posts?: boolean | User$postsArgs<ExtArgs>
     tradingAccounts?: boolean | User$tradingAccountsArgs<ExtArgs>
     nativityCharts?: boolean | User$nativityChartsArgs<ExtArgs>
+    notifications?: boolean | User$notificationsArgs<ExtArgs>
     marketStateSnapshots?: boolean | User$marketStateSnapshotsArgs<ExtArgs>
     tradeSignals?: boolean | User$tradeSignalsArgs<ExtArgs>
     chartDrawings?: boolean | User$chartDrawingsArgs<ExtArgs>
@@ -4216,6 +4509,7 @@ export namespace Prisma {
       posts: Prisma.$PostPayload<ExtArgs>[]
       tradingAccounts: Prisma.$TradingAccountPayload<ExtArgs>[]
       nativityCharts: Prisma.$NativityChartPayload<ExtArgs>[]
+      notifications: Prisma.$NotificationPayload<ExtArgs>[]
       marketStateSnapshots: Prisma.$MarketStateSnapshotPayload<ExtArgs>[]
       tradeSignals: Prisma.$TradeSignalPayload<ExtArgs>[]
       chartDrawings: Prisma.$ChartDrawingPayload<ExtArgs>[]
@@ -4239,6 +4533,7 @@ export namespace Prisma {
       plan: $Enums.PlanType
       status: $Enums.UserStatus
       planExpiresAt: Date | null
+      temporalOptIn: boolean
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["user"]>
@@ -4612,6 +4907,7 @@ export namespace Prisma {
     posts<T extends User$postsArgs<ExtArgs> = {}>(args?: Subset<T, User$postsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tradingAccounts<T extends User$tradingAccountsArgs<ExtArgs> = {}>(args?: Subset<T, User$tradingAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TradingAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     nativityCharts<T extends User$nativityChartsArgs<ExtArgs> = {}>(args?: Subset<T, User$nativityChartsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NativityChartPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    notifications<T extends User$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     marketStateSnapshots<T extends User$marketStateSnapshotsArgs<ExtArgs> = {}>(args?: Subset<T, User$marketStateSnapshotsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarketStateSnapshotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tradeSignals<T extends User$tradeSignalsArgs<ExtArgs> = {}>(args?: Subset<T, User$tradeSignalsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TradeSignalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     chartDrawings<T extends User$chartDrawingsArgs<ExtArgs> = {}>(args?: Subset<T, User$chartDrawingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChartDrawingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4662,6 +4958,7 @@ export namespace Prisma {
     readonly plan: FieldRef<"User", 'PlanType'>
     readonly status: FieldRef<"User", 'UserStatus'>
     readonly planExpiresAt: FieldRef<"User", 'DateTime'>
+    readonly temporalOptIn: FieldRef<"User", 'Boolean'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
   }
@@ -5226,6 +5523,30 @@ export namespace Prisma {
   }
 
   /**
+   * User.notifications
+   */
+  export type User$notificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    where?: NotificationWhereInput
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    cursor?: NotificationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
    * User.marketStateSnapshots
    */
   export type User$marketStateSnapshotsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5313,6 +5634,1025 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: UserInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Notification
+   */
+
+  export type AggregateNotification = {
+    _count: NotificationCountAggregateOutputType | null
+    _min: NotificationMinAggregateOutputType | null
+    _max: NotificationMaxAggregateOutputType | null
+  }
+
+  export type NotificationMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    kind: string | null
+    title: string | null
+    body: string | null
+    dedupeKey: string | null
+    read: boolean | null
+    createdAt: Date | null
+  }
+
+  export type NotificationMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    kind: string | null
+    title: string | null
+    body: string | null
+    dedupeKey: string | null
+    read: boolean | null
+    createdAt: Date | null
+  }
+
+  export type NotificationCountAggregateOutputType = {
+    id: number
+    userId: number
+    kind: number
+    title: number
+    body: number
+    dedupeKey: number
+    metadata: number
+    read: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type NotificationMinAggregateInputType = {
+    id?: true
+    userId?: true
+    kind?: true
+    title?: true
+    body?: true
+    dedupeKey?: true
+    read?: true
+    createdAt?: true
+  }
+
+  export type NotificationMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    kind?: true
+    title?: true
+    body?: true
+    dedupeKey?: true
+    read?: true
+    createdAt?: true
+  }
+
+  export type NotificationCountAggregateInputType = {
+    id?: true
+    userId?: true
+    kind?: true
+    title?: true
+    body?: true
+    dedupeKey?: true
+    metadata?: true
+    read?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type NotificationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Notification to aggregate.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Notifications
+    **/
+    _count?: true | NotificationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: NotificationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: NotificationMaxAggregateInputType
+  }
+
+  export type GetNotificationAggregateType<T extends NotificationAggregateArgs> = {
+        [P in keyof T & keyof AggregateNotification]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateNotification[P]>
+      : GetScalarType<T[P], AggregateNotification[P]>
+  }
+
+
+
+
+  export type NotificationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NotificationWhereInput
+    orderBy?: NotificationOrderByWithAggregationInput | NotificationOrderByWithAggregationInput[]
+    by: NotificationScalarFieldEnum[] | NotificationScalarFieldEnum
+    having?: NotificationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: NotificationCountAggregateInputType | true
+    _min?: NotificationMinAggregateInputType
+    _max?: NotificationMaxAggregateInputType
+  }
+
+  export type NotificationGroupByOutputType = {
+    id: string
+    userId: string
+    kind: string
+    title: string
+    body: string
+    dedupeKey: string | null
+    metadata: JsonValue | null
+    read: boolean
+    createdAt: Date
+    _count: NotificationCountAggregateOutputType | null
+    _min: NotificationMinAggregateOutputType | null
+    _max: NotificationMaxAggregateOutputType | null
+  }
+
+  type GetNotificationGroupByPayload<T extends NotificationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<NotificationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof NotificationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], NotificationGroupByOutputType[P]>
+            : GetScalarType<T[P], NotificationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type NotificationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    kind?: boolean
+    title?: boolean
+    body?: boolean
+    dedupeKey?: boolean
+    metadata?: boolean
+    read?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["notification"]>
+
+
+
+  export type NotificationSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    kind?: boolean
+    title?: boolean
+    body?: boolean
+    dedupeKey?: boolean
+    metadata?: boolean
+    read?: boolean
+    createdAt?: boolean
+  }
+
+  export type NotificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "kind" | "title" | "body" | "dedupeKey" | "metadata" | "read" | "createdAt", ExtArgs["result"]["notification"]>
+  export type NotificationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $NotificationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Notification"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      kind: string
+      title: string
+      body: string
+      dedupeKey: string | null
+      metadata: Prisma.JsonValue | null
+      read: boolean
+      createdAt: Date
+    }, ExtArgs["result"]["notification"]>
+    composites: {}
+  }
+
+  type NotificationGetPayload<S extends boolean | null | undefined | NotificationDefaultArgs> = $Result.GetResult<Prisma.$NotificationPayload, S>
+
+  type NotificationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<NotificationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: NotificationCountAggregateInputType | true
+    }
+
+  export interface NotificationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Notification'], meta: { name: 'Notification' } }
+    /**
+     * Find zero or one Notification that matches the filter.
+     * @param {NotificationFindUniqueArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends NotificationFindUniqueArgs>(args: SelectSubset<T, NotificationFindUniqueArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Notification that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {NotificationFindUniqueOrThrowArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends NotificationFindUniqueOrThrowArgs>(args: SelectSubset<T, NotificationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Notification that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationFindFirstArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends NotificationFindFirstArgs>(args?: SelectSubset<T, NotificationFindFirstArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Notification that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationFindFirstOrThrowArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends NotificationFindFirstOrThrowArgs>(args?: SelectSubset<T, NotificationFindFirstOrThrowArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Notifications that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Notifications
+     * const notifications = await prisma.notification.findMany()
+     * 
+     * // Get first 10 Notifications
+     * const notifications = await prisma.notification.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const notificationWithIdOnly = await prisma.notification.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends NotificationFindManyArgs>(args?: SelectSubset<T, NotificationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Notification.
+     * @param {NotificationCreateArgs} args - Arguments to create a Notification.
+     * @example
+     * // Create one Notification
+     * const Notification = await prisma.notification.create({
+     *   data: {
+     *     // ... data to create a Notification
+     *   }
+     * })
+     * 
+     */
+    create<T extends NotificationCreateArgs>(args: SelectSubset<T, NotificationCreateArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Notifications.
+     * @param {NotificationCreateManyArgs} args - Arguments to create many Notifications.
+     * @example
+     * // Create many Notifications
+     * const notification = await prisma.notification.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends NotificationCreateManyArgs>(args?: SelectSubset<T, NotificationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Notification.
+     * @param {NotificationDeleteArgs} args - Arguments to delete one Notification.
+     * @example
+     * // Delete one Notification
+     * const Notification = await prisma.notification.delete({
+     *   where: {
+     *     // ... filter to delete one Notification
+     *   }
+     * })
+     * 
+     */
+    delete<T extends NotificationDeleteArgs>(args: SelectSubset<T, NotificationDeleteArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Notification.
+     * @param {NotificationUpdateArgs} args - Arguments to update one Notification.
+     * @example
+     * // Update one Notification
+     * const notification = await prisma.notification.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends NotificationUpdateArgs>(args: SelectSubset<T, NotificationUpdateArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Notifications.
+     * @param {NotificationDeleteManyArgs} args - Arguments to filter Notifications to delete.
+     * @example
+     * // Delete a few Notifications
+     * const { count } = await prisma.notification.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends NotificationDeleteManyArgs>(args?: SelectSubset<T, NotificationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Notifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Notifications
+     * const notification = await prisma.notification.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends NotificationUpdateManyArgs>(args: SelectSubset<T, NotificationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Notification.
+     * @param {NotificationUpsertArgs} args - Arguments to update or create a Notification.
+     * @example
+     * // Update or create a Notification
+     * const notification = await prisma.notification.upsert({
+     *   create: {
+     *     // ... data to create a Notification
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Notification we want to update
+     *   }
+     * })
+     */
+    upsert<T extends NotificationUpsertArgs>(args: SelectSubset<T, NotificationUpsertArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Notifications that matches the filter.
+     * @param {NotificationFindRawArgs} args - Select which filters you would like to apply.
+     * @example
+     * const notification = await prisma.notification.findRaw({
+     *   filter: { age: { $gt: 25 } }
+     * })
+     */
+    findRaw(args?: NotificationFindRawArgs): Prisma.PrismaPromise<JsonObject>
+
+    /**
+     * Perform aggregation operations on a Notification.
+     * @param {NotificationAggregateRawArgs} args - Select which aggregations you would like to apply.
+     * @example
+     * const notification = await prisma.notification.aggregateRaw({
+     *   pipeline: [
+     *     { $match: { status: "registered" } },
+     *     { $group: { _id: "$country", total: { $sum: 1 } } }
+     *   ]
+     * })
+     */
+    aggregateRaw(args?: NotificationAggregateRawArgs): Prisma.PrismaPromise<JsonObject>
+
+
+    /**
+     * Count the number of Notifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationCountArgs} args - Arguments to filter Notifications to count.
+     * @example
+     * // Count the number of Notifications
+     * const count = await prisma.notification.count({
+     *   where: {
+     *     // ... the filter for the Notifications we want to count
+     *   }
+     * })
+    **/
+    count<T extends NotificationCountArgs>(
+      args?: Subset<T, NotificationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], NotificationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Notification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends NotificationAggregateArgs>(args: Subset<T, NotificationAggregateArgs>): Prisma.PrismaPromise<GetNotificationAggregateType<T>>
+
+    /**
+     * Group by Notification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends NotificationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: NotificationGroupByArgs['orderBy'] }
+        : { orderBy?: NotificationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, NotificationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetNotificationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Notification model
+   */
+  readonly fields: NotificationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Notification.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__NotificationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Notification model
+   */
+  interface NotificationFieldRefs {
+    readonly id: FieldRef<"Notification", 'String'>
+    readonly userId: FieldRef<"Notification", 'String'>
+    readonly kind: FieldRef<"Notification", 'String'>
+    readonly title: FieldRef<"Notification", 'String'>
+    readonly body: FieldRef<"Notification", 'String'>
+    readonly dedupeKey: FieldRef<"Notification", 'String'>
+    readonly metadata: FieldRef<"Notification", 'Json'>
+    readonly read: FieldRef<"Notification", 'Boolean'>
+    readonly createdAt: FieldRef<"Notification", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Notification findUnique
+   */
+  export type NotificationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification findUniqueOrThrow
+   */
+  export type NotificationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification findFirst
+   */
+  export type NotificationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Notifications.
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Notifications.
+     */
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * Notification findFirstOrThrow
+   */
+  export type NotificationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Notifications.
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Notifications.
+     */
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * Notification findMany
+   */
+  export type NotificationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notifications to fetch.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Notifications.
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * Notification create
+   */
+  export type NotificationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Notification.
+     */
+    data: XOR<NotificationCreateInput, NotificationUncheckedCreateInput>
+  }
+
+  /**
+   * Notification createMany
+   */
+  export type NotificationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Notifications.
+     */
+    data: NotificationCreateManyInput | NotificationCreateManyInput[]
+  }
+
+  /**
+   * Notification update
+   */
+  export type NotificationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Notification.
+     */
+    data: XOR<NotificationUpdateInput, NotificationUncheckedUpdateInput>
+    /**
+     * Choose, which Notification to update.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification updateMany
+   */
+  export type NotificationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Notifications.
+     */
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyInput>
+    /**
+     * Filter which Notifications to update
+     */
+    where?: NotificationWhereInput
+    /**
+     * Limit how many Notifications to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Notification upsert
+   */
+  export type NotificationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Notification to update in case it exists.
+     */
+    where: NotificationWhereUniqueInput
+    /**
+     * In case the Notification found by the `where` argument doesn't exist, create a new Notification with this data.
+     */
+    create: XOR<NotificationCreateInput, NotificationUncheckedCreateInput>
+    /**
+     * In case the Notification was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<NotificationUpdateInput, NotificationUncheckedUpdateInput>
+  }
+
+  /**
+   * Notification delete
+   */
+  export type NotificationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter which Notification to delete.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification deleteMany
+   */
+  export type NotificationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Notifications to delete
+     */
+    where?: NotificationWhereInput
+    /**
+     * Limit how many Notifications to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Notification findRaw
+   */
+  export type NotificationFindRawArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The query predicate filter. If unspecified, then all documents in the collection will match the predicate. ${@link https://docs.mongodb.com/manual/reference/operator/query MongoDB Docs}.
+     */
+    filter?: InputJsonValue
+    /**
+     * Additional options to pass to the `find` command ${@link https://docs.mongodb.com/manual/reference/command/find/#command-fields MongoDB Docs}.
+     */
+    options?: InputJsonValue
+  }
+
+  /**
+   * Notification aggregateRaw
+   */
+  export type NotificationAggregateRawArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * An array of aggregation stages to process and transform the document stream via the aggregation pipeline. ${@link https://docs.mongodb.com/manual/reference/operator/aggregation-pipeline MongoDB Docs}.
+     */
+    pipeline?: InputJsonValue[]
+    /**
+     * Additional options to pass to the `aggregate` command ${@link https://docs.mongodb.com/manual/reference/command/aggregate/#command-fields MongoDB Docs}.
+     */
+    options?: InputJsonValue
+  }
+
+  /**
+   * Notification without action
+   */
+  export type NotificationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
   }
 
 
@@ -22637,6 +23977,2093 @@ export namespace Prisma {
 
 
   /**
+   * Model MarketCandle
+   */
+
+  export type AggregateMarketCandle = {
+    _count: MarketCandleCountAggregateOutputType | null
+    _avg: MarketCandleAvgAggregateOutputType | null
+    _sum: MarketCandleSumAggregateOutputType | null
+    _min: MarketCandleMinAggregateOutputType | null
+    _max: MarketCandleMaxAggregateOutputType | null
+  }
+
+  export type MarketCandleAvgAggregateOutputType = {
+    time: number | null
+    open: number | null
+    high: number | null
+    low: number | null
+    close: number | null
+  }
+
+  export type MarketCandleSumAggregateOutputType = {
+    time: number | null
+    open: number | null
+    high: number | null
+    low: number | null
+    close: number | null
+  }
+
+  export type MarketCandleMinAggregateOutputType = {
+    id: string | null
+    symbol: string | null
+    timeframe: string | null
+    time: number | null
+    open: number | null
+    high: number | null
+    low: number | null
+    close: number | null
+    source: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MarketCandleMaxAggregateOutputType = {
+    id: string | null
+    symbol: string | null
+    timeframe: string | null
+    time: number | null
+    open: number | null
+    high: number | null
+    low: number | null
+    close: number | null
+    source: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MarketCandleCountAggregateOutputType = {
+    id: number
+    symbol: number
+    timeframe: number
+    time: number
+    open: number
+    high: number
+    low: number
+    close: number
+    source: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type MarketCandleAvgAggregateInputType = {
+    time?: true
+    open?: true
+    high?: true
+    low?: true
+    close?: true
+  }
+
+  export type MarketCandleSumAggregateInputType = {
+    time?: true
+    open?: true
+    high?: true
+    low?: true
+    close?: true
+  }
+
+  export type MarketCandleMinAggregateInputType = {
+    id?: true
+    symbol?: true
+    timeframe?: true
+    time?: true
+    open?: true
+    high?: true
+    low?: true
+    close?: true
+    source?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MarketCandleMaxAggregateInputType = {
+    id?: true
+    symbol?: true
+    timeframe?: true
+    time?: true
+    open?: true
+    high?: true
+    low?: true
+    close?: true
+    source?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MarketCandleCountAggregateInputType = {
+    id?: true
+    symbol?: true
+    timeframe?: true
+    time?: true
+    open?: true
+    high?: true
+    low?: true
+    close?: true
+    source?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type MarketCandleAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MarketCandle to aggregate.
+     */
+    where?: MarketCandleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarketCandles to fetch.
+     */
+    orderBy?: MarketCandleOrderByWithRelationInput | MarketCandleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MarketCandleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarketCandles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarketCandles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MarketCandles
+    **/
+    _count?: true | MarketCandleCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: MarketCandleAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MarketCandleSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MarketCandleMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MarketCandleMaxAggregateInputType
+  }
+
+  export type GetMarketCandleAggregateType<T extends MarketCandleAggregateArgs> = {
+        [P in keyof T & keyof AggregateMarketCandle]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMarketCandle[P]>
+      : GetScalarType<T[P], AggregateMarketCandle[P]>
+  }
+
+
+
+
+  export type MarketCandleGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MarketCandleWhereInput
+    orderBy?: MarketCandleOrderByWithAggregationInput | MarketCandleOrderByWithAggregationInput[]
+    by: MarketCandleScalarFieldEnum[] | MarketCandleScalarFieldEnum
+    having?: MarketCandleScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MarketCandleCountAggregateInputType | true
+    _avg?: MarketCandleAvgAggregateInputType
+    _sum?: MarketCandleSumAggregateInputType
+    _min?: MarketCandleMinAggregateInputType
+    _max?: MarketCandleMaxAggregateInputType
+  }
+
+  export type MarketCandleGroupByOutputType = {
+    id: string
+    symbol: string
+    timeframe: string
+    time: number
+    open: number
+    high: number
+    low: number
+    close: number
+    source: string
+    createdAt: Date
+    updatedAt: Date
+    _count: MarketCandleCountAggregateOutputType | null
+    _avg: MarketCandleAvgAggregateOutputType | null
+    _sum: MarketCandleSumAggregateOutputType | null
+    _min: MarketCandleMinAggregateOutputType | null
+    _max: MarketCandleMaxAggregateOutputType | null
+  }
+
+  type GetMarketCandleGroupByPayload<T extends MarketCandleGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MarketCandleGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MarketCandleGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MarketCandleGroupByOutputType[P]>
+            : GetScalarType<T[P], MarketCandleGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MarketCandleSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    symbol?: boolean
+    timeframe?: boolean
+    time?: boolean
+    open?: boolean
+    high?: boolean
+    low?: boolean
+    close?: boolean
+    source?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["marketCandle"]>
+
+
+
+  export type MarketCandleSelectScalar = {
+    id?: boolean
+    symbol?: boolean
+    timeframe?: boolean
+    time?: boolean
+    open?: boolean
+    high?: boolean
+    low?: boolean
+    close?: boolean
+    source?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type MarketCandleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "symbol" | "timeframe" | "time" | "open" | "high" | "low" | "close" | "source" | "createdAt" | "updatedAt", ExtArgs["result"]["marketCandle"]>
+
+  export type $MarketCandlePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MarketCandle"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      symbol: string
+      timeframe: string
+      time: number
+      open: number
+      high: number
+      low: number
+      close: number
+      source: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["marketCandle"]>
+    composites: {}
+  }
+
+  type MarketCandleGetPayload<S extends boolean | null | undefined | MarketCandleDefaultArgs> = $Result.GetResult<Prisma.$MarketCandlePayload, S>
+
+  type MarketCandleCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MarketCandleFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MarketCandleCountAggregateInputType | true
+    }
+
+  export interface MarketCandleDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MarketCandle'], meta: { name: 'MarketCandle' } }
+    /**
+     * Find zero or one MarketCandle that matches the filter.
+     * @param {MarketCandleFindUniqueArgs} args - Arguments to find a MarketCandle
+     * @example
+     * // Get one MarketCandle
+     * const marketCandle = await prisma.marketCandle.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MarketCandleFindUniqueArgs>(args: SelectSubset<T, MarketCandleFindUniqueArgs<ExtArgs>>): Prisma__MarketCandleClient<$Result.GetResult<Prisma.$MarketCandlePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MarketCandle that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MarketCandleFindUniqueOrThrowArgs} args - Arguments to find a MarketCandle
+     * @example
+     * // Get one MarketCandle
+     * const marketCandle = await prisma.marketCandle.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MarketCandleFindUniqueOrThrowArgs>(args: SelectSubset<T, MarketCandleFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MarketCandleClient<$Result.GetResult<Prisma.$MarketCandlePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MarketCandle that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketCandleFindFirstArgs} args - Arguments to find a MarketCandle
+     * @example
+     * // Get one MarketCandle
+     * const marketCandle = await prisma.marketCandle.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MarketCandleFindFirstArgs>(args?: SelectSubset<T, MarketCandleFindFirstArgs<ExtArgs>>): Prisma__MarketCandleClient<$Result.GetResult<Prisma.$MarketCandlePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MarketCandle that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketCandleFindFirstOrThrowArgs} args - Arguments to find a MarketCandle
+     * @example
+     * // Get one MarketCandle
+     * const marketCandle = await prisma.marketCandle.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MarketCandleFindFirstOrThrowArgs>(args?: SelectSubset<T, MarketCandleFindFirstOrThrowArgs<ExtArgs>>): Prisma__MarketCandleClient<$Result.GetResult<Prisma.$MarketCandlePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MarketCandles that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketCandleFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MarketCandles
+     * const marketCandles = await prisma.marketCandle.findMany()
+     * 
+     * // Get first 10 MarketCandles
+     * const marketCandles = await prisma.marketCandle.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const marketCandleWithIdOnly = await prisma.marketCandle.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MarketCandleFindManyArgs>(args?: SelectSubset<T, MarketCandleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarketCandlePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MarketCandle.
+     * @param {MarketCandleCreateArgs} args - Arguments to create a MarketCandle.
+     * @example
+     * // Create one MarketCandle
+     * const MarketCandle = await prisma.marketCandle.create({
+     *   data: {
+     *     // ... data to create a MarketCandle
+     *   }
+     * })
+     * 
+     */
+    create<T extends MarketCandleCreateArgs>(args: SelectSubset<T, MarketCandleCreateArgs<ExtArgs>>): Prisma__MarketCandleClient<$Result.GetResult<Prisma.$MarketCandlePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MarketCandles.
+     * @param {MarketCandleCreateManyArgs} args - Arguments to create many MarketCandles.
+     * @example
+     * // Create many MarketCandles
+     * const marketCandle = await prisma.marketCandle.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MarketCandleCreateManyArgs>(args?: SelectSubset<T, MarketCandleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a MarketCandle.
+     * @param {MarketCandleDeleteArgs} args - Arguments to delete one MarketCandle.
+     * @example
+     * // Delete one MarketCandle
+     * const MarketCandle = await prisma.marketCandle.delete({
+     *   where: {
+     *     // ... filter to delete one MarketCandle
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MarketCandleDeleteArgs>(args: SelectSubset<T, MarketCandleDeleteArgs<ExtArgs>>): Prisma__MarketCandleClient<$Result.GetResult<Prisma.$MarketCandlePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MarketCandle.
+     * @param {MarketCandleUpdateArgs} args - Arguments to update one MarketCandle.
+     * @example
+     * // Update one MarketCandle
+     * const marketCandle = await prisma.marketCandle.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MarketCandleUpdateArgs>(args: SelectSubset<T, MarketCandleUpdateArgs<ExtArgs>>): Prisma__MarketCandleClient<$Result.GetResult<Prisma.$MarketCandlePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MarketCandles.
+     * @param {MarketCandleDeleteManyArgs} args - Arguments to filter MarketCandles to delete.
+     * @example
+     * // Delete a few MarketCandles
+     * const { count } = await prisma.marketCandle.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MarketCandleDeleteManyArgs>(args?: SelectSubset<T, MarketCandleDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MarketCandles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketCandleUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MarketCandles
+     * const marketCandle = await prisma.marketCandle.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MarketCandleUpdateManyArgs>(args: SelectSubset<T, MarketCandleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one MarketCandle.
+     * @param {MarketCandleUpsertArgs} args - Arguments to update or create a MarketCandle.
+     * @example
+     * // Update or create a MarketCandle
+     * const marketCandle = await prisma.marketCandle.upsert({
+     *   create: {
+     *     // ... data to create a MarketCandle
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MarketCandle we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MarketCandleUpsertArgs>(args: SelectSubset<T, MarketCandleUpsertArgs<ExtArgs>>): Prisma__MarketCandleClient<$Result.GetResult<Prisma.$MarketCandlePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MarketCandles that matches the filter.
+     * @param {MarketCandleFindRawArgs} args - Select which filters you would like to apply.
+     * @example
+     * const marketCandle = await prisma.marketCandle.findRaw({
+     *   filter: { age: { $gt: 25 } }
+     * })
+     */
+    findRaw(args?: MarketCandleFindRawArgs): Prisma.PrismaPromise<JsonObject>
+
+    /**
+     * Perform aggregation operations on a MarketCandle.
+     * @param {MarketCandleAggregateRawArgs} args - Select which aggregations you would like to apply.
+     * @example
+     * const marketCandle = await prisma.marketCandle.aggregateRaw({
+     *   pipeline: [
+     *     { $match: { status: "registered" } },
+     *     { $group: { _id: "$country", total: { $sum: 1 } } }
+     *   ]
+     * })
+     */
+    aggregateRaw(args?: MarketCandleAggregateRawArgs): Prisma.PrismaPromise<JsonObject>
+
+
+    /**
+     * Count the number of MarketCandles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketCandleCountArgs} args - Arguments to filter MarketCandles to count.
+     * @example
+     * // Count the number of MarketCandles
+     * const count = await prisma.marketCandle.count({
+     *   where: {
+     *     // ... the filter for the MarketCandles we want to count
+     *   }
+     * })
+    **/
+    count<T extends MarketCandleCountArgs>(
+      args?: Subset<T, MarketCandleCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MarketCandleCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MarketCandle.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketCandleAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MarketCandleAggregateArgs>(args: Subset<T, MarketCandleAggregateArgs>): Prisma.PrismaPromise<GetMarketCandleAggregateType<T>>
+
+    /**
+     * Group by MarketCandle.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketCandleGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MarketCandleGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MarketCandleGroupByArgs['orderBy'] }
+        : { orderBy?: MarketCandleGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MarketCandleGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMarketCandleGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MarketCandle model
+   */
+  readonly fields: MarketCandleFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MarketCandle.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MarketCandleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MarketCandle model
+   */
+  interface MarketCandleFieldRefs {
+    readonly id: FieldRef<"MarketCandle", 'String'>
+    readonly symbol: FieldRef<"MarketCandle", 'String'>
+    readonly timeframe: FieldRef<"MarketCandle", 'String'>
+    readonly time: FieldRef<"MarketCandle", 'Int'>
+    readonly open: FieldRef<"MarketCandle", 'Float'>
+    readonly high: FieldRef<"MarketCandle", 'Float'>
+    readonly low: FieldRef<"MarketCandle", 'Float'>
+    readonly close: FieldRef<"MarketCandle", 'Float'>
+    readonly source: FieldRef<"MarketCandle", 'String'>
+    readonly createdAt: FieldRef<"MarketCandle", 'DateTime'>
+    readonly updatedAt: FieldRef<"MarketCandle", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MarketCandle findUnique
+   */
+  export type MarketCandleFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCandle
+     */
+    select?: MarketCandleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCandle
+     */
+    omit?: MarketCandleOmit<ExtArgs> | null
+    /**
+     * Filter, which MarketCandle to fetch.
+     */
+    where: MarketCandleWhereUniqueInput
+  }
+
+  /**
+   * MarketCandle findUniqueOrThrow
+   */
+  export type MarketCandleFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCandle
+     */
+    select?: MarketCandleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCandle
+     */
+    omit?: MarketCandleOmit<ExtArgs> | null
+    /**
+     * Filter, which MarketCandle to fetch.
+     */
+    where: MarketCandleWhereUniqueInput
+  }
+
+  /**
+   * MarketCandle findFirst
+   */
+  export type MarketCandleFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCandle
+     */
+    select?: MarketCandleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCandle
+     */
+    omit?: MarketCandleOmit<ExtArgs> | null
+    /**
+     * Filter, which MarketCandle to fetch.
+     */
+    where?: MarketCandleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarketCandles to fetch.
+     */
+    orderBy?: MarketCandleOrderByWithRelationInput | MarketCandleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MarketCandles.
+     */
+    cursor?: MarketCandleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarketCandles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarketCandles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MarketCandles.
+     */
+    distinct?: MarketCandleScalarFieldEnum | MarketCandleScalarFieldEnum[]
+  }
+
+  /**
+   * MarketCandle findFirstOrThrow
+   */
+  export type MarketCandleFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCandle
+     */
+    select?: MarketCandleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCandle
+     */
+    omit?: MarketCandleOmit<ExtArgs> | null
+    /**
+     * Filter, which MarketCandle to fetch.
+     */
+    where?: MarketCandleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarketCandles to fetch.
+     */
+    orderBy?: MarketCandleOrderByWithRelationInput | MarketCandleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MarketCandles.
+     */
+    cursor?: MarketCandleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarketCandles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarketCandles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MarketCandles.
+     */
+    distinct?: MarketCandleScalarFieldEnum | MarketCandleScalarFieldEnum[]
+  }
+
+  /**
+   * MarketCandle findMany
+   */
+  export type MarketCandleFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCandle
+     */
+    select?: MarketCandleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCandle
+     */
+    omit?: MarketCandleOmit<ExtArgs> | null
+    /**
+     * Filter, which MarketCandles to fetch.
+     */
+    where?: MarketCandleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarketCandles to fetch.
+     */
+    orderBy?: MarketCandleOrderByWithRelationInput | MarketCandleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MarketCandles.
+     */
+    cursor?: MarketCandleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarketCandles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarketCandles.
+     */
+    skip?: number
+    distinct?: MarketCandleScalarFieldEnum | MarketCandleScalarFieldEnum[]
+  }
+
+  /**
+   * MarketCandle create
+   */
+  export type MarketCandleCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCandle
+     */
+    select?: MarketCandleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCandle
+     */
+    omit?: MarketCandleOmit<ExtArgs> | null
+    /**
+     * The data needed to create a MarketCandle.
+     */
+    data: XOR<MarketCandleCreateInput, MarketCandleUncheckedCreateInput>
+  }
+
+  /**
+   * MarketCandle createMany
+   */
+  export type MarketCandleCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MarketCandles.
+     */
+    data: MarketCandleCreateManyInput | MarketCandleCreateManyInput[]
+  }
+
+  /**
+   * MarketCandle update
+   */
+  export type MarketCandleUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCandle
+     */
+    select?: MarketCandleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCandle
+     */
+    omit?: MarketCandleOmit<ExtArgs> | null
+    /**
+     * The data needed to update a MarketCandle.
+     */
+    data: XOR<MarketCandleUpdateInput, MarketCandleUncheckedUpdateInput>
+    /**
+     * Choose, which MarketCandle to update.
+     */
+    where: MarketCandleWhereUniqueInput
+  }
+
+  /**
+   * MarketCandle updateMany
+   */
+  export type MarketCandleUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MarketCandles.
+     */
+    data: XOR<MarketCandleUpdateManyMutationInput, MarketCandleUncheckedUpdateManyInput>
+    /**
+     * Filter which MarketCandles to update
+     */
+    where?: MarketCandleWhereInput
+    /**
+     * Limit how many MarketCandles to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MarketCandle upsert
+   */
+  export type MarketCandleUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCandle
+     */
+    select?: MarketCandleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCandle
+     */
+    omit?: MarketCandleOmit<ExtArgs> | null
+    /**
+     * The filter to search for the MarketCandle to update in case it exists.
+     */
+    where: MarketCandleWhereUniqueInput
+    /**
+     * In case the MarketCandle found by the `where` argument doesn't exist, create a new MarketCandle with this data.
+     */
+    create: XOR<MarketCandleCreateInput, MarketCandleUncheckedCreateInput>
+    /**
+     * In case the MarketCandle was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MarketCandleUpdateInput, MarketCandleUncheckedUpdateInput>
+  }
+
+  /**
+   * MarketCandle delete
+   */
+  export type MarketCandleDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCandle
+     */
+    select?: MarketCandleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCandle
+     */
+    omit?: MarketCandleOmit<ExtArgs> | null
+    /**
+     * Filter which MarketCandle to delete.
+     */
+    where: MarketCandleWhereUniqueInput
+  }
+
+  /**
+   * MarketCandle deleteMany
+   */
+  export type MarketCandleDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MarketCandles to delete
+     */
+    where?: MarketCandleWhereInput
+    /**
+     * Limit how many MarketCandles to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MarketCandle findRaw
+   */
+  export type MarketCandleFindRawArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The query predicate filter. If unspecified, then all documents in the collection will match the predicate. ${@link https://docs.mongodb.com/manual/reference/operator/query MongoDB Docs}.
+     */
+    filter?: InputJsonValue
+    /**
+     * Additional options to pass to the `find` command ${@link https://docs.mongodb.com/manual/reference/command/find/#command-fields MongoDB Docs}.
+     */
+    options?: InputJsonValue
+  }
+
+  /**
+   * MarketCandle aggregateRaw
+   */
+  export type MarketCandleAggregateRawArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * An array of aggregation stages to process and transform the document stream via the aggregation pipeline. ${@link https://docs.mongodb.com/manual/reference/operator/aggregation-pipeline MongoDB Docs}.
+     */
+    pipeline?: InputJsonValue[]
+    /**
+     * Additional options to pass to the `aggregate` command ${@link https://docs.mongodb.com/manual/reference/command/aggregate/#command-fields MongoDB Docs}.
+     */
+    options?: InputJsonValue
+  }
+
+  /**
+   * MarketCandle without action
+   */
+  export type MarketCandleDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCandle
+     */
+    select?: MarketCandleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCandle
+     */
+    omit?: MarketCandleOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model MarketCollector
+   */
+
+  export type AggregateMarketCollector = {
+    _count: MarketCollectorCountAggregateOutputType | null
+    _avg: MarketCollectorAvgAggregateOutputType | null
+    _sum: MarketCollectorSumAggregateOutputType | null
+    _min: MarketCollectorMinAggregateOutputType | null
+    _max: MarketCollectorMaxAggregateOutputType | null
+  }
+
+  export type MarketCollectorAvgAggregateOutputType = {
+    intervalSeconds: number | null
+    lastStored: number | null
+  }
+
+  export type MarketCollectorSumAggregateOutputType = {
+    intervalSeconds: number | null
+    lastStored: number | null
+  }
+
+  export type MarketCollectorMinAggregateOutputType = {
+    id: string | null
+    key: string | null
+    intervalSeconds: number | null
+    enabled: boolean | null
+    lastRunAt: Date | null
+    lastStatus: string | null
+    lastError: string | null
+    lastStored: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MarketCollectorMaxAggregateOutputType = {
+    id: string | null
+    key: string | null
+    intervalSeconds: number | null
+    enabled: boolean | null
+    lastRunAt: Date | null
+    lastStatus: string | null
+    lastError: string | null
+    lastStored: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MarketCollectorCountAggregateOutputType = {
+    id: number
+    key: number
+    symbols: number
+    timeframes: number
+    intervalSeconds: number
+    enabled: number
+    lastRunAt: number
+    lastStatus: number
+    lastError: number
+    lastStored: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type MarketCollectorAvgAggregateInputType = {
+    intervalSeconds?: true
+    lastStored?: true
+  }
+
+  export type MarketCollectorSumAggregateInputType = {
+    intervalSeconds?: true
+    lastStored?: true
+  }
+
+  export type MarketCollectorMinAggregateInputType = {
+    id?: true
+    key?: true
+    intervalSeconds?: true
+    enabled?: true
+    lastRunAt?: true
+    lastStatus?: true
+    lastError?: true
+    lastStored?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MarketCollectorMaxAggregateInputType = {
+    id?: true
+    key?: true
+    intervalSeconds?: true
+    enabled?: true
+    lastRunAt?: true
+    lastStatus?: true
+    lastError?: true
+    lastStored?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MarketCollectorCountAggregateInputType = {
+    id?: true
+    key?: true
+    symbols?: true
+    timeframes?: true
+    intervalSeconds?: true
+    enabled?: true
+    lastRunAt?: true
+    lastStatus?: true
+    lastError?: true
+    lastStored?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type MarketCollectorAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MarketCollector to aggregate.
+     */
+    where?: MarketCollectorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarketCollectors to fetch.
+     */
+    orderBy?: MarketCollectorOrderByWithRelationInput | MarketCollectorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MarketCollectorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarketCollectors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarketCollectors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MarketCollectors
+    **/
+    _count?: true | MarketCollectorCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: MarketCollectorAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MarketCollectorSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MarketCollectorMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MarketCollectorMaxAggregateInputType
+  }
+
+  export type GetMarketCollectorAggregateType<T extends MarketCollectorAggregateArgs> = {
+        [P in keyof T & keyof AggregateMarketCollector]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMarketCollector[P]>
+      : GetScalarType<T[P], AggregateMarketCollector[P]>
+  }
+
+
+
+
+  export type MarketCollectorGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MarketCollectorWhereInput
+    orderBy?: MarketCollectorOrderByWithAggregationInput | MarketCollectorOrderByWithAggregationInput[]
+    by: MarketCollectorScalarFieldEnum[] | MarketCollectorScalarFieldEnum
+    having?: MarketCollectorScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MarketCollectorCountAggregateInputType | true
+    _avg?: MarketCollectorAvgAggregateInputType
+    _sum?: MarketCollectorSumAggregateInputType
+    _min?: MarketCollectorMinAggregateInputType
+    _max?: MarketCollectorMaxAggregateInputType
+  }
+
+  export type MarketCollectorGroupByOutputType = {
+    id: string
+    key: string
+    symbols: string[]
+    timeframes: string[]
+    intervalSeconds: number
+    enabled: boolean
+    lastRunAt: Date | null
+    lastStatus: string | null
+    lastError: string | null
+    lastStored: number
+    createdAt: Date
+    updatedAt: Date
+    _count: MarketCollectorCountAggregateOutputType | null
+    _avg: MarketCollectorAvgAggregateOutputType | null
+    _sum: MarketCollectorSumAggregateOutputType | null
+    _min: MarketCollectorMinAggregateOutputType | null
+    _max: MarketCollectorMaxAggregateOutputType | null
+  }
+
+  type GetMarketCollectorGroupByPayload<T extends MarketCollectorGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MarketCollectorGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MarketCollectorGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MarketCollectorGroupByOutputType[P]>
+            : GetScalarType<T[P], MarketCollectorGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MarketCollectorSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    key?: boolean
+    symbols?: boolean
+    timeframes?: boolean
+    intervalSeconds?: boolean
+    enabled?: boolean
+    lastRunAt?: boolean
+    lastStatus?: boolean
+    lastError?: boolean
+    lastStored?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["marketCollector"]>
+
+
+
+  export type MarketCollectorSelectScalar = {
+    id?: boolean
+    key?: boolean
+    symbols?: boolean
+    timeframes?: boolean
+    intervalSeconds?: boolean
+    enabled?: boolean
+    lastRunAt?: boolean
+    lastStatus?: boolean
+    lastError?: boolean
+    lastStored?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type MarketCollectorOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "key" | "symbols" | "timeframes" | "intervalSeconds" | "enabled" | "lastRunAt" | "lastStatus" | "lastError" | "lastStored" | "createdAt" | "updatedAt", ExtArgs["result"]["marketCollector"]>
+
+  export type $MarketCollectorPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MarketCollector"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      key: string
+      symbols: string[]
+      timeframes: string[]
+      intervalSeconds: number
+      enabled: boolean
+      lastRunAt: Date | null
+      lastStatus: string | null
+      lastError: string | null
+      lastStored: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["marketCollector"]>
+    composites: {}
+  }
+
+  type MarketCollectorGetPayload<S extends boolean | null | undefined | MarketCollectorDefaultArgs> = $Result.GetResult<Prisma.$MarketCollectorPayload, S>
+
+  type MarketCollectorCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MarketCollectorFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MarketCollectorCountAggregateInputType | true
+    }
+
+  export interface MarketCollectorDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MarketCollector'], meta: { name: 'MarketCollector' } }
+    /**
+     * Find zero or one MarketCollector that matches the filter.
+     * @param {MarketCollectorFindUniqueArgs} args - Arguments to find a MarketCollector
+     * @example
+     * // Get one MarketCollector
+     * const marketCollector = await prisma.marketCollector.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MarketCollectorFindUniqueArgs>(args: SelectSubset<T, MarketCollectorFindUniqueArgs<ExtArgs>>): Prisma__MarketCollectorClient<$Result.GetResult<Prisma.$MarketCollectorPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MarketCollector that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MarketCollectorFindUniqueOrThrowArgs} args - Arguments to find a MarketCollector
+     * @example
+     * // Get one MarketCollector
+     * const marketCollector = await prisma.marketCollector.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MarketCollectorFindUniqueOrThrowArgs>(args: SelectSubset<T, MarketCollectorFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MarketCollectorClient<$Result.GetResult<Prisma.$MarketCollectorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MarketCollector that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketCollectorFindFirstArgs} args - Arguments to find a MarketCollector
+     * @example
+     * // Get one MarketCollector
+     * const marketCollector = await prisma.marketCollector.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MarketCollectorFindFirstArgs>(args?: SelectSubset<T, MarketCollectorFindFirstArgs<ExtArgs>>): Prisma__MarketCollectorClient<$Result.GetResult<Prisma.$MarketCollectorPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MarketCollector that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketCollectorFindFirstOrThrowArgs} args - Arguments to find a MarketCollector
+     * @example
+     * // Get one MarketCollector
+     * const marketCollector = await prisma.marketCollector.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MarketCollectorFindFirstOrThrowArgs>(args?: SelectSubset<T, MarketCollectorFindFirstOrThrowArgs<ExtArgs>>): Prisma__MarketCollectorClient<$Result.GetResult<Prisma.$MarketCollectorPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MarketCollectors that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketCollectorFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MarketCollectors
+     * const marketCollectors = await prisma.marketCollector.findMany()
+     * 
+     * // Get first 10 MarketCollectors
+     * const marketCollectors = await prisma.marketCollector.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const marketCollectorWithIdOnly = await prisma.marketCollector.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MarketCollectorFindManyArgs>(args?: SelectSubset<T, MarketCollectorFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarketCollectorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MarketCollector.
+     * @param {MarketCollectorCreateArgs} args - Arguments to create a MarketCollector.
+     * @example
+     * // Create one MarketCollector
+     * const MarketCollector = await prisma.marketCollector.create({
+     *   data: {
+     *     // ... data to create a MarketCollector
+     *   }
+     * })
+     * 
+     */
+    create<T extends MarketCollectorCreateArgs>(args: SelectSubset<T, MarketCollectorCreateArgs<ExtArgs>>): Prisma__MarketCollectorClient<$Result.GetResult<Prisma.$MarketCollectorPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MarketCollectors.
+     * @param {MarketCollectorCreateManyArgs} args - Arguments to create many MarketCollectors.
+     * @example
+     * // Create many MarketCollectors
+     * const marketCollector = await prisma.marketCollector.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MarketCollectorCreateManyArgs>(args?: SelectSubset<T, MarketCollectorCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a MarketCollector.
+     * @param {MarketCollectorDeleteArgs} args - Arguments to delete one MarketCollector.
+     * @example
+     * // Delete one MarketCollector
+     * const MarketCollector = await prisma.marketCollector.delete({
+     *   where: {
+     *     // ... filter to delete one MarketCollector
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MarketCollectorDeleteArgs>(args: SelectSubset<T, MarketCollectorDeleteArgs<ExtArgs>>): Prisma__MarketCollectorClient<$Result.GetResult<Prisma.$MarketCollectorPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MarketCollector.
+     * @param {MarketCollectorUpdateArgs} args - Arguments to update one MarketCollector.
+     * @example
+     * // Update one MarketCollector
+     * const marketCollector = await prisma.marketCollector.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MarketCollectorUpdateArgs>(args: SelectSubset<T, MarketCollectorUpdateArgs<ExtArgs>>): Prisma__MarketCollectorClient<$Result.GetResult<Prisma.$MarketCollectorPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MarketCollectors.
+     * @param {MarketCollectorDeleteManyArgs} args - Arguments to filter MarketCollectors to delete.
+     * @example
+     * // Delete a few MarketCollectors
+     * const { count } = await prisma.marketCollector.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MarketCollectorDeleteManyArgs>(args?: SelectSubset<T, MarketCollectorDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MarketCollectors.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketCollectorUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MarketCollectors
+     * const marketCollector = await prisma.marketCollector.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MarketCollectorUpdateManyArgs>(args: SelectSubset<T, MarketCollectorUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one MarketCollector.
+     * @param {MarketCollectorUpsertArgs} args - Arguments to update or create a MarketCollector.
+     * @example
+     * // Update or create a MarketCollector
+     * const marketCollector = await prisma.marketCollector.upsert({
+     *   create: {
+     *     // ... data to create a MarketCollector
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MarketCollector we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MarketCollectorUpsertArgs>(args: SelectSubset<T, MarketCollectorUpsertArgs<ExtArgs>>): Prisma__MarketCollectorClient<$Result.GetResult<Prisma.$MarketCollectorPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MarketCollectors that matches the filter.
+     * @param {MarketCollectorFindRawArgs} args - Select which filters you would like to apply.
+     * @example
+     * const marketCollector = await prisma.marketCollector.findRaw({
+     *   filter: { age: { $gt: 25 } }
+     * })
+     */
+    findRaw(args?: MarketCollectorFindRawArgs): Prisma.PrismaPromise<JsonObject>
+
+    /**
+     * Perform aggregation operations on a MarketCollector.
+     * @param {MarketCollectorAggregateRawArgs} args - Select which aggregations you would like to apply.
+     * @example
+     * const marketCollector = await prisma.marketCollector.aggregateRaw({
+     *   pipeline: [
+     *     { $match: { status: "registered" } },
+     *     { $group: { _id: "$country", total: { $sum: 1 } } }
+     *   ]
+     * })
+     */
+    aggregateRaw(args?: MarketCollectorAggregateRawArgs): Prisma.PrismaPromise<JsonObject>
+
+
+    /**
+     * Count the number of MarketCollectors.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketCollectorCountArgs} args - Arguments to filter MarketCollectors to count.
+     * @example
+     * // Count the number of MarketCollectors
+     * const count = await prisma.marketCollector.count({
+     *   where: {
+     *     // ... the filter for the MarketCollectors we want to count
+     *   }
+     * })
+    **/
+    count<T extends MarketCollectorCountArgs>(
+      args?: Subset<T, MarketCollectorCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MarketCollectorCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MarketCollector.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketCollectorAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MarketCollectorAggregateArgs>(args: Subset<T, MarketCollectorAggregateArgs>): Prisma.PrismaPromise<GetMarketCollectorAggregateType<T>>
+
+    /**
+     * Group by MarketCollector.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketCollectorGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MarketCollectorGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MarketCollectorGroupByArgs['orderBy'] }
+        : { orderBy?: MarketCollectorGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MarketCollectorGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMarketCollectorGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MarketCollector model
+   */
+  readonly fields: MarketCollectorFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MarketCollector.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MarketCollectorClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MarketCollector model
+   */
+  interface MarketCollectorFieldRefs {
+    readonly id: FieldRef<"MarketCollector", 'String'>
+    readonly key: FieldRef<"MarketCollector", 'String'>
+    readonly symbols: FieldRef<"MarketCollector", 'String[]'>
+    readonly timeframes: FieldRef<"MarketCollector", 'String[]'>
+    readonly intervalSeconds: FieldRef<"MarketCollector", 'Int'>
+    readonly enabled: FieldRef<"MarketCollector", 'Boolean'>
+    readonly lastRunAt: FieldRef<"MarketCollector", 'DateTime'>
+    readonly lastStatus: FieldRef<"MarketCollector", 'String'>
+    readonly lastError: FieldRef<"MarketCollector", 'String'>
+    readonly lastStored: FieldRef<"MarketCollector", 'Int'>
+    readonly createdAt: FieldRef<"MarketCollector", 'DateTime'>
+    readonly updatedAt: FieldRef<"MarketCollector", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MarketCollector findUnique
+   */
+  export type MarketCollectorFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCollector
+     */
+    select?: MarketCollectorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCollector
+     */
+    omit?: MarketCollectorOmit<ExtArgs> | null
+    /**
+     * Filter, which MarketCollector to fetch.
+     */
+    where: MarketCollectorWhereUniqueInput
+  }
+
+  /**
+   * MarketCollector findUniqueOrThrow
+   */
+  export type MarketCollectorFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCollector
+     */
+    select?: MarketCollectorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCollector
+     */
+    omit?: MarketCollectorOmit<ExtArgs> | null
+    /**
+     * Filter, which MarketCollector to fetch.
+     */
+    where: MarketCollectorWhereUniqueInput
+  }
+
+  /**
+   * MarketCollector findFirst
+   */
+  export type MarketCollectorFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCollector
+     */
+    select?: MarketCollectorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCollector
+     */
+    omit?: MarketCollectorOmit<ExtArgs> | null
+    /**
+     * Filter, which MarketCollector to fetch.
+     */
+    where?: MarketCollectorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarketCollectors to fetch.
+     */
+    orderBy?: MarketCollectorOrderByWithRelationInput | MarketCollectorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MarketCollectors.
+     */
+    cursor?: MarketCollectorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarketCollectors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarketCollectors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MarketCollectors.
+     */
+    distinct?: MarketCollectorScalarFieldEnum | MarketCollectorScalarFieldEnum[]
+  }
+
+  /**
+   * MarketCollector findFirstOrThrow
+   */
+  export type MarketCollectorFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCollector
+     */
+    select?: MarketCollectorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCollector
+     */
+    omit?: MarketCollectorOmit<ExtArgs> | null
+    /**
+     * Filter, which MarketCollector to fetch.
+     */
+    where?: MarketCollectorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarketCollectors to fetch.
+     */
+    orderBy?: MarketCollectorOrderByWithRelationInput | MarketCollectorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MarketCollectors.
+     */
+    cursor?: MarketCollectorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarketCollectors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarketCollectors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MarketCollectors.
+     */
+    distinct?: MarketCollectorScalarFieldEnum | MarketCollectorScalarFieldEnum[]
+  }
+
+  /**
+   * MarketCollector findMany
+   */
+  export type MarketCollectorFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCollector
+     */
+    select?: MarketCollectorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCollector
+     */
+    omit?: MarketCollectorOmit<ExtArgs> | null
+    /**
+     * Filter, which MarketCollectors to fetch.
+     */
+    where?: MarketCollectorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarketCollectors to fetch.
+     */
+    orderBy?: MarketCollectorOrderByWithRelationInput | MarketCollectorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MarketCollectors.
+     */
+    cursor?: MarketCollectorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarketCollectors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarketCollectors.
+     */
+    skip?: number
+    distinct?: MarketCollectorScalarFieldEnum | MarketCollectorScalarFieldEnum[]
+  }
+
+  /**
+   * MarketCollector create
+   */
+  export type MarketCollectorCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCollector
+     */
+    select?: MarketCollectorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCollector
+     */
+    omit?: MarketCollectorOmit<ExtArgs> | null
+    /**
+     * The data needed to create a MarketCollector.
+     */
+    data: XOR<MarketCollectorCreateInput, MarketCollectorUncheckedCreateInput>
+  }
+
+  /**
+   * MarketCollector createMany
+   */
+  export type MarketCollectorCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MarketCollectors.
+     */
+    data: MarketCollectorCreateManyInput | MarketCollectorCreateManyInput[]
+  }
+
+  /**
+   * MarketCollector update
+   */
+  export type MarketCollectorUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCollector
+     */
+    select?: MarketCollectorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCollector
+     */
+    omit?: MarketCollectorOmit<ExtArgs> | null
+    /**
+     * The data needed to update a MarketCollector.
+     */
+    data: XOR<MarketCollectorUpdateInput, MarketCollectorUncheckedUpdateInput>
+    /**
+     * Choose, which MarketCollector to update.
+     */
+    where: MarketCollectorWhereUniqueInput
+  }
+
+  /**
+   * MarketCollector updateMany
+   */
+  export type MarketCollectorUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MarketCollectors.
+     */
+    data: XOR<MarketCollectorUpdateManyMutationInput, MarketCollectorUncheckedUpdateManyInput>
+    /**
+     * Filter which MarketCollectors to update
+     */
+    where?: MarketCollectorWhereInput
+    /**
+     * Limit how many MarketCollectors to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MarketCollector upsert
+   */
+  export type MarketCollectorUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCollector
+     */
+    select?: MarketCollectorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCollector
+     */
+    omit?: MarketCollectorOmit<ExtArgs> | null
+    /**
+     * The filter to search for the MarketCollector to update in case it exists.
+     */
+    where: MarketCollectorWhereUniqueInput
+    /**
+     * In case the MarketCollector found by the `where` argument doesn't exist, create a new MarketCollector with this data.
+     */
+    create: XOR<MarketCollectorCreateInput, MarketCollectorUncheckedCreateInput>
+    /**
+     * In case the MarketCollector was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MarketCollectorUpdateInput, MarketCollectorUncheckedUpdateInput>
+  }
+
+  /**
+   * MarketCollector delete
+   */
+  export type MarketCollectorDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCollector
+     */
+    select?: MarketCollectorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCollector
+     */
+    omit?: MarketCollectorOmit<ExtArgs> | null
+    /**
+     * Filter which MarketCollector to delete.
+     */
+    where: MarketCollectorWhereUniqueInput
+  }
+
+  /**
+   * MarketCollector deleteMany
+   */
+  export type MarketCollectorDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MarketCollectors to delete
+     */
+    where?: MarketCollectorWhereInput
+    /**
+     * Limit how many MarketCollectors to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MarketCollector findRaw
+   */
+  export type MarketCollectorFindRawArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The query predicate filter. If unspecified, then all documents in the collection will match the predicate. ${@link https://docs.mongodb.com/manual/reference/operator/query MongoDB Docs}.
+     */
+    filter?: InputJsonValue
+    /**
+     * Additional options to pass to the `find` command ${@link https://docs.mongodb.com/manual/reference/command/find/#command-fields MongoDB Docs}.
+     */
+    options?: InputJsonValue
+  }
+
+  /**
+   * MarketCollector aggregateRaw
+   */
+  export type MarketCollectorAggregateRawArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * An array of aggregation stages to process and transform the document stream via the aggregation pipeline. ${@link https://docs.mongodb.com/manual/reference/operator/aggregation-pipeline MongoDB Docs}.
+     */
+    pipeline?: InputJsonValue[]
+    /**
+     * Additional options to pass to the `aggregate` command ${@link https://docs.mongodb.com/manual/reference/command/aggregate/#command-fields MongoDB Docs}.
+     */
+    options?: InputJsonValue
+  }
+
+  /**
+   * MarketCollector without action
+   */
+  export type MarketCollectorDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketCollector
+     */
+    select?: MarketCollectorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketCollector
+     */
+    omit?: MarketCollectorOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model MarketStateSnapshot
    */
 
@@ -32453,11 +35880,27 @@ export namespace Prisma {
     plan: 'plan',
     status: 'status',
     planExpiresAt: 'planExpiresAt',
+    temporalOptIn: 'temporalOptIn',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+  export const NotificationScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    kind: 'kind',
+    title: 'title',
+    body: 'body',
+    dedupeKey: 'dedupeKey',
+    metadata: 'metadata',
+    read: 'read',
+    createdAt: 'createdAt'
+  };
+
+  export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
   export const AccountScalarFieldEnum: {
@@ -32774,6 +36217,41 @@ export namespace Prisma {
   export type MarketAssetProfileScalarFieldEnum = (typeof MarketAssetProfileScalarFieldEnum)[keyof typeof MarketAssetProfileScalarFieldEnum]
 
 
+  export const MarketCandleScalarFieldEnum: {
+    id: 'id',
+    symbol: 'symbol',
+    timeframe: 'timeframe',
+    time: 'time',
+    open: 'open',
+    high: 'high',
+    low: 'low',
+    close: 'close',
+    source: 'source',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type MarketCandleScalarFieldEnum = (typeof MarketCandleScalarFieldEnum)[keyof typeof MarketCandleScalarFieldEnum]
+
+
+  export const MarketCollectorScalarFieldEnum: {
+    id: 'id',
+    key: 'key',
+    symbols: 'symbols',
+    timeframes: 'timeframes',
+    intervalSeconds: 'intervalSeconds',
+    enabled: 'enabled',
+    lastRunAt: 'lastRunAt',
+    lastStatus: 'lastStatus',
+    lastError: 'lastError',
+    lastStored: 'lastStored',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type MarketCollectorScalarFieldEnum = (typeof MarketCollectorScalarFieldEnum)[keyof typeof MarketCollectorScalarFieldEnum]
+
+
   export const MarketStateSnapshotScalarFieldEnum: {
     id: 'id',
     symbol: 'symbol',
@@ -33048,6 +36526,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
    * Reference to a field of type 'BigInt'
    */
   export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
@@ -33114,13 +36599,6 @@ export namespace Prisma {
    * Reference to a field of type 'PlanetDirection[]'
    */
   export type ListEnumPlanetDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PlanetDirection[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Json'
-   */
-  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
     
 
 
@@ -33247,6 +36725,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFilter<"User"> | $Enums.PlanType
     status?: EnumUserStatusFilter<"User"> | $Enums.UserStatus
     planExpiresAt?: DateTimeNullableFilter<"User"> | Date | string | null
+    temporalOptIn?: BoolFilter<"User"> | boolean
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     accounts?: AccountListRelationFilter
@@ -33257,6 +36736,7 @@ export namespace Prisma {
     posts?: PostListRelationFilter
     tradingAccounts?: TradingAccountListRelationFilter
     nativityCharts?: NativityChartListRelationFilter
+    notifications?: NotificationListRelationFilter
     marketStateSnapshots?: MarketStateSnapshotListRelationFilter
     tradeSignals?: TradeSignalListRelationFilter
     chartDrawings?: ChartDrawingListRelationFilter
@@ -33281,6 +36761,7 @@ export namespace Prisma {
     plan?: SortOrder
     status?: SortOrder
     planExpiresAt?: SortOrder
+    temporalOptIn?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     accounts?: AccountOrderByRelationAggregateInput
@@ -33291,6 +36772,7 @@ export namespace Prisma {
     posts?: PostOrderByRelationAggregateInput
     tradingAccounts?: TradingAccountOrderByRelationAggregateInput
     nativityCharts?: NativityChartOrderByRelationAggregateInput
+    notifications?: NotificationOrderByRelationAggregateInput
     marketStateSnapshots?: MarketStateSnapshotOrderByRelationAggregateInput
     tradeSignals?: TradeSignalOrderByRelationAggregateInput
     chartDrawings?: ChartDrawingOrderByRelationAggregateInput
@@ -33318,6 +36800,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFilter<"User"> | $Enums.PlanType
     status?: EnumUserStatusFilter<"User"> | $Enums.UserStatus
     planExpiresAt?: DateTimeNullableFilter<"User"> | Date | string | null
+    temporalOptIn?: BoolFilter<"User"> | boolean
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     accounts?: AccountListRelationFilter
@@ -33328,6 +36811,7 @@ export namespace Prisma {
     posts?: PostListRelationFilter
     tradingAccounts?: TradingAccountListRelationFilter
     nativityCharts?: NativityChartListRelationFilter
+    notifications?: NotificationListRelationFilter
     marketStateSnapshots?: MarketStateSnapshotListRelationFilter
     tradeSignals?: TradeSignalListRelationFilter
     chartDrawings?: ChartDrawingListRelationFilter
@@ -33352,6 +36836,7 @@ export namespace Prisma {
     plan?: SortOrder
     status?: SortOrder
     planExpiresAt?: SortOrder
+    temporalOptIn?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: UserCountOrderByAggregateInput
@@ -33383,8 +36868,84 @@ export namespace Prisma {
     plan?: EnumPlanTypeWithAggregatesFilter<"User"> | $Enums.PlanType
     status?: EnumUserStatusWithAggregatesFilter<"User"> | $Enums.UserStatus
     planExpiresAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+    temporalOptIn?: BoolWithAggregatesFilter<"User"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
+  }
+
+  export type NotificationWhereInput = {
+    AND?: NotificationWhereInput | NotificationWhereInput[]
+    OR?: NotificationWhereInput[]
+    NOT?: NotificationWhereInput | NotificationWhereInput[]
+    id?: StringFilter<"Notification"> | string
+    userId?: StringFilter<"Notification"> | string
+    kind?: StringFilter<"Notification"> | string
+    title?: StringFilter<"Notification"> | string
+    body?: StringFilter<"Notification"> | string
+    dedupeKey?: StringNullableFilter<"Notification"> | string | null
+    metadata?: JsonNullableFilter<"Notification">
+    read?: BoolFilter<"Notification"> | boolean
+    createdAt?: DateTimeFilter<"Notification"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type NotificationOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    kind?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    dedupeKey?: SortOrder
+    metadata?: SortOrder
+    read?: SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type NotificationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: NotificationWhereInput | NotificationWhereInput[]
+    OR?: NotificationWhereInput[]
+    NOT?: NotificationWhereInput | NotificationWhereInput[]
+    userId?: StringFilter<"Notification"> | string
+    kind?: StringFilter<"Notification"> | string
+    title?: StringFilter<"Notification"> | string
+    body?: StringFilter<"Notification"> | string
+    dedupeKey?: StringNullableFilter<"Notification"> | string | null
+    metadata?: JsonNullableFilter<"Notification">
+    read?: BoolFilter<"Notification"> | boolean
+    createdAt?: DateTimeFilter<"Notification"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type NotificationOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    kind?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    dedupeKey?: SortOrder
+    metadata?: SortOrder
+    read?: SortOrder
+    createdAt?: SortOrder
+    _count?: NotificationCountOrderByAggregateInput
+    _max?: NotificationMaxOrderByAggregateInput
+    _min?: NotificationMinOrderByAggregateInput
+  }
+
+  export type NotificationScalarWhereWithAggregatesInput = {
+    AND?: NotificationScalarWhereWithAggregatesInput | NotificationScalarWhereWithAggregatesInput[]
+    OR?: NotificationScalarWhereWithAggregatesInput[]
+    NOT?: NotificationScalarWhereWithAggregatesInput | NotificationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Notification"> | string
+    userId?: StringWithAggregatesFilter<"Notification"> | string
+    kind?: StringWithAggregatesFilter<"Notification"> | string
+    title?: StringWithAggregatesFilter<"Notification"> | string
+    body?: StringWithAggregatesFilter<"Notification"> | string
+    dedupeKey?: StringNullableWithAggregatesFilter<"Notification"> | string | null
+    metadata?: JsonNullableWithAggregatesFilter<"Notification">
+    read?: BoolWithAggregatesFilter<"Notification"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"Notification"> | Date | string
   }
 
   export type AccountWhereInput = {
@@ -35036,6 +38597,180 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"MarketAssetProfile"> | Date | string
   }
 
+  export type MarketCandleWhereInput = {
+    AND?: MarketCandleWhereInput | MarketCandleWhereInput[]
+    OR?: MarketCandleWhereInput[]
+    NOT?: MarketCandleWhereInput | MarketCandleWhereInput[]
+    id?: StringFilter<"MarketCandle"> | string
+    symbol?: StringFilter<"MarketCandle"> | string
+    timeframe?: StringFilter<"MarketCandle"> | string
+    time?: IntFilter<"MarketCandle"> | number
+    open?: FloatFilter<"MarketCandle"> | number
+    high?: FloatFilter<"MarketCandle"> | number
+    low?: FloatFilter<"MarketCandle"> | number
+    close?: FloatFilter<"MarketCandle"> | number
+    source?: StringFilter<"MarketCandle"> | string
+    createdAt?: DateTimeFilter<"MarketCandle"> | Date | string
+    updatedAt?: DateTimeFilter<"MarketCandle"> | Date | string
+  }
+
+  export type MarketCandleOrderByWithRelationInput = {
+    id?: SortOrder
+    symbol?: SortOrder
+    timeframe?: SortOrder
+    time?: SortOrder
+    open?: SortOrder
+    high?: SortOrder
+    low?: SortOrder
+    close?: SortOrder
+    source?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MarketCandleWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    symbol_timeframe_time?: MarketCandleSymbolTimeframeTimeCompoundUniqueInput
+    AND?: MarketCandleWhereInput | MarketCandleWhereInput[]
+    OR?: MarketCandleWhereInput[]
+    NOT?: MarketCandleWhereInput | MarketCandleWhereInput[]
+    symbol?: StringFilter<"MarketCandle"> | string
+    timeframe?: StringFilter<"MarketCandle"> | string
+    time?: IntFilter<"MarketCandle"> | number
+    open?: FloatFilter<"MarketCandle"> | number
+    high?: FloatFilter<"MarketCandle"> | number
+    low?: FloatFilter<"MarketCandle"> | number
+    close?: FloatFilter<"MarketCandle"> | number
+    source?: StringFilter<"MarketCandle"> | string
+    createdAt?: DateTimeFilter<"MarketCandle"> | Date | string
+    updatedAt?: DateTimeFilter<"MarketCandle"> | Date | string
+  }, "id" | "symbol_timeframe_time">
+
+  export type MarketCandleOrderByWithAggregationInput = {
+    id?: SortOrder
+    symbol?: SortOrder
+    timeframe?: SortOrder
+    time?: SortOrder
+    open?: SortOrder
+    high?: SortOrder
+    low?: SortOrder
+    close?: SortOrder
+    source?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: MarketCandleCountOrderByAggregateInput
+    _avg?: MarketCandleAvgOrderByAggregateInput
+    _max?: MarketCandleMaxOrderByAggregateInput
+    _min?: MarketCandleMinOrderByAggregateInput
+    _sum?: MarketCandleSumOrderByAggregateInput
+  }
+
+  export type MarketCandleScalarWhereWithAggregatesInput = {
+    AND?: MarketCandleScalarWhereWithAggregatesInput | MarketCandleScalarWhereWithAggregatesInput[]
+    OR?: MarketCandleScalarWhereWithAggregatesInput[]
+    NOT?: MarketCandleScalarWhereWithAggregatesInput | MarketCandleScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MarketCandle"> | string
+    symbol?: StringWithAggregatesFilter<"MarketCandle"> | string
+    timeframe?: StringWithAggregatesFilter<"MarketCandle"> | string
+    time?: IntWithAggregatesFilter<"MarketCandle"> | number
+    open?: FloatWithAggregatesFilter<"MarketCandle"> | number
+    high?: FloatWithAggregatesFilter<"MarketCandle"> | number
+    low?: FloatWithAggregatesFilter<"MarketCandle"> | number
+    close?: FloatWithAggregatesFilter<"MarketCandle"> | number
+    source?: StringWithAggregatesFilter<"MarketCandle"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"MarketCandle"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"MarketCandle"> | Date | string
+  }
+
+  export type MarketCollectorWhereInput = {
+    AND?: MarketCollectorWhereInput | MarketCollectorWhereInput[]
+    OR?: MarketCollectorWhereInput[]
+    NOT?: MarketCollectorWhereInput | MarketCollectorWhereInput[]
+    id?: StringFilter<"MarketCollector"> | string
+    key?: StringFilter<"MarketCollector"> | string
+    symbols?: StringNullableListFilter<"MarketCollector">
+    timeframes?: StringNullableListFilter<"MarketCollector">
+    intervalSeconds?: IntFilter<"MarketCollector"> | number
+    enabled?: BoolFilter<"MarketCollector"> | boolean
+    lastRunAt?: DateTimeNullableFilter<"MarketCollector"> | Date | string | null
+    lastStatus?: StringNullableFilter<"MarketCollector"> | string | null
+    lastError?: StringNullableFilter<"MarketCollector"> | string | null
+    lastStored?: IntFilter<"MarketCollector"> | number
+    createdAt?: DateTimeFilter<"MarketCollector"> | Date | string
+    updatedAt?: DateTimeFilter<"MarketCollector"> | Date | string
+  }
+
+  export type MarketCollectorOrderByWithRelationInput = {
+    id?: SortOrder
+    key?: SortOrder
+    symbols?: SortOrder
+    timeframes?: SortOrder
+    intervalSeconds?: SortOrder
+    enabled?: SortOrder
+    lastRunAt?: SortOrder
+    lastStatus?: SortOrder
+    lastError?: SortOrder
+    lastStored?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MarketCollectorWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    key?: string
+    AND?: MarketCollectorWhereInput | MarketCollectorWhereInput[]
+    OR?: MarketCollectorWhereInput[]
+    NOT?: MarketCollectorWhereInput | MarketCollectorWhereInput[]
+    symbols?: StringNullableListFilter<"MarketCollector">
+    timeframes?: StringNullableListFilter<"MarketCollector">
+    intervalSeconds?: IntFilter<"MarketCollector"> | number
+    enabled?: BoolFilter<"MarketCollector"> | boolean
+    lastRunAt?: DateTimeNullableFilter<"MarketCollector"> | Date | string | null
+    lastStatus?: StringNullableFilter<"MarketCollector"> | string | null
+    lastError?: StringNullableFilter<"MarketCollector"> | string | null
+    lastStored?: IntFilter<"MarketCollector"> | number
+    createdAt?: DateTimeFilter<"MarketCollector"> | Date | string
+    updatedAt?: DateTimeFilter<"MarketCollector"> | Date | string
+  }, "id" | "key">
+
+  export type MarketCollectorOrderByWithAggregationInput = {
+    id?: SortOrder
+    key?: SortOrder
+    symbols?: SortOrder
+    timeframes?: SortOrder
+    intervalSeconds?: SortOrder
+    enabled?: SortOrder
+    lastRunAt?: SortOrder
+    lastStatus?: SortOrder
+    lastError?: SortOrder
+    lastStored?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: MarketCollectorCountOrderByAggregateInput
+    _avg?: MarketCollectorAvgOrderByAggregateInput
+    _max?: MarketCollectorMaxOrderByAggregateInput
+    _min?: MarketCollectorMinOrderByAggregateInput
+    _sum?: MarketCollectorSumOrderByAggregateInput
+  }
+
+  export type MarketCollectorScalarWhereWithAggregatesInput = {
+    AND?: MarketCollectorScalarWhereWithAggregatesInput | MarketCollectorScalarWhereWithAggregatesInput[]
+    OR?: MarketCollectorScalarWhereWithAggregatesInput[]
+    NOT?: MarketCollectorScalarWhereWithAggregatesInput | MarketCollectorScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MarketCollector"> | string
+    key?: StringWithAggregatesFilter<"MarketCollector"> | string
+    symbols?: StringNullableListFilter<"MarketCollector">
+    timeframes?: StringNullableListFilter<"MarketCollector">
+    intervalSeconds?: IntWithAggregatesFilter<"MarketCollector"> | number
+    enabled?: BoolWithAggregatesFilter<"MarketCollector"> | boolean
+    lastRunAt?: DateTimeNullableWithAggregatesFilter<"MarketCollector"> | Date | string | null
+    lastStatus?: StringNullableWithAggregatesFilter<"MarketCollector"> | string | null
+    lastError?: StringNullableWithAggregatesFilter<"MarketCollector"> | string | null
+    lastStored?: IntWithAggregatesFilter<"MarketCollector"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"MarketCollector"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"MarketCollector"> | Date | string
+  }
+
   export type MarketStateSnapshotWhereInput = {
     AND?: MarketStateSnapshotWhereInput | MarketStateSnapshotWhereInput[]
     OR?: MarketStateSnapshotWhereInput[]
@@ -35885,6 +39620,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountCreateNestedManyWithoutUserInput
@@ -35895,6 +39631,7 @@ export namespace Prisma {
     posts?: PostCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingCreateNestedManyWithoutUserInput
@@ -35919,6 +39656,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
@@ -35929,6 +39667,7 @@ export namespace Prisma {
     posts?: PostUncheckedCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountUncheckedCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalUncheckedCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingUncheckedCreateNestedManyWithoutUserInput
@@ -35952,6 +39691,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUpdateManyWithoutUserNestedInput
@@ -35962,6 +39702,7 @@ export namespace Prisma {
     posts?: PostUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUpdateManyWithoutUserNestedInput
@@ -35985,6 +39726,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -35995,6 +39737,7 @@ export namespace Prisma {
     posts?: PostUncheckedUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUncheckedUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUncheckedUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUncheckedUpdateManyWithoutUserNestedInput
@@ -36019,6 +39762,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -36041,6 +39785,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -36063,8 +39808,88 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationCreateInput = {
+    id?: string
+    kind: string
+    title: string
+    body: string
+    dedupeKey?: string | null
+    metadata?: InputJsonValue | null
+    read?: boolean
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutNotificationsInput
+  }
+
+  export type NotificationUncheckedCreateInput = {
+    id?: string
+    userId: string
+    kind: string
+    title: string
+    body: string
+    dedupeKey?: string | null
+    metadata?: InputJsonValue | null
+    read?: boolean
+    createdAt?: Date | string
+  }
+
+  export type NotificationUpdateInput = {
+    kind?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    dedupeKey?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: InputJsonValue | InputJsonValue | null
+    read?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutNotificationsNestedInput
+  }
+
+  export type NotificationUncheckedUpdateInput = {
+    userId?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    dedupeKey?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: InputJsonValue | InputJsonValue | null
+    read?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationCreateManyInput = {
+    id?: string
+    userId: string
+    kind: string
+    title: string
+    body: string
+    dedupeKey?: string | null
+    metadata?: InputJsonValue | null
+    read?: boolean
+    createdAt?: Date | string
+  }
+
+  export type NotificationUpdateManyMutationInput = {
+    kind?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    dedupeKey?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: InputJsonValue | InputJsonValue | null
+    read?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUncheckedUpdateManyInput = {
+    userId?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    dedupeKey?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: InputJsonValue | InputJsonValue | null
+    read?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AccountCreateInput = {
@@ -37933,6 +41758,201 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type MarketCandleCreateInput = {
+    id?: string
+    symbol: string
+    timeframe: string
+    time: number
+    open: number
+    high: number
+    low: number
+    close: number
+    source?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MarketCandleUncheckedCreateInput = {
+    id?: string
+    symbol: string
+    timeframe: string
+    time: number
+    open: number
+    high: number
+    low: number
+    close: number
+    source?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MarketCandleUpdateInput = {
+    symbol?: StringFieldUpdateOperationsInput | string
+    timeframe?: StringFieldUpdateOperationsInput | string
+    time?: IntFieldUpdateOperationsInput | number
+    open?: FloatFieldUpdateOperationsInput | number
+    high?: FloatFieldUpdateOperationsInput | number
+    low?: FloatFieldUpdateOperationsInput | number
+    close?: FloatFieldUpdateOperationsInput | number
+    source?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarketCandleUncheckedUpdateInput = {
+    symbol?: StringFieldUpdateOperationsInput | string
+    timeframe?: StringFieldUpdateOperationsInput | string
+    time?: IntFieldUpdateOperationsInput | number
+    open?: FloatFieldUpdateOperationsInput | number
+    high?: FloatFieldUpdateOperationsInput | number
+    low?: FloatFieldUpdateOperationsInput | number
+    close?: FloatFieldUpdateOperationsInput | number
+    source?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarketCandleCreateManyInput = {
+    id?: string
+    symbol: string
+    timeframe: string
+    time: number
+    open: number
+    high: number
+    low: number
+    close: number
+    source?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MarketCandleUpdateManyMutationInput = {
+    symbol?: StringFieldUpdateOperationsInput | string
+    timeframe?: StringFieldUpdateOperationsInput | string
+    time?: IntFieldUpdateOperationsInput | number
+    open?: FloatFieldUpdateOperationsInput | number
+    high?: FloatFieldUpdateOperationsInput | number
+    low?: FloatFieldUpdateOperationsInput | number
+    close?: FloatFieldUpdateOperationsInput | number
+    source?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarketCandleUncheckedUpdateManyInput = {
+    symbol?: StringFieldUpdateOperationsInput | string
+    timeframe?: StringFieldUpdateOperationsInput | string
+    time?: IntFieldUpdateOperationsInput | number
+    open?: FloatFieldUpdateOperationsInput | number
+    high?: FloatFieldUpdateOperationsInput | number
+    low?: FloatFieldUpdateOperationsInput | number
+    close?: FloatFieldUpdateOperationsInput | number
+    source?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarketCollectorCreateInput = {
+    id?: string
+    key?: string
+    symbols?: MarketCollectorCreatesymbolsInput | string[]
+    timeframes?: MarketCollectorCreatetimeframesInput | string[]
+    intervalSeconds?: number
+    enabled?: boolean
+    lastRunAt?: Date | string | null
+    lastStatus?: string | null
+    lastError?: string | null
+    lastStored?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MarketCollectorUncheckedCreateInput = {
+    id?: string
+    key?: string
+    symbols?: MarketCollectorCreatesymbolsInput | string[]
+    timeframes?: MarketCollectorCreatetimeframesInput | string[]
+    intervalSeconds?: number
+    enabled?: boolean
+    lastRunAt?: Date | string | null
+    lastStatus?: string | null
+    lastError?: string | null
+    lastStored?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MarketCollectorUpdateInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    symbols?: MarketCollectorUpdatesymbolsInput | string[]
+    timeframes?: MarketCollectorUpdatetimeframesInput | string[]
+    intervalSeconds?: IntFieldUpdateOperationsInput | number
+    enabled?: BoolFieldUpdateOperationsInput | boolean
+    lastRunAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    lastStored?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarketCollectorUncheckedUpdateInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    symbols?: MarketCollectorUpdatesymbolsInput | string[]
+    timeframes?: MarketCollectorUpdatetimeframesInput | string[]
+    intervalSeconds?: IntFieldUpdateOperationsInput | number
+    enabled?: BoolFieldUpdateOperationsInput | boolean
+    lastRunAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    lastStored?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarketCollectorCreateManyInput = {
+    id?: string
+    key?: string
+    symbols?: MarketCollectorCreatesymbolsInput | string[]
+    timeframes?: MarketCollectorCreatetimeframesInput | string[]
+    intervalSeconds?: number
+    enabled?: boolean
+    lastRunAt?: Date | string | null
+    lastStatus?: string | null
+    lastError?: string | null
+    lastStored?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MarketCollectorUpdateManyMutationInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    symbols?: MarketCollectorUpdatesymbolsInput | string[]
+    timeframes?: MarketCollectorUpdatetimeframesInput | string[]
+    intervalSeconds?: IntFieldUpdateOperationsInput | number
+    enabled?: BoolFieldUpdateOperationsInput | boolean
+    lastRunAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    lastStored?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarketCollectorUncheckedUpdateManyInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    symbols?: MarketCollectorUpdatesymbolsInput | string[]
+    timeframes?: MarketCollectorUpdatetimeframesInput | string[]
+    intervalSeconds?: IntFieldUpdateOperationsInput | number
+    enabled?: BoolFieldUpdateOperationsInput | boolean
+    lastRunAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    lastStored?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type MarketStateSnapshotCreateInput = {
     id?: string
     symbol: string
@@ -38965,6 +42985,12 @@ export namespace Prisma {
     none?: NativityChartWhereInput
   }
 
+  export type NotificationListRelationFilter = {
+    every?: NotificationWhereInput
+    some?: NotificationWhereInput
+    none?: NotificationWhereInput
+  }
+
   export type MarketStateSnapshotListRelationFilter = {
     every?: MarketStateSnapshotWhereInput
     some?: MarketStateSnapshotWhereInput
@@ -39011,6 +43037,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type NotificationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type MarketStateSnapshotOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -39042,6 +43072,7 @@ export namespace Prisma {
     plan?: SortOrder
     status?: SortOrder
     planExpiresAt?: SortOrder
+    temporalOptIn?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -39070,6 +43101,7 @@ export namespace Prisma {
     plan?: SortOrder
     status?: SortOrder
     planExpiresAt?: SortOrder
+    temporalOptIn?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -39093,6 +43125,7 @@ export namespace Prisma {
     plan?: SortOrder
     status?: SortOrder
     planExpiresAt?: SortOrder
+    temporalOptIn?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -39221,6 +43254,72 @@ export namespace Prisma {
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    isSet?: boolean
+  }
+
+  export type UserScalarRelationFilter = {
+    is?: UserWhereInput
+    isNot?: UserWhereInput
+  }
+
+  export type NotificationCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    kind?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    dedupeKey?: SortOrder
+    metadata?: SortOrder
+    read?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type NotificationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    kind?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    dedupeKey?: SortOrder
+    read?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type NotificationMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    kind?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    dedupeKey?: SortOrder
+    read?: SortOrder
+    createdAt?: SortOrder
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
+    isSet?: boolean
+  }
 
   export type IntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
@@ -39232,11 +43331,6 @@ export namespace Prisma {
     gte?: number | IntFieldRefInput<$PrismaModel>
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
     isSet?: boolean
-  }
-
-  export type UserScalarRelationFilter = {
-    is?: UserWhereInput
-    isNot?: UserWhereInput
   }
 
   export type AccountProviderProviderAccountIdCompoundUniqueInput = {
@@ -39824,18 +43918,6 @@ export namespace Prisma {
     notIn?: $Enums.PlanetDirection[] | ListEnumPlanetDirectionFieldRefInput<$PrismaModel>
     not?: NestedEnumPlanetDirectionFilter<$PrismaModel> | $Enums.PlanetDirection
   }
-  export type JsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    isSet?: boolean
-  }
 
   export type PlanetaryProfileCountOrderByAggregateInput = {
     id?: SortOrder
@@ -40005,21 +44087,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPlanetDirectionFilter<$PrismaModel>
     _max?: NestedEnumPlanetDirectionFilter<$PrismaModel>
-  }
-  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedJsonNullableFilter<$PrismaModel>
-    _max?: NestedJsonNullableFilter<$PrismaModel>
-    isSet?: boolean
   }
 
   export type StateVectorCountOrderByAggregateInput = {
@@ -40534,6 +44601,121 @@ export namespace Prisma {
     birthTimestamp?: SortOrder
     latitude?: SortOrder
     longitude?: SortOrder
+  }
+
+  export type MarketCandleSymbolTimeframeTimeCompoundUniqueInput = {
+    symbol: string
+    timeframe: string
+    time: number
+  }
+
+  export type MarketCandleCountOrderByAggregateInput = {
+    id?: SortOrder
+    symbol?: SortOrder
+    timeframe?: SortOrder
+    time?: SortOrder
+    open?: SortOrder
+    high?: SortOrder
+    low?: SortOrder
+    close?: SortOrder
+    source?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MarketCandleAvgOrderByAggregateInput = {
+    time?: SortOrder
+    open?: SortOrder
+    high?: SortOrder
+    low?: SortOrder
+    close?: SortOrder
+  }
+
+  export type MarketCandleMaxOrderByAggregateInput = {
+    id?: SortOrder
+    symbol?: SortOrder
+    timeframe?: SortOrder
+    time?: SortOrder
+    open?: SortOrder
+    high?: SortOrder
+    low?: SortOrder
+    close?: SortOrder
+    source?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MarketCandleMinOrderByAggregateInput = {
+    id?: SortOrder
+    symbol?: SortOrder
+    timeframe?: SortOrder
+    time?: SortOrder
+    open?: SortOrder
+    high?: SortOrder
+    low?: SortOrder
+    close?: SortOrder
+    source?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MarketCandleSumOrderByAggregateInput = {
+    time?: SortOrder
+    open?: SortOrder
+    high?: SortOrder
+    low?: SortOrder
+    close?: SortOrder
+  }
+
+  export type MarketCollectorCountOrderByAggregateInput = {
+    id?: SortOrder
+    key?: SortOrder
+    symbols?: SortOrder
+    timeframes?: SortOrder
+    intervalSeconds?: SortOrder
+    enabled?: SortOrder
+    lastRunAt?: SortOrder
+    lastStatus?: SortOrder
+    lastError?: SortOrder
+    lastStored?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MarketCollectorAvgOrderByAggregateInput = {
+    intervalSeconds?: SortOrder
+    lastStored?: SortOrder
+  }
+
+  export type MarketCollectorMaxOrderByAggregateInput = {
+    id?: SortOrder
+    key?: SortOrder
+    intervalSeconds?: SortOrder
+    enabled?: SortOrder
+    lastRunAt?: SortOrder
+    lastStatus?: SortOrder
+    lastError?: SortOrder
+    lastStored?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MarketCollectorMinOrderByAggregateInput = {
+    id?: SortOrder
+    key?: SortOrder
+    intervalSeconds?: SortOrder
+    enabled?: SortOrder
+    lastRunAt?: SortOrder
+    lastStatus?: SortOrder
+    lastError?: SortOrder
+    lastStored?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MarketCollectorSumOrderByAggregateInput = {
+    intervalSeconds?: SortOrder
+    lastStored?: SortOrder
   }
 
   export type MarketAssetProfileNullableScalarRelationFilter = {
@@ -41172,6 +45354,13 @@ export namespace Prisma {
     connect?: NativityChartWhereUniqueInput | NativityChartWhereUniqueInput[]
   }
 
+  export type NotificationCreateNestedManyWithoutUserInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+  }
+
   export type MarketStateSnapshotCreateNestedManyWithoutUserInput = {
     create?: XOR<MarketStateSnapshotCreateWithoutUserInput, MarketStateSnapshotUncheckedCreateWithoutUserInput> | MarketStateSnapshotCreateWithoutUserInput[] | MarketStateSnapshotUncheckedCreateWithoutUserInput[]
     connectOrCreate?: MarketStateSnapshotCreateOrConnectWithoutUserInput | MarketStateSnapshotCreateOrConnectWithoutUserInput[]
@@ -41247,6 +45436,13 @@ export namespace Prisma {
     connectOrCreate?: NativityChartCreateOrConnectWithoutUserInput | NativityChartCreateOrConnectWithoutUserInput[]
     createMany?: NativityChartCreateManyUserInputEnvelope
     connect?: NativityChartWhereUniqueInput | NativityChartWhereUniqueInput[]
+  }
+
+  export type NotificationUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
   }
 
   export type MarketStateSnapshotUncheckedCreateNestedManyWithoutUserInput = {
@@ -41424,6 +45620,20 @@ export namespace Prisma {
     deleteMany?: NativityChartScalarWhereInput | NativityChartScalarWhereInput[]
   }
 
+  export type NotificationUpdateManyWithoutUserNestedInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutUserInput | NotificationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutUserInput | NotificationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutUserInput | NotificationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
   export type MarketStateSnapshotUpdateManyWithoutUserNestedInput = {
     create?: XOR<MarketStateSnapshotCreateWithoutUserInput, MarketStateSnapshotUncheckedCreateWithoutUserInput> | MarketStateSnapshotCreateWithoutUserInput[] | MarketStateSnapshotUncheckedCreateWithoutUserInput[]
     connectOrCreate?: MarketStateSnapshotCreateOrConnectWithoutUserInput | MarketStateSnapshotCreateOrConnectWithoutUserInput[]
@@ -41578,6 +45788,20 @@ export namespace Prisma {
     deleteMany?: NativityChartScalarWhereInput | NativityChartScalarWhereInput[]
   }
 
+  export type NotificationUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutUserInput | NotificationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutUserInput | NotificationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutUserInput | NotificationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
   export type MarketStateSnapshotUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<MarketStateSnapshotCreateWithoutUserInput, MarketStateSnapshotUncheckedCreateWithoutUserInput> | MarketStateSnapshotCreateWithoutUserInput[] | MarketStateSnapshotUncheckedCreateWithoutUserInput[]
     connectOrCreate?: MarketStateSnapshotCreateOrConnectWithoutUserInput | MarketStateSnapshotCreateOrConnectWithoutUserInput[]
@@ -41618,6 +45842,20 @@ export namespace Prisma {
     update?: ChartDrawingUpdateWithWhereUniqueWithoutUserInput | ChartDrawingUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: ChartDrawingUpdateManyWithWhereWithoutUserInput | ChartDrawingUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: ChartDrawingScalarWhereInput | ChartDrawingScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutNotificationsInput = {
+    create?: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutNotificationsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
+    create?: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutNotificationsInput
+    upsert?: UserUpsertWithoutNotificationsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutNotificationsInput, UserUpdateWithoutNotificationsInput>, UserUncheckedUpdateWithoutNotificationsInput>
   }
 
   export type UserCreateNestedOneWithoutAccountsInput = {
@@ -42536,6 +46774,24 @@ export namespace Prisma {
     deleteMany?: MarketStateSnapshotScalarWhereInput | MarketStateSnapshotScalarWhereInput[]
   }
 
+  export type MarketCollectorCreatesymbolsInput = {
+    set: string[]
+  }
+
+  export type MarketCollectorCreatetimeframesInput = {
+    set: string[]
+  }
+
+  export type MarketCollectorUpdatesymbolsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type MarketCollectorUpdatetimeframesInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
   export type MarketAssetProfileCreateNestedOneWithoutMarketStateSnapshotsInput = {
     create?: XOR<MarketAssetProfileCreateWithoutMarketStateSnapshotsInput, MarketAssetProfileUncheckedCreateWithoutMarketStateSnapshotsInput>
     connectOrCreate?: MarketAssetProfileCreateOrConnectWithoutMarketStateSnapshotsInput
@@ -43043,6 +47299,18 @@ export namespace Prisma {
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    isSet?: boolean
+  }
 
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
@@ -43182,18 +47450,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPlanetDirectionFilter<$PrismaModel>
     _max?: NestedEnumPlanetDirectionFilter<$PrismaModel>
-  }
-  export type NestedJsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<NestedJsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    isSet?: boolean
   }
   export type NestedJsonFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -43666,6 +47922,37 @@ export namespace Prisma {
     data: NativityChartCreateManyUserInput | NativityChartCreateManyUserInput[]
   }
 
+  export type NotificationCreateWithoutUserInput = {
+    id?: string
+    kind: string
+    title: string
+    body: string
+    dedupeKey?: string | null
+    metadata?: InputJsonValue | null
+    read?: boolean
+    createdAt?: Date | string
+  }
+
+  export type NotificationUncheckedCreateWithoutUserInput = {
+    id?: string
+    kind: string
+    title: string
+    body: string
+    dedupeKey?: string | null
+    metadata?: InputJsonValue | null
+    read?: boolean
+    createdAt?: Date | string
+  }
+
+  export type NotificationCreateOrConnectWithoutUserInput = {
+    where: NotificationWhereUniqueInput
+    create: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput>
+  }
+
+  export type NotificationCreateManyUserInputEnvelope = {
+    data: NotificationCreateManyUserInput | NotificationCreateManyUserInput[]
+  }
+
   export type MarketStateSnapshotCreateWithoutUserInput = {
     id?: string
     symbol: string
@@ -44043,6 +48330,37 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"NativityChart"> | Date | string
   }
 
+  export type NotificationUpsertWithWhereUniqueWithoutUserInput = {
+    where: NotificationWhereUniqueInput
+    update: XOR<NotificationUpdateWithoutUserInput, NotificationUncheckedUpdateWithoutUserInput>
+    create: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput>
+  }
+
+  export type NotificationUpdateWithWhereUniqueWithoutUserInput = {
+    where: NotificationWhereUniqueInput
+    data: XOR<NotificationUpdateWithoutUserInput, NotificationUncheckedUpdateWithoutUserInput>
+  }
+
+  export type NotificationUpdateManyWithWhereWithoutUserInput = {
+    where: NotificationScalarWhereInput
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type NotificationScalarWhereInput = {
+    AND?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+    OR?: NotificationScalarWhereInput[]
+    NOT?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+    id?: StringFilter<"Notification"> | string
+    userId?: StringFilter<"Notification"> | string
+    kind?: StringFilter<"Notification"> | string
+    title?: StringFilter<"Notification"> | string
+    body?: StringFilter<"Notification"> | string
+    dedupeKey?: StringNullableFilter<"Notification"> | string | null
+    metadata?: JsonNullableFilter<"Notification">
+    read?: BoolFilter<"Notification"> | boolean
+    createdAt?: DateTimeFilter<"Notification"> | Date | string
+  }
+
   export type MarketStateSnapshotUpsertWithWhereUniqueWithoutUserInput = {
     where: MarketStateSnapshotWhereUniqueInput
     update: XOR<MarketStateSnapshotUpdateWithoutUserInput, MarketStateSnapshotUncheckedUpdateWithoutUserInput>
@@ -44144,6 +48462,160 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"ChartDrawing"> | Date | string
   }
 
+  export type UserCreateWithoutNotificationsInput = {
+    id?: string
+    name: string
+    mobile?: string | null
+    email: string
+    passwordHash?: string | null
+    image?: string | null
+    avatar?: string | null
+    isActive?: boolean
+    isDeleted?: boolean
+    emailVerified?: boolean
+    mobileVerified?: boolean
+    lastLoginAt?: Date | string | null
+    totalGenerations?: number
+    totalStorageUsed?: number
+    role?: $Enums.Role
+    plan?: $Enums.PlanType
+    status?: $Enums.UserStatus
+    planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    invitesCreated?: InviteCreateNestedManyWithoutCreatedByInput
+    invitesUsed?: InviteCreateNestedManyWithoutUsedByInput
+    subscriptions?: SubscriptionCreateNestedManyWithoutUserInput
+    posts?: PostCreateNestedManyWithoutAuthorInput
+    tradingAccounts?: TradingAccountCreateNestedManyWithoutUserInput
+    nativityCharts?: NativityChartCreateNestedManyWithoutUserInput
+    marketStateSnapshots?: MarketStateSnapshotCreateNestedManyWithoutUserInput
+    tradeSignals?: TradeSignalCreateNestedManyWithoutUserInput
+    chartDrawings?: ChartDrawingCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutNotificationsInput = {
+    id?: string
+    name: string
+    mobile?: string | null
+    email: string
+    passwordHash?: string | null
+    image?: string | null
+    avatar?: string | null
+    isActive?: boolean
+    isDeleted?: boolean
+    emailVerified?: boolean
+    mobileVerified?: boolean
+    lastLoginAt?: Date | string | null
+    totalGenerations?: number
+    totalStorageUsed?: number
+    role?: $Enums.Role
+    plan?: $Enums.PlanType
+    status?: $Enums.UserStatus
+    planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    invitesCreated?: InviteUncheckedCreateNestedManyWithoutCreatedByInput
+    invitesUsed?: InviteUncheckedCreateNestedManyWithoutUsedByInput
+    subscriptions?: SubscriptionUncheckedCreateNestedManyWithoutUserInput
+    posts?: PostUncheckedCreateNestedManyWithoutAuthorInput
+    tradingAccounts?: TradingAccountUncheckedCreateNestedManyWithoutUserInput
+    nativityCharts?: NativityChartUncheckedCreateNestedManyWithoutUserInput
+    marketStateSnapshots?: MarketStateSnapshotUncheckedCreateNestedManyWithoutUserInput
+    tradeSignals?: TradeSignalUncheckedCreateNestedManyWithoutUserInput
+    chartDrawings?: ChartDrawingUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutNotificationsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+  }
+
+  export type UserUpsertWithoutNotificationsInput = {
+    update: XOR<UserUpdateWithoutNotificationsInput, UserUncheckedUpdateWithoutNotificationsInput>
+    create: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutNotificationsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutNotificationsInput, UserUncheckedUpdateWithoutNotificationsInput>
+  }
+
+  export type UserUpdateWithoutNotificationsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    mobile?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isDeleted?: BoolFieldUpdateOperationsInput | boolean
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    mobileVerified?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalGenerations?: IntFieldUpdateOperationsInput | number
+    totalStorageUsed?: IntFieldUpdateOperationsInput | number
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    invitesCreated?: InviteUpdateManyWithoutCreatedByNestedInput
+    invitesUsed?: InviteUpdateManyWithoutUsedByNestedInput
+    subscriptions?: SubscriptionUpdateManyWithoutUserNestedInput
+    posts?: PostUpdateManyWithoutAuthorNestedInput
+    tradingAccounts?: TradingAccountUpdateManyWithoutUserNestedInput
+    nativityCharts?: NativityChartUpdateManyWithoutUserNestedInput
+    marketStateSnapshots?: MarketStateSnapshotUpdateManyWithoutUserNestedInput
+    tradeSignals?: TradeSignalUpdateManyWithoutUserNestedInput
+    chartDrawings?: ChartDrawingUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutNotificationsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    mobile?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isDeleted?: BoolFieldUpdateOperationsInput | boolean
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    mobileVerified?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalGenerations?: IntFieldUpdateOperationsInput | number
+    totalStorageUsed?: IntFieldUpdateOperationsInput | number
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    invitesCreated?: InviteUncheckedUpdateManyWithoutCreatedByNestedInput
+    invitesUsed?: InviteUncheckedUpdateManyWithoutUsedByNestedInput
+    subscriptions?: SubscriptionUncheckedUpdateManyWithoutUserNestedInput
+    posts?: PostUncheckedUpdateManyWithoutAuthorNestedInput
+    tradingAccounts?: TradingAccountUncheckedUpdateManyWithoutUserNestedInput
+    nativityCharts?: NativityChartUncheckedUpdateManyWithoutUserNestedInput
+    marketStateSnapshots?: MarketStateSnapshotUncheckedUpdateManyWithoutUserNestedInput
+    tradeSignals?: TradeSignalUncheckedUpdateManyWithoutUserNestedInput
+    chartDrawings?: ChartDrawingUncheckedUpdateManyWithoutUserNestedInput
+  }
+
   export type UserCreateWithoutAccountsInput = {
     id?: string
     name: string
@@ -44163,6 +48635,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -44172,6 +48645,7 @@ export namespace Prisma {
     posts?: PostCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingCreateNestedManyWithoutUserInput
@@ -44196,6 +48670,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -44205,6 +48680,7 @@ export namespace Prisma {
     posts?: PostUncheckedCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountUncheckedCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalUncheckedCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingUncheckedCreateNestedManyWithoutUserInput
@@ -44244,6 +48720,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -44253,6 +48730,7 @@ export namespace Prisma {
     posts?: PostUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUpdateManyWithoutUserNestedInput
@@ -44276,6 +48754,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -44285,6 +48764,7 @@ export namespace Prisma {
     posts?: PostUncheckedUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUncheckedUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUncheckedUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUncheckedUpdateManyWithoutUserNestedInput
@@ -44309,6 +48789,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountCreateNestedManyWithoutUserInput
@@ -44318,6 +48799,7 @@ export namespace Prisma {
     posts?: PostCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingCreateNestedManyWithoutUserInput
@@ -44342,6 +48824,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
@@ -44351,6 +48834,7 @@ export namespace Prisma {
     posts?: PostUncheckedCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountUncheckedCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalUncheckedCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingUncheckedCreateNestedManyWithoutUserInput
@@ -44390,6 +48874,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUpdateManyWithoutUserNestedInput
@@ -44399,6 +48884,7 @@ export namespace Prisma {
     posts?: PostUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUpdateManyWithoutUserNestedInput
@@ -44422,6 +48908,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -44431,6 +48918,7 @@ export namespace Prisma {
     posts?: PostUncheckedUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUncheckedUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUncheckedUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUncheckedUpdateManyWithoutUserNestedInput
@@ -44455,6 +48943,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountCreateNestedManyWithoutUserInput
@@ -44464,6 +48953,7 @@ export namespace Prisma {
     subscriptions?: SubscriptionCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingCreateNestedManyWithoutUserInput
@@ -44488,6 +48978,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
@@ -44497,6 +48988,7 @@ export namespace Prisma {
     subscriptions?: SubscriptionUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalUncheckedCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingUncheckedCreateNestedManyWithoutUserInput
@@ -44943,6 +49435,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUpdateManyWithoutUserNestedInput
@@ -44952,6 +49445,7 @@ export namespace Prisma {
     subscriptions?: SubscriptionUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUpdateManyWithoutUserNestedInput
@@ -44975,6 +49469,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -44984,6 +49479,7 @@ export namespace Prisma {
     subscriptions?: SubscriptionUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUncheckedUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUncheckedUpdateManyWithoutUserNestedInput
@@ -47429,6 +51925,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountCreateNestedManyWithoutUserInput
@@ -47439,6 +51936,7 @@ export namespace Prisma {
     posts?: PostCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingCreateNestedManyWithoutUserInput
   }
@@ -47462,6 +51960,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
@@ -47472,6 +51971,7 @@ export namespace Prisma {
     posts?: PostUncheckedCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountUncheckedCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalUncheckedCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingUncheckedCreateNestedManyWithoutUserInput
   }
@@ -47621,6 +52121,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUpdateManyWithoutUserNestedInput
@@ -47631,6 +52132,7 @@ export namespace Prisma {
     posts?: PostUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUpdateManyWithoutUserNestedInput
   }
@@ -47653,6 +52155,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -47663,6 +52166,7 @@ export namespace Prisma {
     posts?: PostUncheckedUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUncheckedUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUncheckedUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -47853,6 +52357,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountCreateNestedManyWithoutUserInput
@@ -47863,6 +52368,7 @@ export namespace Prisma {
     posts?: PostCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingCreateNestedManyWithoutUserInput
   }
@@ -47886,6 +52392,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
@@ -47896,6 +52403,7 @@ export namespace Prisma {
     posts?: PostUncheckedCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountUncheckedCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingUncheckedCreateNestedManyWithoutUserInput
   }
@@ -47977,6 +52485,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUpdateManyWithoutUserNestedInput
@@ -47987,6 +52496,7 @@ export namespace Prisma {
     posts?: PostUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUpdateManyWithoutUserNestedInput
   }
@@ -48009,6 +52519,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -48019,6 +52530,7 @@ export namespace Prisma {
     posts?: PostUncheckedUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUncheckedUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -48042,6 +52554,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountCreateNestedManyWithoutUserInput
@@ -48052,6 +52565,7 @@ export namespace Prisma {
     posts?: PostCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalCreateNestedManyWithoutUserInput
   }
@@ -48075,6 +52589,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
@@ -48085,6 +52600,7 @@ export namespace Prisma {
     posts?: PostUncheckedCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountUncheckedCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalUncheckedCreateNestedManyWithoutUserInput
   }
@@ -48123,6 +52639,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUpdateManyWithoutUserNestedInput
@@ -48133,6 +52650,7 @@ export namespace Prisma {
     posts?: PostUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUpdateManyWithoutUserNestedInput
   }
@@ -48155,6 +52673,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -48165,6 +52684,7 @@ export namespace Prisma {
     posts?: PostUncheckedUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUncheckedUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -48188,6 +52708,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountCreateNestedManyWithoutUserInput
@@ -48197,6 +52718,7 @@ export namespace Prisma {
     posts?: PostCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingCreateNestedManyWithoutUserInput
@@ -48221,6 +52743,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
@@ -48230,6 +52753,7 @@ export namespace Prisma {
     posts?: PostUncheckedCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountUncheckedCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalUncheckedCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingUncheckedCreateNestedManyWithoutUserInput
@@ -48259,6 +52783,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountCreateNestedManyWithoutUserInput
@@ -48268,6 +52793,7 @@ export namespace Prisma {
     posts?: PostCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingCreateNestedManyWithoutUserInput
@@ -48292,6 +52818,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
@@ -48301,6 +52828,7 @@ export namespace Prisma {
     posts?: PostUncheckedCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountUncheckedCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalUncheckedCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingUncheckedCreateNestedManyWithoutUserInput
@@ -48340,6 +52868,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUpdateManyWithoutUserNestedInput
@@ -48349,6 +52878,7 @@ export namespace Prisma {
     posts?: PostUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUpdateManyWithoutUserNestedInput
@@ -48372,6 +52902,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -48381,6 +52912,7 @@ export namespace Prisma {
     posts?: PostUncheckedUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUncheckedUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUncheckedUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUncheckedUpdateManyWithoutUserNestedInput
@@ -48415,6 +52947,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUpdateManyWithoutUserNestedInput
@@ -48424,6 +52957,7 @@ export namespace Prisma {
     posts?: PostUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUpdateManyWithoutUserNestedInput
@@ -48447,6 +52981,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -48456,6 +52991,7 @@ export namespace Prisma {
     posts?: PostUncheckedUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUncheckedUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUncheckedUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUncheckedUpdateManyWithoutUserNestedInput
@@ -48480,6 +53016,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountCreateNestedManyWithoutUserInput
@@ -48489,6 +53026,7 @@ export namespace Prisma {
     posts?: PostCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingCreateNestedManyWithoutUserInput
@@ -48513,6 +53051,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
@@ -48522,6 +53061,7 @@ export namespace Prisma {
     posts?: PostUncheckedCreateNestedManyWithoutAuthorInput
     tradingAccounts?: TradingAccountUncheckedCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalUncheckedCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingUncheckedCreateNestedManyWithoutUserInput
@@ -48561,6 +53101,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUpdateManyWithoutUserNestedInput
@@ -48570,6 +53111,7 @@ export namespace Prisma {
     posts?: PostUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUpdateManyWithoutUserNestedInput
@@ -48593,6 +53135,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -48602,6 +53145,7 @@ export namespace Prisma {
     posts?: PostUncheckedUpdateManyWithoutAuthorNestedInput
     tradingAccounts?: TradingAccountUncheckedUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUncheckedUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUncheckedUpdateManyWithoutUserNestedInput
@@ -48626,6 +53170,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountCreateNestedManyWithoutUserInput
@@ -48635,6 +53180,7 @@ export namespace Prisma {
     subscriptions?: SubscriptionCreateNestedManyWithoutUserInput
     tradingAccounts?: TradingAccountCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingCreateNestedManyWithoutUserInput
@@ -48659,6 +53205,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
@@ -48668,6 +53215,7 @@ export namespace Prisma {
     subscriptions?: SubscriptionUncheckedCreateNestedManyWithoutUserInput
     tradingAccounts?: TradingAccountUncheckedCreateNestedManyWithoutUserInput
     nativityCharts?: NativityChartUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalUncheckedCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingUncheckedCreateNestedManyWithoutUserInput
@@ -48707,6 +53255,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUpdateManyWithoutUserNestedInput
@@ -48716,6 +53265,7 @@ export namespace Prisma {
     subscriptions?: SubscriptionUpdateManyWithoutUserNestedInput
     tradingAccounts?: TradingAccountUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUpdateManyWithoutUserNestedInput
@@ -48739,6 +53289,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -48748,6 +53299,7 @@ export namespace Prisma {
     subscriptions?: SubscriptionUncheckedUpdateManyWithoutUserNestedInput
     tradingAccounts?: TradingAccountUncheckedUpdateManyWithoutUserNestedInput
     nativityCharts?: NativityChartUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUncheckedUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUncheckedUpdateManyWithoutUserNestedInput
@@ -48772,6 +53324,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountCreateNestedManyWithoutUserInput
@@ -48781,6 +53334,7 @@ export namespace Prisma {
     subscriptions?: SubscriptionCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutAuthorInput
     nativityCharts?: NativityChartCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingCreateNestedManyWithoutUserInput
@@ -48805,6 +53359,7 @@ export namespace Prisma {
     plan?: $Enums.PlanType
     status?: $Enums.UserStatus
     planExpiresAt?: Date | string | null
+    temporalOptIn?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
@@ -48814,6 +53369,7 @@ export namespace Prisma {
     subscriptions?: SubscriptionUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutAuthorInput
     nativityCharts?: NativityChartUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedCreateNestedManyWithoutUserInput
     tradeSignals?: TradeSignalUncheckedCreateNestedManyWithoutUserInput
     chartDrawings?: ChartDrawingUncheckedCreateNestedManyWithoutUserInput
@@ -48853,6 +53409,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUpdateManyWithoutUserNestedInput
@@ -48862,6 +53419,7 @@ export namespace Prisma {
     subscriptions?: SubscriptionUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutAuthorNestedInput
     nativityCharts?: NativityChartUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUpdateManyWithoutUserNestedInput
@@ -48885,6 +53443,7 @@ export namespace Prisma {
     plan?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    temporalOptIn?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -48894,6 +53453,7 @@ export namespace Prisma {
     subscriptions?: SubscriptionUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutAuthorNestedInput
     nativityCharts?: NativityChartUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     marketStateSnapshots?: MarketStateSnapshotUncheckedUpdateManyWithoutUserNestedInput
     tradeSignals?: TradeSignalUncheckedUpdateManyWithoutUserNestedInput
     chartDrawings?: ChartDrawingUncheckedUpdateManyWithoutUserNestedInput
@@ -49022,6 +53582,17 @@ export namespace Prisma {
     isPublic?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type NotificationCreateManyUserInput = {
+    id?: string
+    kind: string
+    title: string
+    body: string
+    dedupeKey?: string | null
+    metadata?: InputJsonValue | null
+    read?: boolean
+    createdAt?: Date | string
   }
 
   export type MarketStateSnapshotCreateManyUserInput = {
@@ -49432,6 +54003,36 @@ export namespace Prisma {
     isPublic?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUpdateWithoutUserInput = {
+    kind?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    dedupeKey?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: InputJsonValue | InputJsonValue | null
+    read?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUncheckedUpdateWithoutUserInput = {
+    kind?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    dedupeKey?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: InputJsonValue | InputJsonValue | null
+    read?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUncheckedUpdateManyWithoutUserInput = {
+    kind?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    dedupeKey?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: InputJsonValue | InputJsonValue | null
+    read?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type MarketStateSnapshotUpdateWithoutUserInput = {

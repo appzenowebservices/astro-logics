@@ -37,6 +37,7 @@ export const adminRouter = createTRPCRouter({
         role: true,
         plan: true,
         status: true,
+        temporalOptIn: true,
         createdAt: true,
         _count: { select: { nativityCharts: true, posts: true } },
       },
@@ -68,6 +69,17 @@ export const adminRouter = createTRPCRouter({
       }
 
       return db.user.update({ where: { id }, data });
+    }),
+
+  /** Opt a member in/out of the daily temporal capture + notifications loop. */
+  setTemporalOptIn: adminProcedure
+    .input(z.object({ id: z.string(), enabled: z.boolean() }))
+    .mutation(async ({ input }) => {
+      return db.user.update({
+        where: { id: input.id },
+        data: { temporalOptIn: input.enabled },
+        select: { id: true, temporalOptIn: true },
+      });
     }),
 
   deleteUser: adminProcedure

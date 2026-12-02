@@ -257,6 +257,10 @@ model User {
   // Astrology Relations
   nativityCharts NativityChart[]
 
+  // Daily temporal capture / notifications
+  temporalOptIn Boolean        @default(false)
+  notifications Notification[]
+
   // Trading Relations
   marketStateSnapshots MarketStateSnapshot[]
   tradeSignals         TradeSignal[]
@@ -272,6 +276,28 @@ model User {
 // ============================================
 // ASTROLOGY MODELS
 // ============================================
+
+model Notification {
+  id     String @id @default(auto()) @map("_id") @db.ObjectId
+  userId String @db.ObjectId
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  kind  String // ingress | aspect | panchang | temporal | system
+  title String
+  body  String
+
+  // Stable key so the daily loop never creates the same event twice.
+  dedupeKey String?
+
+  metadata Json?
+
+  read Boolean @default(false)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([userId, read])
+}
 
 // ============================================
 // NextAuth Models (Required for OAuth)
@@ -785,6 +811,42 @@ model MarketAssetProfile {
   natalPlanets     Json?
 
   marketStateSnapshots MarketStateSnapshot[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MarketCandle {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  symbol    String
+  timeframe String
+  time      Int // broker bar start, unix seconds
+  open      Float
+  high      Float
+  low       Float
+  close     Float
+  source    String   @default("bridge")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([symbol, timeframe, time])
+}
+
+model MarketCollector {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  // Single global configuration row.
+  key             String   @unique @default("default")
+  symbols         String[] @default([])
+  timeframes      String[] @default([])
+  intervalSeconds Int      @default(300)
+  enabled         Boolean  @default(false)
+
+  lastRunAt   DateTime?
+  lastStatus  String?
+  lastError   String?
+  lastStored  Int       @default(0)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

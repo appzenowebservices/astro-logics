@@ -6,10 +6,12 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
 import { useSession } from "next-auth/react";
+import { usePathname } from "next/navigation";
 import { api } from "~/trpc/react";
 import type { RouterOutputs } from "~/trpc/react";
 
@@ -49,6 +51,7 @@ function readStoredChartId() {
  */
 export function ActiveProfileProvider({ children }: { children: ReactNode }) {
   const { status } = useSession();
+  const pathname = usePathname();
   const isAuthenticated = status === "authenticated";
 
   const chartsQuery = api.nativity.getCharts.useQuery(undefined, {
@@ -58,6 +61,18 @@ export function ActiveProfileProvider({ children }: { children: ReactNode }) {
 
   const charts = chartsQuery.data ?? EMPTY_CHARTS;
   const [activeChartId, setActiveChartIdState] = useState(readStoredChartId);
+
+  // A `?chart=<id>` deep link (from the nativity workbench tool cards, the
+  // create flow, etc.) selects that chart everywhere in the shell.
+  const appliedUrlChart = useRef<string | null>(null);
+  useEffect(() => {
+    if (!charts.length || typeof window === "undefined") return;
+    const requested = new URLSearchParams(window.location.search).get("chart");
+    if (!requested || appliedUrlChart.current === requested) return;
+    if (!charts.some((chart) => chart.id === requested)) return;
+    appliedUrlChart.current = requested;
+    setActiveChartIdState(requested);
+  }, [charts, pathname]);
 
   // Drop a stale stored id (deleted chart / different account) and fall back
   // to the newest chart as soon as the list is available.
@@ -106,6 +121,15 @@ export function ActiveProfileProvider({ children }: { children: ReactNode }) {
 
   const setActiveChartId = useCallback((id: string) => {
     setActiveChartIdState(id);
+    try {
+      if (typeof window === "undefined") return;
+      const url = new URL(window.location.href);
+      if (id) url.searchParams.set("chart", id);
+      else url.searchParams.delete("chart");
+      window.history.replaceState(null, "", url.toString());
+    } catch {
+      // URL synchronisation is best-effort; the selection still updates.
+    }
   }, []);
 
   const activeChart = useMemo(

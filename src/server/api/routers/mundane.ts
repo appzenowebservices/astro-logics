@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { createTRPCRouter, publicProcedure } from "~/server/api/trpc";
 import { getSwissEph } from "~/server/astro/swissEph";
+import { computePlanetaryState } from "~/server/services/astroOntology";
 
 // Constants
 const ZODIAC_SIGNS = [
@@ -130,6 +131,27 @@ const SIGNS = [
 function getSignIndex(sign: string): number {
   return SIGNS.indexOf(sign);
 }
+
+const PrashanStateInputSchema = z.object({
+  planets: z.array(
+    z.object({
+      planet: z.string(),
+      sign: z.string(),
+      house: z.number(),
+      longitude: z.number(),
+      speed: z.number().optional(),
+    }),
+  ),
+  aspects: z
+    .array(
+      z.object({
+        planet1: z.string(),
+        planet2: z.string(),
+        aspectType: z.string(),
+      }),
+    )
+    .default([]),
+});
 export const mundaneRouter = createTRPCRouter({
   /**
    * Calculate planetary positions for current/specified time and location
@@ -266,5 +288,46 @@ export const mundaneRouter = createTRPCRouter({
           }`,
         );
       }
+    }),
+
+  /**
+   * Derive the operator-layer state (latent vector, symbolic + narrative
+   * states) from an already-computed chart. Public, in-memory, no writes.
+   */
+  derivePlanetaryStates: publicProcedure
+    .input(PrashanStateInputSchema)
+    .query(async ({ input }) => {
+      return Promise.all(
+        input.planets.map(async (planet) => {
+          const activeAspects = input.aspects
+            .filter(
+              (aspect) =>
+                aspect.planet1 === planet.planet ||
+                aspect.planet2 === planet.planet,
+            )
+            .map((aspect) => ({ aspectType: aspect.aspectType }));
+
+          try {
+            const state = await computePlanetaryState({
+              planet: planet.planet,
+              sign: planet.sign,
+              house: planet.house,
+              natalLongitude: planet.longitude,
+              currentLongitude: planet.longitude,
+              movementDegrees: planet.speed ?? 0,
+              intensity: 0.5,
+              activeAspects,
+            });
+
+            return { planet: planet.planet, state };
+          } catch (error) {
+            return {
+              planet: planet.planet,
+              state: null,
+              error: error instanceof Error ? error.message : "state failed",
+            };
+          }
+        }),
+      );
     }),
 });

@@ -133,8 +133,21 @@ exports.Prisma.UserScalarFieldEnum = {
   plan: 'plan',
   status: 'status',
   planExpiresAt: 'planExpiresAt',
+  temporalOptIn: 'temporalOptIn',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  kind: 'kind',
+  title: 'title',
+  body: 'body',
+  dedupeKey: 'dedupeKey',
+  metadata: 'metadata',
+  read: 'read',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.AccountScalarFieldEnum = {
@@ -406,6 +419,35 @@ exports.Prisma.MarketAssetProfileScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.MarketCandleScalarFieldEnum = {
+  id: 'id',
+  symbol: 'symbol',
+  timeframe: 'timeframe',
+  time: 'time',
+  open: 'open',
+  high: 'high',
+  low: 'low',
+  close: 'close',
+  source: 'source',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.MarketCollectorScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  symbols: 'symbols',
+  timeframes: 'timeframes',
+  intervalSeconds: 'intervalSeconds',
+  enabled: 'enabled',
+  lastRunAt: 'lastRunAt',
+  lastStatus: 'lastStatus',
+  lastError: 'lastError',
+  lastStored: 'lastStored',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.MarketStateSnapshotScalarFieldEnum = {
   id: 'id',
   symbol: 'symbol',
@@ -633,6 +675,7 @@ exports.TradingAccountStatus = exports.$Enums.TradingAccountStatus = {
 
 exports.Prisma.ModelName = {
   User: 'User',
+  Notification: 'Notification',
   Account: 'Account',
   Session: 'Session',
   NativityChart: 'NativityChart',
@@ -648,6 +691,8 @@ exports.Prisma.ModelName = {
   PlanetaryScene: 'PlanetaryScene',
   ConsciousnessState: 'ConsciousnessState',
   MarketAssetProfile: 'MarketAssetProfile',
+  MarketCandle: 'MarketCandle',
+  MarketCollector: 'MarketCollector',
   MarketStateSnapshot: 'MarketStateSnapshot',
   OperatorEventLog: 'OperatorEventLog',
   TradeSignal: 'TradeSignal',
