@@ -242,6 +242,20 @@ Pre-existing Caddy log noise (ignore unless asked): ACME retries for `www.admin.
 - [ ] `uptime`, `free -m`, `df -h /` after the build; prune build cache.
 - [ ] Record deployed commit: `git -C ~/projects/<app> log -1 --oneline`.
 
+### Kaalvanta MT5 bridge
+
+The market terminal needs the Windows MT5 bridge, which reaches the VPS via an
+SSH reverse tunnel. Full runbook: `trading/bridge/REMOTE-ACCESS.md`.
+
+- [ ] VPS: `curl -s http://172.18.0.1:8000/health` → `{"ok":true,...}`.
+- [ ] Container: `docker exec kaalvanta-web wget -qO- http://172.18.0.1:8000/health`.
+- [ ] `grep '^MT5_BRIDGE_URL=' ~/projects/kaalvanta/.env` → `http://172.18.0.1:8000`.
+- [ ] Windows host: `remote-access.ps1` running (bridge + tunnel supervisor).
+- [ ] `https://www.kaalvanta.com/market` ticks LIVE; `trading.getHistory` reports
+      `source: "bridge"`.
+- [ ] Collector healthy before leaving it enabled: `/market → Collector` shows
+      `lastStatus=OK`; disable it when the Windows host will be off.
+
 ---
 
 ## 8. Rollback
