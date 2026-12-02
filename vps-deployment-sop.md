@@ -123,6 +123,11 @@ ssh devops@95.135.166.152 "tail -20 /tmp/$APP-build.log; pgrep -af 'docker compo
   is set in `Dockerfile`. `npm ci` hung on 2026-12-02 because the box had only
   ~590 MB free; it drove load past 90 and rebooted the VPS. Check `free -m` before
   starting a build and prefer a window with >1.5 GB available.
+- **Check disk before every build:** `df -h /`. If free space is under ~6 GB, run
+  `docker builder prune -af` first. On 2026-12-02 a build filled the 49 GB disk to
+  100% with webpack cache and failed with `ENOSPC`; pruning the build cache
+  reclaimed 7.5 GB. After a successful deploy, prune again when free space is
+  tight.
 - **If the build failed:** read the log, fix the cause, prune cache if needed, then retry **once**, alone.
 
 ### 3.4 Confirm the container

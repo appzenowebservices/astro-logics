@@ -111,7 +111,9 @@ function Start-Bridge {
   Start-Process -FilePath $python `
     -ArgumentList "-m", "uvicorn", "bridge:app", "--host", "127.0.0.1", "--port", "$BridgePort" `
     -WorkingDirectory (Join-Path $repoRoot "trading\bridge") `
-    -WindowStyle Hidden
+    -WindowStyle Hidden `
+    -RedirectStandardOutput (Join-Path $logDir "mt5-bridge.out.log") `
+    -RedirectStandardError (Join-Path $logDir "mt5-bridge.err.log")
   for ($i = 0; $i -lt 30 -and -not (Test-Port "127.0.0.1" $BridgePort); $i++) {
     Start-Sleep -Milliseconds 500
   }
