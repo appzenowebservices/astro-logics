@@ -63,7 +63,17 @@ async def handle(
 
 
 async def main() -> None:
-    server = await asyncio.start_server(handle, LISTEN_HOST, LISTEN_PORT)
+    # The Docker bridge network may not exist yet on boot (the @reboot cron
+    # entry runs before Docker finishes creating interfaces), so retry the bind
+    # instead of exiting and waiting for the minute watchdog.
+    while True:
+        try:
+            server = await asyncio.start_server(handle, LISTEN_HOST, LISTEN_PORT)
+            break
+        except OSError as exc:
+            print(f"bind {LISTEN_HOST}:{LISTEN_PORT} failed ({exc}); retrying", flush=True)
+            await asyncio.sleep(5)
+
     print(
         f"mt5 proxy listening on {LISTEN_HOST}:{LISTEN_PORT} -> "
         f"{UPSTREAM_HOST}:{UPSTREAM_PORT}",

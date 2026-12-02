@@ -116,6 +116,13 @@ ssh devops@95.135.166.152 "tail -20 /tmp/$APP-build.log; pgrep -af 'docker compo
 - Expected build time: ~2–5 minutes per Next app.
 - **If SSH drops:** do not assume failure. Wait 30–60 seconds, reconnect, check `pgrep` and the log. The build usually continues.
 - **If load climbs above ~10 or SSH becomes laggy:** stop polling, wait 2–3 minutes, do not start another build. The box may reboot; containers come back automatically.
+- **If load climbs above ~25 and keeps rising:** find the root-owned builder process via
+  `/proc/<pid>/cgroup`, then `docker kill <container-id>` immediately. Do not wait
+  for swap to fill; once the box is thrashing, even SSH and `docker` stop responding.
+- **Never let the Next build run unbounded:** `NODE_OPTIONS=--max-old-space-size=1536`
+  is set in `Dockerfile`. `npm ci` hung on 2026-12-02 because the box had only
+  ~590 MB free; it drove load past 90 and rebooted the VPS. Check `free -m` before
+  starting a build and prefer a window with >1.5 GB available.
 - **If the build failed:** read the log, fix the cause, prune cache if needed, then retry **once**, alone.
 
 ### 3.4 Confirm the container

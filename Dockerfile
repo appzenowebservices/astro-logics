@@ -7,7 +7,7 @@ RUN apk add --no-cache libc6-compat openssl
 # Install dependencies first so app-code changes do not re-run npm ci.
 COPY package*.json ./
 COPY prisma ./prisma
-RUN npm ci
+RUN npm ci --no-audit --no-fund
 
 COPY . .
 
@@ -24,7 +24,9 @@ ENV NEXT_PUBLIC_GOOGLE_CLIENT_ID=$NEXT_PUBLIC_GOOGLE_CLIENT_ID \
 
 # Regenerate after COPY so the Linux Prisma engine replaces any committed one.
 RUN npx prisma generate
-RUN npm run build
+# Cap the build heap: the VPS has 4 GB and a small swap, and an unbounded Next
+# build once drove load average past 90 and rebooted the box.
+RUN NODE_OPTIONS=--max-old-space-size=1536 npm run build
 
 # ---------- Runtime ----------
 FROM node:20-alpine AS runner
